@@ -20,6 +20,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `capa-ep02.png` | Capa do EP. 02 |
 | `ep03-vaso-sanitario-por-dentro.mp4` | EP. 03, 75 s: como funciona o vaso sanitário |
 | `capa-ep03.png` | Capa do EP. 03 |
+| `ep04-chuveiro-eletrico-por-dentro.mp4` | EP. 04, 72 s: como funciona o chuveiro elétrico |
+| `capa-ep04.png` | Capa do EP. 04 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -46,6 +48,14 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 > Qual objeto ele abre no próximo? Comenta 👇
 >
 > #comofunciona #curiosidades #ciencia #fisica #sifao #aprendanotiktok #educacao #professorpino #pordentro
+
+## Legenda do EP. 04
+
+> No INVERNO o chuveiro usa MENOS fio... e esquenta MAIS 🤯🚿
+> O Professor Pino abriu um chuveiro elétrico camada por camada, e ainda deu a dica pra água sair mais quente!
+> Qual objeto ele abre no próximo? Comenta 👇
+>
+> #comofunciona #chuveiro #chuveiroeletrico #curiosidades #ciencia #fisica #aprendanotiktok #professorpino #pordentro
 
 ## Dicas de publicação
 
