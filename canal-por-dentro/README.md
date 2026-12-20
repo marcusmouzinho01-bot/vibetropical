@@ -16,6 +16,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 |---|---|
 | `ep01-celular-por-dentro.mp4` | Vídeo 1080x1920, 77 s, narrado e com legendas palavra por palavra |
 | `capa-ep01.png` | Capa do vídeo (escolha como capa no TikTok/Reels) |
+| `ep02-micro-ondas-por-dentro.mp4` | EP. 02, 76 s: como funciona o micro-ondas |
+| `capa-ep02.png` | Capa do EP. 02 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -27,6 +29,14 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 >
 > #comofunciona #curiosidades #ciencia #tecnologia #celular #aprendanotiktok #educacao #professorpino #pordentro
 
+## Legenda do EP. 02
+
+> Seu micro-ondas NÃO esquenta a comida do jeito que você pensa 😳
+> O Professor Pino abriu um micro-ondas camada por camada, e no final tem a história do chocolate que derreteu no bolso 🍫
+> Qual objeto ele abre no próximo? Comenta 👇
+>
+> #comofunciona #microondas #curiosidades #ciencia #fisica #aprendanotiktok #educacao #professorpino #pordentro
+
 ## Dicas de publicação
 
 - Poste entre 18h e 21h, horário em que o público brasileiro mais usa as redes.
@@ -36,11 +46,13 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 
 ## Como gerar um novo episódio
 
+Cada episódio é um arquivo de cenas em `src/` (ex.: `src/ep02.js`) que usa o motor compartilhado `src/engine.js`, e uma pasta com o áudio e os tempos (ex.: `ep02/`). O EP. 01 usa `src/video.js` e a pasta `audio/`.
+
 ```bash
-python3 tools/transcribe.py audio/narracao.mp3 audio/palavras.json   # tempos das palavras (Whisper)
-python3 tools/align.py                                                # legendas com o texto do roteiro
-python3 tools/envelope.py audio/narracao.mp3 audio/envelope.json      # sincronia da boca
-node tools/render.mjs video 77.56 saida/ep01-celular-por-dentro.mp4   # renderiza o vídeo
+python3 tools/transcribe.py ep02/narracao.mp3 ep02/palavras.json     # tempos das palavras (Whisper)
+python3 tools/align.py ep02                                           # legendas com o texto do roteiro
+python3 tools/envelope.py ep02/narracao.mp3 ep02/envelope.json        # sincronia da boca
+EP=src/ep02.js DATA=ep02 node tools/render.mjs video 76.1 saida/ep02-micro-ondas-por-dentro.mp4
 node tools/images.mjs                                                 # foto de perfil e capas
 ```
 

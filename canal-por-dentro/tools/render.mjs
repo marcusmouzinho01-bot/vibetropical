@@ -2,8 +2,11 @@ import { createRequire } from 'module';
 import { spawn } from 'child_process';
 import fs from 'fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
-import { render, W, H, FPS } from '../src/video.js';
-const data = { env: JSON.parse(fs.readFileSync('audio/envelope.json')), caps: JSON.parse(fs.readFileSync('audio/legendas.json')) };
+import { W, H, FPS } from '../src/engine.js';
+// EP=src/ep02.js DATA=ep02 node tools/render.mjs ...  (padrão: EP01)
+const EP = process.env.EP ?? 'src/video.js', DATA = process.env.DATA ?? 'audio';
+const { render } = await import('../' + EP);
+const data = { env: JSON.parse(fs.readFileSync(`${DATA}/envelope.json`)), caps: JSON.parse(fs.readFileSync(`${DATA}/legendas.json`)) };
 const mode = process.argv[2];
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: W, height: H } });
@@ -14,7 +17,7 @@ if (mode === 'stills') {
   for (const t of times) { await draw(t); await p.screenshot({ path: `${process.argv[4]}/f_${String(t).padStart(5,'0')}.png` }); }
 } else {
   const dur = Number(process.argv[3] ?? 77.56), out = process.argv[4];
-  const ff = spawn('ffmpeg', ['-y','-v','error','-f','image2pipe','-framerate',String(FPS),'-i','-','-i','audio/narracao.mp3',
+  const ff = spawn('ffmpeg', ['-y','-v','error','-f','image2pipe','-framerate',String(FPS),'-i','-','-i',`${DATA}/narracao.mp3`,
     '-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart', out], { stdio: ['pipe','inherit','inherit'] });
   const n = Math.ceil(dur * FPS);
   for (let i = 0; i < n; i++) {

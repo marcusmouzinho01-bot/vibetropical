@@ -1,6 +1,7 @@
 import { createRequire } from 'module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import { professor } from '../src/professor.js';
+import { microwave, bowl } from '../src/ep02.js';
 const INK = '#1d1a2b', TEAL = '#0f766e', SUN = '#f5b82e', CORAL = '#ef5a4c';
 const T = (x, y, s, size, fill = '#fff', o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.anchor ?? 'middle'}" font-family="Inter, sans-serif" font-weight="900" font-size="${size}" fill="${fill}" stroke="${o.stroke ?? INK}" stroke-width="${o.sw ?? size * 0.16}" stroke-linejoin="round" paint-order="stroke" letter-spacing="${o.ls ?? 0}" transform="rotate(${o.rot ?? 0} ${x} ${y})">${s}</text>`;
 const rays = (cx, cy, n, c, op) => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2, b = a + Math.PI / n; return `<path d="M${cx} ${cy} L${cx + Math.cos(a) * 2000} ${cy + Math.sin(a) * 2000} L${cx + Math.cos(b) * 2000} ${cy + Math.sin(b) * 2000} Z" fill="${c}" opacity="${op}"/>`; }).join('');
@@ -52,8 +53,16 @@ const capa = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"
   <g transform="translate(200 700) rotate(-8)"><rect x="-120" y="-44" width="240" height="80" rx="40" fill="${CORAL}" stroke="${INK}" stroke-width="7"/>${T(0, 14, 'EP. 01', 44, '#fff', { stroke: 'none', sw: 0 })}</g>
 </svg>`;
 
+const capa2 = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4de"/><stop offset="1" stop-color="#ffd9b0"/></linearGradient></defs>
+  <rect width="1080" height="1920" fill="url(#bg)"/>${grid(1080, 1920)}
+  ${T(540, 290, 'SEU MICRO-ONDAS', 104, '#fff')}${T(540, 420, 'NÃO ESQUENTA', 116, SUN, { sw: 18 })}${T(540, 540, 'COMO VOCÊ PENSA', 92, '#fff')}
+  <g transform="rotate(-5 560 920)">${microwave(560, 920, 840, 520, { on: 0.85, timer: '0:30', inside: bowl(350, 1020, 1.15, 1, 0.3) })}</g>
+  <g transform="translate(-70 1150) scale(1.75)">${professor({ mouth: 1, brow: 1, look: { x: 0.8, y: -0.5 }, arm: 'point' })}</g>
+  <g transform="translate(830 1330) rotate(8)"><rect x="-120" y="-44" width="240" height="80" rx="40" fill="${CORAL}" stroke="${INK}" stroke-width="7"/>${T(0, 14, 'EP. 02', 44, '#fff', { stroke: 'none', sw: 0 })}</g>
+</svg>`;
 const b = await chromium.launch(); const p = await b.newPage();
-for (const [name, svg, w, h] of [['foto-perfil', perfil, 1080, 1080], ['apresentacao-professor-pino', apresentacao, 1080, 1920], ['capa-ep01', capa, 1080, 1920]]) {
+for (const [name, svg, w, h] of [['foto-perfil', perfil, 1080, 1080], ['apresentacao-professor-pino', apresentacao, 1080, 1920], ['capa-ep01', capa, 1080, 1920], ['capa-ep02', capa2, 1080, 1920]]) {
   await p.setViewportSize({ width: w, height: h });
   await p.setContent(`<body style="margin:0">${svg}</body>`);
   await p.screenshot({ path: `saida/${name}.png` });

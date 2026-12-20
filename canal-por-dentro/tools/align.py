@@ -1,7 +1,9 @@
 import json, re, difflib, unicodedata
 norm = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower()).encode('ascii','ignore').decode())
-W = json.load(open('audio/palavras.json'))
-S = open('audio/roteiro.txt').read().split()
+import sys
+D = sys.argv[1] if len(sys.argv) > 1 else 'audio'
+W = json.load(open(f'{D}/palavras.json'))
+S = open(f'{D}/roteiro.txt').read().split()
 a = [norm(x['w']) for x in W]; b = [norm(x) for x in S]
 sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
 times = [None]*len(S)
@@ -25,5 +27,5 @@ for wd in words:
 if cur: chunks.append(cur)
 out = [{'s': c[0]['s'], 'e': c[-1]['e'], 'words': c} for c in chunks]
 for i in range(len(out)-1): out[i]['e'] = max(out[i]['e'], min(out[i+1]['s'], out[i]['e']+0.4))
-json.dump(out, open('audio/legendas.json','w'), ensure_ascii=False)
+json.dump(out, open(f'{D}/legendas.json','w'), ensure_ascii=False)
 print(len(out), 'chunks'); print(' | '.join(' '.join(w['w'] for w in c['words']) for c in out[:12]))
