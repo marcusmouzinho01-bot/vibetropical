@@ -8,6 +8,7 @@ Cada cue: {"f": arquivo, "t": início (s), "peak": pico alvo em dB,
            "dur": corte opcional, "fin"/"fout": fades (s), "pitch": fator}
 Cada efeito é primeiro normalizado pelo pico, depois levado ao pico alvo.
 Os efeitos passam por um ducking leve (sidechain) quando o professor fala.
+Com video_in = '-', gera só o áudio (mp3) sem vídeo.
 """
 import json, re, subprocess, sys
 from pathlib import Path
@@ -24,8 +25,11 @@ def peak(f):
     return peaks[f]
 
 files = sorted({c['f'] for c in cues})
-idx = {f: i + 2 for i, f in enumerate(files)}  # 0 = vídeo, 1 = narração
-args = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', vin, '-i', str(ep / 'narracao.mp3')]
+audio_only = vin == '-'
+base = 1 if audio_only else 2  # entradas: [vídeo], narração, efeitos
+nar = base - 1
+idx = {f: i + base for i, f in enumerate(files)}
+args = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error'] + ([] if audio_only else ['-i', vin]) + ['-i', str(ep / 'narracao.mp3')]
 for f in files:
     args += ['-i', str(ep / 'sfx' / f)]
 
@@ -57,11 +61,14 @@ for i, c in enumerate(cues):
     labels.append(f'[c{i}]')
 
 fc.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0:dropout_transition=0[sfx]')
-fc.append('[1:a]aresample=44100,pan=stereo|c0=c0|c1=c0,asplit=2[voz][key]')
+fc.append(f'[{nar}:a]aresample=44100,pan=stereo|c0=c0|c1=c0,asplit=2[voz][key]')
 fc.append('[sfx][key]sidechaincompress=threshold=0.05:ratio=3:attack=15:release=250[sfxd]')
 fc.append('[voz][sfxd]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[mix]')
 
-args += ['-filter_complex', ';'.join(fc), '-map', '0:v', '-map', '[mix]',
-         '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', vout]
+if audio_only:
+    args += ['-filter_complex', ';'.join(fc), '-map', '[mix]', '-c:a', 'libmp3lame', '-b:a', '192k', vout]
+else:
+    args += ['-filter_complex', ';'.join(fc), '-map', '0:v', '-map', '[mix]',
+             '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', vout]
 subprocess.run(args, check=True)
 print('ok', vout)

@@ -91,3 +91,11 @@ python3 tools/sfx_mix.py ep04 saida/ep04-chuveiro-eletrico-por-dentro.mp4 saida/
 ```
 
 O vídeo não é renderizado de novo, só o áudio. Os efeitos abaixam sozinhos quando o professor fala.
+
+## EP. 05 — A guerra invisível dentro do corpo humano (projeto 3D)
+
+Pacote de produção para animação 3D: o documento completo está em `ep05/PROJETO-EP05-guerra-invisivel.md`, com personagens, prompts por tomada, trilha, mixagem e exportação. O áudio-guia (narração + efeitos) é `saida/ep05-audio-guia.mp3`; as legendas, `ep05/legendas.srt`. Para refazer tudo:
+
+```bash
+python3 tools/ep05_build.py
+```

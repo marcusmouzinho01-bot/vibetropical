@@ -1,0 +1,233 @@
+{
+ "duracao_total": 124.5,
+ "cenas": [
+  {
+   "cena": "CENA 1 — INTRODUÇÃO",
+   "inicio": 0.0,
+   "fim": 15.0
+  },
+  {
+   "cena": "CENA 2 — A INVASÃO",
+   "inicio": 15.0,
+   "fim": 32.0
+  },
+  {
+   "cena": "CENA 3 — O ALERTA",
+   "inicio": 32.0,
+   "fim": 59.0
+  },
+  {
+   "cena": "CENA 4 — O CONFRONTO",
+   "inicio": 59.0,
+   "fim": 74.5
+  },
+  {
+   "cena": "CENA 5 — A DESTRUIÇÃO",
+   "inicio": 74.5,
+   "fim": 91.0
+  },
+  {
+   "cena": "CENA 6 — EXPLICAÇÃO E ENCERRAMENTO",
+   "inicio": 91.0,
+   "fim": 124.5
+  }
+ ],
+ "narracao": [
+  {
+   "trecho": "C1 introdução",
+   "inicio": 1.0,
+   "fim": 12.98
+  },
+  {
+   "trecho": "C2 invasão",
+   "inicio": 16.0,
+   "fim": 29.62
+  },
+  {
+   "trecho": "C3 alerta",
+   "inicio": 32.5,
+   "fim": 44.32
+  },
+  {
+   "trecho": "C3 recrutamento",
+   "inicio": 45.5,
+   "fim": 58.0
+  },
+  {
+   "trecho": "C4 confronto",
+   "inicio": 60.0,
+   "fim": 70.53
+  },
+  {
+   "trecho": "C5 destruição",
+   "inicio": 75.0,
+   "fim": 89.22
+  },
+  {
+   "trecho": "C6 explicação",
+   "inicio": 92.0,
+   "fim": 112.03
+  },
+  {
+   "trecho": "C6 encerramento",
+   "inicio": 113.0,
+   "fim": 120.99
+  }
+ ],
+ "efeitos": [
+  {
+   "f": "heartbeat.mp3",
+   "t": 0.0,
+   "peak": -10,
+   "dur": 11.0,
+   "fout": 2.0
+  },
+  {
+   "f": "drone.mp3",
+   "t": 2.0,
+   "peak": -16,
+   "fin": 1.5,
+   "fout": 1.5
+  },
+  {
+   "f": "dive.mp3",
+   "t": 12.4,
+   "peak": -5
+  },
+  {
+   "f": "blood.mp3",
+   "t": 13.6,
+   "peak": -20,
+   "dur": 18.4,
+   "fin": 1.5,
+   "fout": 2.0
+  },
+  {
+   "f": "flagelo.mp3",
+   "t": 18.96,
+   "peak": -9
+  },
+  {
+   "f": "drone.mp3",
+   "t": 20.28,
+   "peak": -13,
+   "fin": 1.0,
+   "fout": 1.0
+  },
+  {
+   "f": "flagelo.mp3",
+   "t": 28.28,
+   "peak": -11
+  },
+  {
+   "f": "heartbeat.mp3",
+   "t": 27.0,
+   "peak": -13,
+   "dur": 5.0,
+   "fin": 0.5,
+   "fout": 1.0
+  },
+  {
+   "f": "drone.mp3",
+   "t": 26.5,
+   "peak": -10,
+   "fout": 1.0
+  },
+  {
+   "f": "alarme.mp3",
+   "t": 41.0,
+   "peak": -8
+  },
+  {
+   "f": "alarme.mp3",
+   "t": 43.6,
+   "peak": -13,
+   "dur": 3.0,
+   "fout": 1.0
+  },
+  {
+   "f": "blood.mp3",
+   "t": 44.76,
+   "peak": -20,
+   "dur": 9.0,
+   "fin": 1.0,
+   "fout": 1.5
+  },
+  {
+   "f": "diapedese.mp3",
+   "t": 51.22,
+   "peak": -7
+  },
+  {
+   "f": "alarme.mp3",
+   "t": 53.8,
+   "peak": -15,
+   "dur": 2.5,
+   "fout": 1.0
+  },
+  {
+   "f": "impacto.mp3",
+   "t": 59.4,
+   "peak": -6
+  },
+  {
+   "f": "flagelo.mp3",
+   "t": 60.56,
+   "peak": -7
+  },
+  {
+   "f": "drone.mp3",
+   "t": 62.44,
+   "peak": -10,
+   "fin": 0.5
+  },
+  {
+   "f": "engolir.mp3",
+   "t": 65.8,
+   "peak": -6
+  },
+  {
+   "f": "impacto.mp3",
+   "t": 70.36,
+   "peak": -5
+  },
+  {
+   "f": "heartbeat.mp3",
+   "t": 71.2,
+   "peak": -12,
+   "dur": 3.3,
+   "fin": 0.3,
+   "fout": 1.0
+  },
+  {
+   "f": "enzimas.mp3",
+   "t": 80.29,
+   "peak": -10
+  },
+  {
+   "f": "enzimas.mp3",
+   "t": 86.13,
+   "peak": -9,
+   "dur": 4.0,
+   "fout": 1.5
+  },
+  {
+   "f": "blood.mp3",
+   "t": 89.0,
+   "peak": -24,
+   "dur": 3.0,
+   "fin": 0.5,
+   "fout": 1.5
+  },
+  {
+   "f": "dive.mp3",
+   "t": 90.7,
+   "peak": -12
+  },
+  {
+   "f": "vinheta.mp3",
+   "t": 121.2,
+   "peak": -4
+  }
+ ]
+}
