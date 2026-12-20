@@ -4,6 +4,7 @@ import { professor } from '../src/professor.js';
 import { microwave, bowl } from '../src/ep02.js';
 import { toilet } from '../src/ep03.js';
 import { shower, knob } from '../src/chuveiro.js';
+import { bacterium, neutrophil, engulfArms, MICRO_DEFS } from '../src/micro.js';
 const INK = '#1d1a2b', TEAL = '#0f766e', SUN = '#f5b82e', CORAL = '#ef5a4c';
 const T = (x, y, s, size, fill = '#fff', o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.anchor ?? 'middle'}" font-family="Inter, sans-serif" font-weight="900" font-size="${size}" fill="${fill}" stroke="${o.stroke ?? INK}" stroke-width="${o.sw ?? size * 0.16}" stroke-linejoin="round" paint-order="stroke" letter-spacing="${o.ls ?? 0}" transform="rotate(${o.rot ?? 0} ${x} ${y})">${s}</text>`;
 const rays = (cx, cy, n, c, op) => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2, b = a + Math.PI / n; return `<path d="M${cx} ${cy} L${cx + Math.cos(a) * 2000} ${cy + Math.sin(a) * 2000} L${cx + Math.cos(b) * 2000} ${cy + Math.sin(b) * 2000} Z" fill="${c}" opacity="${op}"/>`; }).join('');
@@ -79,8 +80,22 @@ const capa4 = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920
   <g transform="translate(-70 1150) scale(1.75)">${professor({ mouth: 0.9, brow: 1, look: { x: 0.8, y: -0.5 }, arm: 'point' })}</g>
   <g transform="translate(880 1330) rotate(8)"><rect x="-120" y="-44" width="240" height="80" rx="40" fill="${CORAL}" stroke="${INK}" stroke-width="7"/>${T(0, 14, 'EP. 04', 44, '#fff', { stroke: 'none', sw: 0 })}</g>
 </svg>`;
+const capa5 = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4de"/><stop offset="1" stop-color="#ffd9b0"/></linearGradient>${MICRO_DEFS}
+    <clipPath id="lens5"><circle cx="560" cy="1010" r="400"/></clipPath></defs>
+  <rect width="1080" height="1920" fill="url(#bg)"/>${grid(1080, 1920)}
+  ${T(540, 270, 'A GUERRA', 120, '#fff')}${T(540, 420, 'INVISÍVEL', 150, SUN, { sw: 24 })}${T(540, 535, 'DENTRO DE VOCÊ!', 84, '#fff')}
+  <circle cx="572" cy="1024" r="400" fill="${INK}"/>
+  <g clip-path="url(#lens5)"><rect x="100" y="550" width="900" height="900" fill="url(#tissue)"/>
+    <g transform="translate(560 1010) scale(1.15) translate(-560 -900)">${engulfArms(330, 900, 230, 720, 900, 140, 0.45, 70)}${neutrophil(330, 900, 230, 0.3, { seed: 2, look: { x: 1, y: 0 } })}${bacterium(745, 900, 0.9, 0.2, { fear: 1, look: 1, rot: -8 })}</g>
+    <rect x="100" y="550" width="900" height="900" fill="url(#vig)"/></g>
+  <circle cx="560" cy="1010" r="400" fill="none" stroke="${INK}" stroke-width="14"/>
+  <g transform="translate(-70 1150) scale(1.75)">${professor({ mouth: 0.9, brow: 1, look: { x: 0.8, y: -0.5 }, arm: 'point' })}</g>
+  <g transform="translate(880 1500) rotate(8)"><rect x="-120" y="-44" width="240" height="80" rx="40" fill="${CORAL}" stroke="${INK}" stroke-width="7"/>${T(0, 14, 'EP. 05', 44, '#fff', { stroke: 'none', sw: 0 })}</g>
+</svg>`;
 const b = await chromium.launch(); const p = await b.newPage();
-for (const [name, svg, w, h] of [['foto-perfil', perfil, 1080, 1080], ['apresentacao-professor-pino', apresentacao, 1080, 1920], ['capa-ep01', capa, 1080, 1920], ['capa-ep02', capa2, 1080, 1920], ['capa-ep03', capa3, 1080, 1920], ['capa-ep04', capa4, 1080, 1920]]) {
+for (const [name, svg, w, h] of [['foto-perfil', perfil, 1080, 1080], ['apresentacao-professor-pino', apresentacao, 1080, 1920], ['capa-ep01', capa, 1080, 1920], ['capa-ep02', capa2, 1080, 1920], ['capa-ep03', capa3, 1080, 1920], ['capa-ep04', capa4, 1080, 1920], ['capa-ep05', capa5, 1080, 1920]]) {
+  if (process.argv[2] && !process.argv.slice(2).includes(name)) continue; // ex.: node tools/images.mjs capa-ep05
   await p.setViewportSize({ width: w, height: h });
   await p.setContent(`<body style="margin:0">${svg}</body>`);
   await p.screenshot({ path: `saida/${name}.png` });

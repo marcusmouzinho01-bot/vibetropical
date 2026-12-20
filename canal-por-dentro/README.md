@@ -25,6 +25,9 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `ep03-vaso-sanitario-por-dentro-com-efeitos.mp4` | EP. 03 com efeitos sonoros (descarga, gargarejo, boia…) |
 | `ep04-chuveiro-eletrico-por-dentro-com-efeitos.mp4` | EP. 04 com 12 efeitos sonoros do ElevenLabs mixados sob a narração |
 | `capa-ep04.png` | Capa do EP. 04 |
+| `ep05-guerra-invisivel-2d-com-efeitos.mp4` | EP. 05, 2:04: a guerra invisível no corpo (fagocitose), versão 2D com efeitos sonoros |
+| `capa-ep05.png` | Capa do EP. 05 |
+| `ep05-audio-guia.mp3` | Áudio do EP. 05 (narração + efeitos) para montar a versão 3D |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -98,4 +101,12 @@ Pacote de produção para animação 3D: o documento completo está em `ep05/PRO
 
 ```bash
 python3 tools/ep05_build.py
+```
+
+Versão 2D (mesmo estilo dos outros episódios; cenas em `src/ep05.js`, personagens microscópicos em `src/micro.js`):
+
+```bash
+python3 tools/envelope.py ep05/narracao.mp3 ep05/envelope.json
+EP=src/ep05.js DATA=ep05 node tools/render.mjs video 124.55 saida/ep05-guerra-invisivel-2d.mp4
+python3 tools/sfx_mix.py ep05 saida/ep05-guerra-invisivel-2d.mp4 saida/ep05-guerra-invisivel-2d-com-efeitos.mp4
 ```

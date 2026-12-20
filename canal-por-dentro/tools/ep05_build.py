@@ -53,6 +53,13 @@ def shift(t):
             return t - CUTS[i] + STARTS[i]
     return t - CUTS[-2] + STARTS[-1]
 words = [{'w': w['w'], 's': round(shift(w['s']), 3), 'e': round(shift(w['e']), 3)} for w in raw]
+# O Whisper "puxa" a 1ª palavra de cada parágrafo para dentro do silêncio anterior: devolve ao parágrafo certo.
+firsts = [re.sub(r'\W', '', p.split()[0].lower()) for p in (EP / 'roteiro.txt').read_text().split('\n') if p.strip()]
+for i in range(len(raw) - 1):
+    for k, c in enumerate(CUTS[1:-1], start=1):
+        if raw[i]['s'] < c < raw[i]['e'] and raw[i + 1]['s'] >= c and re.sub(r'\W', '', raw[i]['w'].lower()) == firsts[k]:
+            nxt = words[i + 1]['s']
+            words[i]['s'], words[i]['e'] = round(max(STARTS[k], nxt - 0.3), 3), nxt
 json.dump(words, open(EP / 'palavras.json', 'w'), ensure_ascii=False, indent=0)
 
 def at(word, n=1):
@@ -65,7 +72,9 @@ tmp = EP / '.align'; tmp.mkdir(exist_ok=True)
 (tmp / 'roteiro.txt').write_text(re.sub(r'\[[^\]]+\]\s*', '', (EP / 'roteiro.txt').read_text()))
 json.dump(words, open(tmp / 'palavras.json', 'w'), ensure_ascii=False)
 run(['python3', str(ROOT / 'tools' / 'align.py'), str(tmp)])
-aligned = [w for c in json.load(open(tmp / 'legendas.json')) for w in c['words']]
+caps = json.load(open(tmp / 'legendas.json'))
+json.dump(caps, open(EP / 'legendas.json', 'w'), ensure_ascii=False)  # legendas palavra por palavra (vídeo 2D)
+aligned = [w for c in caps for w in c['words']]
 import math
 segs, cur = [], []  # frases/orações
 for w in aligned:
