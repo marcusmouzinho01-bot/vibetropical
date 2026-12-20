@@ -21,6 +21,7 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `ep03-vaso-sanitario-por-dentro.mp4` | EP. 03, 75 s: como funciona o vaso sanitário |
 | `capa-ep03.png` | Capa do EP. 03 |
 | `ep04-chuveiro-eletrico-por-dentro.mp4` | EP. 04, 72 s: como funciona o chuveiro elétrico |
+| `ep04-chuveiro-eletrico-por-dentro-com-efeitos.mp4` | EP. 04 com 12 efeitos sonoros do ElevenLabs mixados sob a narração |
 | `capa-ep04.png` | Capa do EP. 04 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
@@ -77,3 +78,14 @@ node tools/images.mjs                                                 # foto de 
 ```
 
 A narração foi gerada no ElevenLabs com a voz "Carlitos". O roteiro está em `audio/roteiro.txt`.
+
+## Efeitos sonoros (EP. 04)
+
+Os efeitos ficam em `ep04/sfx/` e os momentos de cada um estão em `ep04/sfx/cues.json`
+(arquivo, segundo de início, pico em dB, corte, fades e afinação). Para remixar depois de mudar algo:
+
+```bash
+python3 tools/sfx_mix.py ep04 saida/ep04-chuveiro-eletrico-por-dentro.mp4 saida/ep04-chuveiro-eletrico-por-dentro-com-efeitos.mp4
+```
+
+O vídeo não é renderizado de novo, só o áudio. Os efeitos abaixam sozinhos quando o professor fala.
