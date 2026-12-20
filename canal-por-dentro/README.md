@@ -21,6 +21,7 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `ep03-vaso-sanitario-por-dentro.mp4` | EP. 03, 75 s: como funciona o vaso sanitário |
 | `capa-ep03.png` | Capa do EP. 03 |
 | `ep04-chuveiro-eletrico-por-dentro.mp4` | EP. 04, 72 s: como funciona o chuveiro elétrico |
+| `ep01-celular-por-dentro-com-efeitos.mp4` | EP. 01 com efeitos sonoros (scanner, toque, carregamento, foguete…) |
 | `ep03-vaso-sanitario-por-dentro-com-efeitos.mp4` | EP. 03 com efeitos sonoros (descarga, gargarejo, boia…) |
 | `ep04-chuveiro-eletrico-por-dentro-com-efeitos.mp4` | EP. 04 com 12 efeitos sonoros do ElevenLabs mixados sob a narração |
 | `capa-ep04.png` | Capa do EP. 04 |
@@ -80,9 +81,9 @@ node tools/images.mjs                                                 # foto de 
 
 A narração foi gerada no ElevenLabs com a voz "Carlitos". O roteiro está em `audio/roteiro.txt`.
 
-## Efeitos sonoros (EP. 03 e EP. 04)
+## Efeitos sonoros (EP. 01, 03 e 04)
 
-Os efeitos ficam em `ep03/sfx/` e `ep04/sfx/`, e os momentos de cada um estão no `cues.json` de cada pasta
+Os efeitos ficam em `audio/sfx/` (EP. 01), `ep03/sfx/` e `ep04/sfx/`, e os momentos de cada um estão no `cues.json` de cada pasta
 (arquivo, segundo de início, pico em dB, corte, fades e afinação). Para remixar depois de mudar algo:
 
 ```bash
