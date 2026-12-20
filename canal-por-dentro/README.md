@@ -18,6 +18,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `capa-ep01.png` | Capa do vídeo (escolha como capa no TikTok/Reels) |
 | `ep02-micro-ondas-por-dentro.mp4` | EP. 02, 76 s: como funciona o micro-ondas |
 | `capa-ep02.png` | Capa do EP. 02 |
+| `ep03-vaso-sanitario-por-dentro.mp4` | EP. 03, 75 s: como funciona o vaso sanitário |
+| `capa-ep03.png` | Capa do EP. 03 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -37,6 +39,14 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 >
 > #comofunciona #microondas #curiosidades #ciencia #fisica #aprendanotiktok #educacao #professorpino #pordentro
 
+## Legenda do EP. 03
+
+> A descarga NÃO empurra a água... ela PUXA 🚽🤯
+> O Professor Pino abriu um vaso sanitário (limpinho!) camada por camada. Você sabia que aquele barulho de gargarejo tem explicação?
+> Qual objeto ele abre no próximo? Comenta 👇
+>
+> #comofunciona #curiosidades #ciencia #fisica #sifao #aprendanotiktok #educacao #professorpino #pordentro
+
 ## Dicas de publicação
 
 - Poste entre 18h e 21h, horário em que o público brasileiro mais usa as redes.
@@ -46,7 +56,7 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 
 ## Como gerar um novo episódio
 
-Cada episódio é um arquivo de cenas em `src/` (ex.: `src/ep02.js`) que usa o motor compartilhado `src/engine.js`, e uma pasta com o áudio e os tempos (ex.: `ep02/`). O EP. 01 usa `src/video.js` e a pasta `audio/`.
+Cada episódio é um arquivo de cenas em `src/` (ex.: `src/ep02.js`) que usa o motor compartilhado `src/engine.js`, e uma pasta com o áudio e os tempos (ex.: `ep02/`). O EP. 01 usa `src/video.js` e a pasta `audio/`. A tela final reutilizável fica em `src/cta.js`.
 
 ```bash
 python3 tools/transcribe.py ep02/narracao.mp3 ep02/palavras.json     # tempos das palavras (Whisper)
