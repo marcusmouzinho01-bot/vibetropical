@@ -1,0 +1,47 @@
+# Por Dentro, com o Professor Pino
+
+Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funcionam por dentro, camada por camada.
+
+## O mascote: Professor Pino
+
+- **Visual:** óculos redondos enormes de armação verde-petróleo, cabelo branco crespo dos lados e careca brilhante, bigode grisalho, jaleco com gravata-borboleta coral, camisa amarela, lápis atrás da orelha, chave de fenda no bolso e crachá "PINO".
+- **Personalidade:** curioso, animado, meio "cientista de bairro". Abre tudo para ver como funciona e explica como se estivesse contando um segredo.
+- **Bordões:** "Camada por camada!" e "Segue pra ver o mundo por dentro!"
+- **Paleta:** verde-petróleo `#0f766e`, amarelo `#f5b82e`, coral `#ef5a4c`, creme `#fff4de` e tinta `#1d1a2b`.
+- O desenho é vetorial e foi feito em código (`src/professor.js`): boca, piscada, olhar, sobrancelha e pose de braço são animáveis. Por isso dá para reutilizar o mesmo personagem em todos os episódios.
+
+## Arquivos em `saida/`
+
+| Arquivo | Uso |
+|---|---|
+| `ep01-celular-por-dentro.mp4` | Vídeo 1080x1920, 77 s, narrado e com legendas palavra por palavra |
+| `capa-ep01.png` | Capa do vídeo (escolha como capa no TikTok/Reels) |
+| `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
+| `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
+
+## Legenda pronta para postar
+
+> Você carrega ele o dia inteiro... mas sabe o que tem aí dentro? 📱🔍
+> O Professor Pino abriu um celular camada por camada!
+> Qual objeto ele abre no próximo vídeo? Comenta 👇
+>
+> #comofunciona #curiosidades #ciencia #tecnologia #celular #aprendanotiktok #educacao #professorpino #pordentro
+
+## Dicas de publicação
+
+- Poste entre 18h e 21h, horário em que o público brasileiro mais usa as redes.
+- Responda os comentários com o próximo tema em vídeo. O recurso "responder com vídeo" do TikTok gera muito alcance.
+- Fixe a apresentação do professor como primeiro post e destaque no Instagram.
+- Se quiser música, adicione um som em alta pelo próprio app, em volume baixo (10–15%), por baixo da narração.
+
+## Como gerar um novo episódio
+
+```bash
+python3 tools/transcribe.py audio/narracao.mp3 audio/palavras.json   # tempos das palavras (Whisper)
+python3 tools/align.py                                                # legendas com o texto do roteiro
+python3 tools/envelope.py audio/narracao.mp3 audio/envelope.json      # sincronia da boca
+node tools/render.mjs video 77.56 saida/ep01-celular-por-dentro.mp4   # renderiza o vídeo
+node tools/images.mjs                                                 # foto de perfil e capas
+```
+
+A narração foi gerada no ElevenLabs com a voz "Carlitos". O roteiro está em `audio/roteiro.txt`.

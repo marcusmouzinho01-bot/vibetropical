@@ -1,0 +1,28 @@
+import { createRequire } from 'module';
+import { spawn } from 'child_process';
+import fs from 'fs';
+const { chromium } = createRequire(import.meta.url)('playwright');
+import { render, W, H, FPS } from '../src/video.js';
+const data = { env: JSON.parse(fs.readFileSync('audio/envelope.json')), caps: JSON.parse(fs.readFileSync('audio/legendas.json')) };
+const mode = process.argv[2];
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: W, height: H } });
+await p.setContent('<html><body style="margin:0;background:#000"><div id=v></div></body></html>');
+const draw = async (t) => p.evaluate((s) => { document.getElementById('v').innerHTML = s; }, render(t, data));
+if (mode === 'stills') {
+  const times = process.argv[3].split(',').map(Number);
+  for (const t of times) { await draw(t); await p.screenshot({ path: `${process.argv[4]}/f_${String(t).padStart(5,'0')}.png` }); }
+} else {
+  const dur = Number(process.argv[3] ?? 77.56), out = process.argv[4];
+  const ff = spawn('ffmpeg', ['-y','-v','error','-f','image2pipe','-framerate',String(FPS),'-i','-','-i','audio/narracao.mp3',
+    '-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart', out], { stdio: ['pipe','inherit','inherit'] });
+  const n = Math.ceil(dur * FPS);
+  for (let i = 0; i < n; i++) {
+    await draw(i / FPS);
+    const buf = await p.screenshot({ type: 'jpeg', quality: 92 });
+    if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+    if (i % 300 === 0) console.log(`frame ${i}/${n}`);
+  }
+  ff.stdin.end(); await new Promise(r => ff.on('close', r));
+}
+await b.close();
