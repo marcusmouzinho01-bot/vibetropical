@@ -425,7 +425,7 @@ function sFim(t) {
 
 export const SCENES = [
   { a: 0, b: 6.0, f: sTitulo, tag: null },
-  { a: 6.0, b: 15.0, f: sMergulho, tag: 'EP. 05 · O CORPO HUMANO' },
+  { a: 6.0, b: 15.0, f: sMergulho, tag: `EP. ${globalThis.process?.env?.EPNUM ?? '05'} · O CORPO HUMANO` }, // EPNUM=02 → número de outra plataforma
   { a: 15.0, b: 32.0, f: sInvasao, tag: '1 · A INVASÃO' },
   { a: 32.0, b: 45.0, f: sAlerta, tag: '2 · O ALERTA' },
   { a: 45.0, b: 59.0, f: sRecrut, tag: '3 · O RECRUTAMENTO' },

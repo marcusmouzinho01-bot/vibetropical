@@ -91,7 +91,7 @@ const capa5 = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920
     <rect x="100" y="550" width="900" height="900" fill="url(#vig)"/></g>
   <circle cx="560" cy="1010" r="400" fill="none" stroke="${INK}" stroke-width="14"/>
   <g transform="translate(-70 1150) scale(1.75)">${professor({ mouth: 0.9, brow: 1, look: { x: 0.8, y: -0.5 }, arm: 'point' })}</g>
-  <g transform="translate(880 1500) rotate(8)"><rect x="-120" y="-44" width="240" height="80" rx="40" fill="${CORAL}" stroke="${INK}" stroke-width="7"/>${T(0, 14, 'EP. 05', 44, '#fff', { stroke: 'none', sw: 0 })}</g>
+  <g transform="translate(880 1500) rotate(8)"><rect x="-120" y="-44" width="240" height="80" rx="40" fill="${CORAL}" stroke="${INK}" stroke-width="7"/>${T(0, 14, `EP. ${process.env.EPNUM ?? '05'}`, 44, '#fff', { stroke: 'none', sw: 0 })}</g>
 </svg>`;
 const b = await chromium.launch(); const p = await b.newPage();
 for (const [name, svg, w, h] of [['foto-perfil', perfil, 1080, 1080], ['apresentacao-professor-pino', apresentacao, 1080, 1920], ['capa-ep01', capa, 1080, 1920], ['capa-ep02', capa2, 1080, 1920], ['capa-ep03', capa3, 1080, 1920], ['capa-ep04', capa4, 1080, 1920], ['capa-ep05', capa5, 1080, 1920]]) {
