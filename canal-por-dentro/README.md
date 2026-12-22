@@ -28,6 +28,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `ep05-guerra-invisivel-2d-com-efeitos.mp4` | EP. 05, 2:04: a guerra invisível no corpo (fagocitose), versão 2D com efeitos sonoros |
 | `capa-ep05.png` | Capa do EP. 05 |
 | `ep05-audio-guia.mp3` | Áudio do EP. 05 (narração + efeitos) para montar a versão 3D |
+| `ep06-susto-2d-com-efeitos.mp4` | EP. 06, 1:50: o que acontece no corpo quando você leva um susto (adrenalina, luta ou fuga), 2D com efeitos visuais e sonoros |
+| `capa-ep06.png` | Capa do EP. 06 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -109,4 +111,16 @@ Versão 2D (mesmo estilo dos outros episódios; cenas em `src/ep05.js`, personag
 python3 tools/envelope.py ep05/narracao.mp3 ep05/envelope.json
 EP=src/ep05.js DATA=ep05 node tools/render.mjs video 124.55 saida/ep05-guerra-invisivel-2d.mp4
 python3 tools/sfx_mix.py ep05 saida/ep05-guerra-invisivel-2d.mp4 saida/ep05-guerra-invisivel-2d-com-efeitos.mp4
+```
+
+## EP. 06 — O que acontece quando você leva um susto (2D)
+
+Roteiro em `ep06/roteiro.txt`; narração (ElevenLabs, voz Carlitos) e 15 efeitos novos em `ep06/sfx/`. Cenas em `src/ep06.js`, personagens e órgãos em `src/susto.js`. Os efeitos globais (tremidas, flashes, vinhetas vermelha/azul) usam o gancho `fx` do `makeRender`.
+
+```bash
+python3 tools/ep06_build.py          # narração na linha do tempo, legendas, efeitos (cues) e áudio-guia
+python3 tools/envelope.py ep06/narracao.mp3 ep06/envelope.json
+EP=src/ep06.js DATA=ep06 node tools/render.mjs video 110.5 saida/ep06-susto-2d.mp4
+python3 tools/sfx_mix.py ep06 saida/ep06-susto-2d.mp4 saida/ep06-susto-2d-com-efeitos.mp4
+node tools/images.mjs capa-ep06      # EPNUM=04 muda o número do episódio na capa e no vídeo
 ```

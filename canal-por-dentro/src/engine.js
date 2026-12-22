@@ -156,6 +156,10 @@ function topTag(t, SCENES) {
 export const makeRender = (SCENES, cfg) => (t, data) => {
   let s = '';
   for (const sc of SCENES) s += scene(sc.f(t), t, sc.a, sc.b);
+  // efeitos globais opcionais: cfg.fx(t) → { shake: [dx, dy, rot], over: svg por cima das cenas }
+  const fx = cfg.fx ? cfg.fx(t) : null;
+  if (fx?.shake) { const [dx, dy, r] = fx.shake; s = `<g transform="translate(${dx.toFixed(1)} ${dy.toFixed(1)}) rotate(${r.toFixed(2)} 540 830)">${s}</g>`; }
+  if (fx?.over) s += fx.over;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
     <defs>
       <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4de"/><stop offset="1" stop-color="#ffd9b0"/></linearGradient>

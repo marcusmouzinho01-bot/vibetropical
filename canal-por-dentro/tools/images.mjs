@@ -5,6 +5,7 @@ import { microwave, bowl } from '../src/ep02.js';
 import { toilet } from '../src/ep03.js';
 import { shower, knob } from '../src/chuveiro.js';
 import { bacterium, neutrophil, engulfArms, MICRO_DEFS } from '../src/micro.js';
+import { kid, ghost, heart, adrenHero, SUSTO_DEFS } from '../src/susto.js';
 const INK = '#1d1a2b', TEAL = '#0f766e', SUN = '#f5b82e', CORAL = '#ef5a4c';
 const T = (x, y, s, size, fill = '#fff', o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.anchor ?? 'middle'}" font-family="Inter, sans-serif" font-weight="900" font-size="${size}" fill="${fill}" stroke="${o.stroke ?? INK}" stroke-width="${o.sw ?? size * 0.16}" stroke-linejoin="round" paint-order="stroke" letter-spacing="${o.ls ?? 0}" transform="rotate(${o.rot ?? 0} ${x} ${y})">${s}</text>`;
 const rays = (cx, cy, n, c, op) => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2, b = a + Math.PI / n; return `<path d="M${cx} ${cy} L${cx + Math.cos(a) * 2000} ${cy + Math.sin(a) * 2000} L${cx + Math.cos(b) * 2000} ${cy + Math.sin(b) * 2000} Z" fill="${c}" opacity="${op}"/>`; }).join('');
@@ -93,8 +94,21 @@ const capa5 = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920
   <g transform="translate(-70 1150) scale(1.75)">${professor({ mouth: 0.9, brow: 1, look: { x: 0.8, y: -0.5 }, arm: 'point' })}</g>
   <g transform="translate(880 1500) rotate(8)"><rect x="-120" y="-44" width="240" height="80" rx="40" fill="${CORAL}" stroke="${INK}" stroke-width="7"/>${T(0, 14, `EP. ${process.env.EPNUM ?? '05'}`, 44, '#fff', { stroke: 'none', sw: 0 })}</g>
 </svg>`;
+const capa6 = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs><radialGradient id="bg6" cx="0.5" cy="0.55" r="0.75"><stop offset="0" stop-color="#ff6b6b"/><stop offset="1" stop-color="#6b0f1a"/></radialGradient>${SUSTO_DEFS}</defs>
+  <rect width="1080" height="1920" fill="url(#bg6)"/>${rays(540, 1050, 28, '#fff', 0.07)}
+  ${T(540, 250, 'O QUE ACONTECE QUANDO', 70, '#fff')}${T(540, 345, 'VOCÊ LEVA UM', 70, '#fff')}
+  ${T(540, 545, 'SUSTO?!', 230, SUN, { sw: 30, rot: -4 })}
+  <g transform="translate(700 980)">${ghost(0, 0, 1.25, 0.3, { mouth: true, rot: -8, arms: 0 })}</g>
+  ${T(820, 760, 'BU!', 170, '#fff', { sw: 26, rot: -10 })}
+  ${kid(420, 1040, 1.55, 0, { scared: 1, look: { x: 0.9, y: -0.2 }, sweat: 1 })}
+  ${heart(170, 760, 0.95, 0, { scared: true, face: true })}
+  ${adrenHero(900, 1380, 0.55, 0)}
+  <g transform="translate(-70 1250) scale(1.5)">${professor({ mouth: 1, brow: 1, look: { x: 0.6, y: -0.3 }, arm: 'point' })}</g>
+  <g transform="translate(860 1640) rotate(8)"><rect x="-120" y="-44" width="240" height="80" rx="40" fill="${SUN}" stroke="${INK}" stroke-width="7"/>${T(0, 14, `EP. ${process.env.EPNUM ?? '06'}`, 44, INK, { stroke: 'none', sw: 0 })}</g>
+</svg>`;
 const b = await chromium.launch(); const p = await b.newPage();
-for (const [name, svg, w, h] of [['foto-perfil', perfil, 1080, 1080], ['apresentacao-professor-pino', apresentacao, 1080, 1920], ['capa-ep01', capa, 1080, 1920], ['capa-ep02', capa2, 1080, 1920], ['capa-ep03', capa3, 1080, 1920], ['capa-ep04', capa4, 1080, 1920], ['capa-ep05', capa5, 1080, 1920]]) {
+for (const [name, svg, w, h] of [['foto-perfil', perfil, 1080, 1080], ['apresentacao-professor-pino', apresentacao, 1080, 1920], ['capa-ep01', capa, 1080, 1920], ['capa-ep02', capa2, 1080, 1920], ['capa-ep03', capa3, 1080, 1920], ['capa-ep04', capa4, 1080, 1920], ['capa-ep05', capa5, 1080, 1920], ['capa-ep06', capa6, 1080, 1920]]) {
   if (process.argv[2] && !process.argv.slice(2).includes(name)) continue; // ex.: node tools/images.mjs capa-ep05
   await p.setViewportSize({ width: w, height: h });
   await p.setContent(`<body style="margin:0">${svg}</body>`);

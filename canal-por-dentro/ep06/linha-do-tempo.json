@@ -1,0 +1,330 @@
+{
+ "duracao_total": 110.5,
+ "cenas": [
+  {
+   "cena": "CENA 1 — GANCHO E CÂMERA LENTA",
+   "inicio": 0.0,
+   "fim": 11.7
+  },
+  {
+   "cena": "CENA 2 — A CALMARIA E O SUSTO",
+   "inicio": 11.7,
+   "fim": 17.75
+  },
+  {
+   "cena": "CENA 3 — O ALARME (AMÍGDALA)",
+   "inicio": 17.75,
+   "fim": 28.1
+  },
+  {
+   "cena": "CENA 4 — SUPRARRENAIS E ADRENALINA",
+   "inicio": 28.1,
+   "fim": 40.0
+  },
+  {
+   "cena": "CENA 5 — O CORPO ACELERA",
+   "inicio": 40.0,
+   "fim": 60.6
+  },
+  {
+   "cena": "CENA 6 — OS SINAIS",
+   "inicio": 60.6,
+   "fim": 69.4
+  },
+  {
+   "cena": "CENA 7 — LUTA OU FUGA",
+   "inicio": 69.4,
+   "fim": 84.6
+  },
+  {
+   "cena": "CENA 8 — A CALMARIA",
+   "inicio": 84.6,
+   "fim": 99.3
+  },
+  {
+   "cena": "CENA 9 — ENCERRAMENTO",
+   "inicio": 99.3,
+   "fim": 110.5
+  }
+ ],
+ "narracao": [
+  {
+   "trecho": "C1 gancho",
+   "inicio": 0.4,
+   "fim": 11.24
+  },
+  {
+   "trecho": "C2 calmaria",
+   "inicio": 11.8,
+   "fim": 15.6
+  },
+  {
+   "trecho": "C3 amigdala",
+   "inicio": 17.8,
+   "fim": 27.95
+  },
+  {
+   "trecho": "C4 suprarrenais",
+   "inicio": 28.2,
+   "fim": 39.51
+  },
+  {
+   "trecho": "C5 coracao-pulmoes",
+   "inicio": 40.4,
+   "fim": 49.61
+  },
+  {
+   "trecho": "C6 pupilas-figado-musculos",
+   "inicio": 50.0,
+   "fim": 60.3
+  },
+  {
+   "trecho": "C7 sinais",
+   "inicio": 60.8,
+   "fim": 69.0
+  },
+  {
+   "trecho": "C8 luta-ou-fuga",
+   "inicio": 69.6,
+   "fim": 84.14
+  },
+  {
+   "trecho": "C9 calma",
+   "inicio": 84.8,
+   "fim": 98.52
+  },
+  {
+   "trecho": "C10 encerramento",
+   "inicio": 99.4,
+   "fim": 107.25
+  }
+ ],
+ "efeitos": [
+  {
+   "f": "susto.mp3",
+   "t": 0.1,
+   "peak": -7
+  },
+  {
+   "f": "coracao.mp3",
+   "t": 1.9,
+   "peak": -12,
+   "dur": 3.6,
+   "fin": 0.2,
+   "fout": 1.0
+  },
+  {
+   "f": "sinal.mp3",
+   "t": 5.6,
+   "peak": -13
+  },
+  {
+   "f": "camlenta.mp3",
+   "t": 6.8,
+   "peak": -10
+  },
+  {
+   "f": "silencio.mp3",
+   "t": 11.8,
+   "peak": -17,
+   "dur": 4.25,
+   "fin": 0.8,
+   "fout": 0.3
+  },
+  {
+   "f": "heartbeat.mp3",
+   "t": 12.4,
+   "peak": -17,
+   "dur": 3.6,
+   "fin": 0.6,
+   "fout": 0.3
+  },
+  {
+   "f": "susto.mp3",
+   "t": 15.97,
+   "peak": -2
+  },
+  {
+   "f": "suspiro.mp3",
+   "t": 16.05,
+   "peak": -9,
+   "dur": 1.6,
+   "fout": 0.6
+  },
+  {
+   "f": "coracao.mp3",
+   "t": 16.35,
+   "peak": -11,
+   "dur": 1.5,
+   "fout": 0.7
+  },
+  {
+   "f": "camlenta.mp3",
+   "t": 16.75,
+   "peak": -9
+  },
+  {
+   "f": "sinal.mp3",
+   "t": 18.26,
+   "peak": -11
+  },
+  {
+   "f": "sinal.mp3",
+   "t": 18.72,
+   "peak": -14,
+   "pitch": 1.2
+  },
+  {
+   "f": "sinal.mp3",
+   "t": 20.8,
+   "peak": -10,
+   "pitch": 0.8
+  },
+  {
+   "f": "alarme.mp3",
+   "t": 26.26,
+   "peak": -7
+  },
+  {
+   "f": "impacto.mp3",
+   "t": 26.31,
+   "peak": -9
+  },
+  {
+   "f": "sinal.mp3",
+   "t": 28.44,
+   "peak": -9
+  },
+  {
+   "f": "arrepio.mp3",
+   "t": 33.74,
+   "peak": -15
+  },
+  {
+   "f": "adrenalina.mp3",
+   "t": 35.23,
+   "peak": -8
+  },
+  {
+   "f": "powerup.mp3",
+   "t": 35.6,
+   "peak": -12
+  },
+  {
+   "f": "impacto.mp3",
+   "t": 38.2,
+   "peak": -5
+  },
+  {
+   "f": "adrenalina.mp3",
+   "t": 40.5,
+   "peak": -13,
+   "pitch": 1.15
+  },
+  {
+   "f": "coracao.mp3",
+   "t": 43.45,
+   "peak": -7,
+   "dur": 2.6,
+   "fin": 0.2,
+   "fout": 0.5
+  },
+  {
+   "f": "suspiro.mp3",
+   "t": 47.0,
+   "peak": -14,
+   "dur": 2.4,
+   "fout": 0.8
+  },
+  {
+   "f": "pupila.mp3",
+   "t": 50.72,
+   "peak": -8
+  },
+  {
+   "f": "acucar.mp3",
+   "t": 53.59,
+   "peak": -9
+  },
+  {
+   "f": "powerup.mp3",
+   "t": 58.6,
+   "peak": -7
+  },
+  {
+   "f": "impacto.mp3",
+   "t": 59.7,
+   "peak": -10
+  },
+  {
+   "f": "arrepio.mp3",
+   "t": 61.61,
+   "peak": -16,
+   "pitch": 0.8
+  },
+  {
+   "f": "barriga.mp3",
+   "t": 64.6,
+   "peak": -8
+  },
+  {
+   "f": "arrepio.mp3",
+   "t": 67.55,
+   "peak": -8
+  },
+  {
+   "f": "sinal.mp3",
+   "t": 71.3,
+   "peak": -10
+  },
+  {
+   "f": "impacto.mp3",
+   "t": 71.45,
+   "peak": -9
+  },
+  {
+   "f": "sinal.mp3",
+   "t": 75.32,
+   "peak": -12,
+   "pitch": 1.3
+  },
+  {
+   "f": "arrepio.mp3",
+   "t": 80.2,
+   "peak": -10
+  },
+  {
+   "f": "gato.mp3",
+   "t": 82.95,
+   "peak": -6
+  },
+  {
+   "f": "calma.mp3",
+   "t": 87.6,
+   "peak": -9,
+   "fin": 0.3,
+   "fout": 1.5
+  },
+  {
+   "f": "heartbeat.mp3",
+   "t": 89.2,
+   "peak": -17,
+   "dur": 6.0,
+   "fin": 1.0,
+   "fout": 2.0
+  },
+  {
+   "f": "heartbeat.mp3",
+   "t": 95.6,
+   "peak": -18,
+   "dur": 3.5,
+   "fin": 0.5,
+   "fout": 1.5
+  },
+  {
+   "f": "vinheta.mp3",
+   "t": 107.3,
+   "peak": -4
+  }
+ ]
+}
