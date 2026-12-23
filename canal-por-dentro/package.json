@@ -1,1 +1,1 @@
-{"type":"module"}
+{"type":"module","dependencies":{"@fontsource/roboto-condensed":"^5.3.1","three":"^0.170.0"}}

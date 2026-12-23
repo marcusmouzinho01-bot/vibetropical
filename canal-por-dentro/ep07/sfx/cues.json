@@ -1,0 +1,232 @@
+[
+{
+"f": "sumir.mp3",
+"t": 0.9,
+"peak": -10
+},
+{
+"f": "cinema.mp3",
+"t": 2.3,
+"peak": -24,
+"dur": 6,
+"fin": 0.3,
+"fout": 1.5
+},
+{
+"f": "whoosh.mp3",
+"t": 2.35,
+"peak": -16
+},
+{
+"f": "whoosh.mp3",
+"t": 3.7,
+"peak": -18,
+"pitch": 1.1
+},
+{
+"f": "impacto.mp3",
+"t": 5.1,
+"peak": -14
+},
+{
+"f": "sumir.mp3",
+"t": 7.14,
+"peak": -9
+},
+{
+"f": "piscar.mp3",
+"t": 7.84,
+"peak": -16
+},
+{
+"f": "apagao.mp3",
+"t": 9.18,
+"peak": -7
+},
+{
+"f": "whoosh.mp3",
+"t": 11.45,
+"peak": -14,
+"pitch": 0.8
+},
+{
+"f": "luz.mp3",
+"t": 12.9,
+"peak": -13
+},
+{
+"f": "luz.mp3",
+"t": 14.5,
+"peak": -16,
+"pitch": 1.1
+},
+{
+"f": "transparente.mp3",
+"t": 15.1,
+"peak": -16
+},
+{
+"f": "luz.mp3",
+"t": 16.64,
+"peak": -15
+},
+{
+"f": "sinal.mp3",
+"t": 17.66,
+"peak": -12
+},
+{
+"f": "transparente.mp3",
+"t": 19.88,
+"peak": -11
+},
+{
+"f": "luz.mp3",
+"t": 21.0,
+"peak": -10,
+"pitch": 0.9
+},
+{
+"f": "impacto.mp3",
+"t": 23.85,
+"peak": -10
+},
+{
+"f": "transparente.mp3",
+"t": 25.6,
+"peak": -14,
+"pitch": 1.15
+},
+{
+"f": "luz.mp3",
+"t": 27.2,
+"peak": -14,
+"pitch": 0.85
+},
+{
+"f": "desfoque.mp3",
+"t": 28.25,
+"peak": -10
+},
+{
+"f": "catraca.mp3",
+"t": 30.74,
+"peak": -6
+},
+{
+"f": "pipoca.mp3",
+"t": 32.08,
+"peak": -8
+},
+{
+"f": "pipoca-voa.mp3",
+"t": 33.86,
+"peak": -11
+},
+{
+"f": "whoosh.mp3",
+"t": 34.3,
+"peak": -16
+},
+{
+"f": "ideia.mp3",
+"t": 36.09,
+"peak": -10
+},
+{
+"f": "piscar.mp3",
+"t": 37.86,
+"peak": -10
+},
+{
+"f": "impacto.mp3",
+"t": 38.54,
+"peak": -14
+},
+{
+"f": "whoosh.mp3",
+"t": 39.6,
+"peak": -15
+},
+{
+"f": "piscar.mp3",
+"t": 41.4,
+"peak": -13,
+"pitch": 0.9
+},
+{
+"f": "gritos.mp3",
+"t": 43.42,
+"peak": -10,
+"dur": 3.2,
+"fout": 0.8
+},
+{
+"f": "whoosh.mp3",
+"t": 45.9,
+"peak": -16,
+"pitch": 0.85
+},
+{
+"f": "floresta.mp3",
+"t": 48.55,
+"peak": -18,
+"dur": 6,
+"fin": 0.4
+},
+{
+"f": "floresta.mp3",
+"t": 54.5,
+"peak": -20,
+"dur": 6,
+"fout": 2
+},
+{
+"f": "whoosh.mp3",
+"t": 48.6,
+"peak": -12,
+"pitch": 0.8
+},
+{
+"f": "transparente.mp3",
+"t": 50.4,
+"peak": -18
+},
+{
+"f": "sinal.mp3",
+"t": 52.6,
+"peak": -16,
+"pitch": 0.8
+},
+{
+"f": "transparente.mp3",
+"t": 56.6,
+"peak": -10
+},
+{
+"f": "piscar.mp3",
+"t": 37.56,
+"peak": -11,
+"pitch": 0.85
+},
+{
+"f": "impacto.mp3",
+"t": 62.42,
+"peak": -12
+},
+{
+"f": "sumir.mp3",
+"t": 64.6,
+"peak": -12
+},
+{
+"f": "whoosh.mp3",
+"t": 65.7,
+"peak": -15
+},
+{
+"f": "ideia.mp3",
+"t": 67.74,
+"peak": -13
+}
+]

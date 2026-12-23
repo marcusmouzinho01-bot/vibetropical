@@ -30,6 +30,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `ep05-audio-guia.mp3` | Áudio do EP. 05 (narração + efeitos) para montar a versão 3D |
 | `ep06-susto-2d-com-efeitos.mp4` | EP. 06, 1:50: o que acontece no corpo quando você leva um susto (adrenalina, luta ou fuga), 2D com efeitos visuais e sonoros |
 | `capa-ep06.png` | Capa do EP. 06 |
+| `ep07-invisivel-3d-com-efeitos.mp4` | EP. 07, 1:12: e se você ficasse invisível? Animação 3D de verdade (three.js), cortes rápidos, legendas de 2–4 palavras |
+| `capa-ep07.png` | Capa do EP. 07 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -123,4 +125,31 @@ python3 tools/envelope.py ep06/narracao.mp3 ep06/envelope.json
 EP=src/ep06.js DATA=ep06 node tools/render.mjs video 110.5 saida/ep06-susto-2d.mp4
 python3 tools/sfx_mix.py ep06 saida/ep06-susto-2d.mp4 saida/ep06-susto-2d-com-efeitos.mp4
 node tools/images.mjs capa-ep06      # EPNUM=04 muda o número do episódio na capa e no vídeo
+```
+
+## EP. 07 — E se você ficasse invisível? (3D de verdade)
+
+É o primeiro episódio em 3D real, no estilo dos vídeos virais de "e se você tivesse um poder?":
+- personagens low-poly com sombreamento toon e rosto desenhado;
+- grão de filme, vinheta, aberração cromática, bloom e light leaks;
+- um corte a cada ~1,8 s, com câmera sempre em movimento (push-in e dutch angle);
+- legendas de 2–4 palavras com a palavra-chave em amarelo.
+
+O roteiro segue esta estrutura: poder → "moleza, foi o que ele pensou" → a ciência estraga → "agora piora" → truque esperto → fato real com número → pergunta → CTA.
+
+**Arquivos:**
+- `ep07/roteiro.txt`: roteiro.
+- `ep07/sfx/`: narração (ElevenLabs, voz Carlitos) e 17 efeitos.
+- `src3d/world.js`: motor (renderizador, pós-processamento, câmera, legendas, personagem `makePerson` com poses, expressões e efeito de invisibilidade).
+- `src3d/sets.js`: cenários (saguão do cinema, sala, olho por dentro, floresta com a rã-de-vidro).
+- `src3d/ep07.js`: os 40 planos.
+
+O render usa Chromium sem tela com WebGL (SwiftShader), a ~1 s por quadro, por isso a primeira etapa é `npm install`.
+
+```
+npm install                                   # three.js + fonte Roboto Condensed
+python3 tools/ep07_build.py                   # alinha legendas, narração e efeitos
+EP=src3d/ep07.js DATA=ep07 node tools/render3d.mjs stills 1.0,20.0 /tmp/quadros   # quadros de teste
+EP=src3d/ep07.js DATA=ep07 node tools/render3d.mjs video 71.5 saida/ep07-invisivel-3d.mp4
+python3 tools/sfx_mix.py ep07 saida/ep07-invisivel-3d.mp4 saida/ep07-invisivel-3d-com-efeitos.mp4
 ```
