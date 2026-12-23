@@ -36,6 +36,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `capa-ep04-musculo.png` | Capa do EP. 04 (academia) |
 | `ep08-gordura-3d-com-efeitos.mp4` | EP. 08, 1:28: para onde vai a gordura quando você emagrece? 3D com o Professor Pino e o Téo |
 | `capa-ep08-gordura.png` | Capa do EP. 08 |
+| `ep09-iphone-3d-com-efeitos.mp4` | EP. 09, 0:58: como é por dentro do iPhone 17 Pro Max? 3D com o Professor Pino e o Téo |
+| `capa-ep09-iphone.png` | Capa do EP. 09 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -216,4 +218,32 @@ python3 tools/ep08_build.py
 EP=src3d/ep08.js DATA=ep08 node tools/render3d.mjs video 87.6 saida/ep08-gordura-3d.mp4
 python3 tools/sfx_mix.py ep08 saida/ep08-gordura-3d.mp4 saida/ep08-gordura-3d-com-efeitos.mp4
 NOCAP=1 EP=src3d/ep08.js DATA=ep08 node tools/render3d.mjs stills 500 /tmp/capa   # quadro limpo da capa
+```
+
+## EP. 09 — Como é por dentro do iPhone 17 Pro Max? (3D)
+
+O gancho: tem água dentro de um celular de mais de 10 mil reais, e é de propósito. O Professor Pino abre o aparelho peça por peça.
+
+A ciência do roteiro (desmontagem da iFixit e páginas oficiais da Apple):
+- a tela chega a 3.000 nits de pico ao ar livre;
+- o chip A19 Pro é feito em 3 nm, com bilhões de transistores (mais de mil cabem na largura de um fio de cabelo);
+- a câmara de vapor guarda água deionizada e é soldada a laser no corpo de alumínio: o chip esquenta, a água vira vapor, espalha o calor e condensa de novo;
+- a bateria tem cerca de 5.000 mAh (5.088 mAh na versão só com eSIM) e a cola dela solta com corrente elétrica;
+- são três câmeras de 48 MP; na teleobjetiva, a luz bate 4 vezes num tetraprisma, com zoom de qualidade óptica de até 8×;
+- a vibração vem de um peso que balança, empurrado por ímãs (motor háptico);
+- o aparelho tem cerca de 8,75 mm de espessura.
+
+O modelo 3D é genérico (sem logotipo).
+
+**Arquivos:**
+- `ep09/roteiro.txt`: roteiro.
+- `ep09/sfx/`: efeitos sonoros, com as 106 marcações em `ep09/cues.py`.
+- `src3d/phone.js`: o celular com as peças internas (tela, placa e chip, câmara de vapor, bateria, câmeras, motor de vibração), o palco, e os cenários do chip, da câmara de vapor, do prisma e do motor de vibração.
+- `src3d/ep09.js`: os 24 planos e a capa.
+
+```
+python3 tools/ep09_build.py
+EP=src3d/ep09.js DATA=ep09 node tools/render3d.mjs video 58.4 saida/ep09-iphone-3d.mp4
+python3 tools/sfx_mix.py ep09 saida/ep09-iphone-3d.mp4 saida/ep09-iphone-3d-com-efeitos.mp4
+NOCAP=1 EP=src3d/ep09.js DATA=ep09 node tools/render3d.mjs stills 500 /tmp/capa   # quadro limpo da capa
 ```
