@@ -32,8 +32,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `capa-ep06.png` | Capa do EP. 06 |
 | `ep07-invisivel-3d-com-efeitos.mp4` | EP. 07, 1:12: e se você ficasse invisível? Animação 3D de verdade (three.js), cortes rápidos, legendas de 2–4 palavras |
 | `capa-ep07.png` | Capa do EP. 07 |
-| `ep07-musculo-3d-com-efeitos.mp4` | EP. 07 (academia), 1:30: como o músculo cresce na academia e com suplementos. 3D com o Professor Pino e o Téo |
-| `capa-ep07-musculo.png` | Capa do EP. 07 (academia) |
+| `ep07-musculo-3d-com-efeitos.mp4` | EP. 04 (academia), 1:30: como o músculo cresce na academia e com suplementos. 3D com o Professor Pino e o Téo |
+| `capa-ep04-musculo.png` | Capa do EP. 04 (academia) |
 | `ep08-gordura-3d-com-efeitos.mp4` | EP. 08, 1:28: para onde vai a gordura quando você emagrece? 3D com o Professor Pino e o Téo |
 | `capa-ep08-gordura.png` | Capa do EP. 08 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
@@ -158,7 +158,7 @@ EP=src3d/ep07.js DATA=ep07 node tools/render3d.mjs video 71.5 saida/ep07-invisiv
 python3 tools/sfx_mix.py ep07 saida/ep07-invisivel-3d.mp4 saida/ep07-invisivel-3d-com-efeitos.mp4
 ```
 
-## EP. 07 — Como o músculo cresce na academia e com suplementos (3D)
+## EP. 04 — Como o músculo cresce na academia e com suplementos (3D)
 
 O Professor Pino apresenta em 3D: careca, tufos brancos, óculos verde-água, bigode, jaleco, gravata-borboleta e lápis na orelha. Ele mergulha no braço do Téo, um novato de regata e faixa na testa que quer crescer só com whey.
 
