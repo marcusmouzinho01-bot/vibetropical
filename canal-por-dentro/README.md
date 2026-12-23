@@ -34,6 +34,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `capa-ep07.png` | Capa do EP. 07 |
 | `ep07-musculo-3d-com-efeitos.mp4` | EP. 07 (academia), 1:30: como o músculo cresce na academia e com suplementos. 3D com o Professor Pino e o Téo |
 | `capa-ep07-musculo.png` | Capa do EP. 07 (academia) |
+| `ep08-gordura-3d-com-efeitos.mp4` | EP. 08, 1:28: para onde vai a gordura quando você emagrece? 3D com o Professor Pino e o Téo |
+| `capa-ep08-gordura.png` | Capa do EP. 08 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -183,4 +185,35 @@ python3 tools/ep07m_build.py
 EP=src3d/ep07m.js DATA=ep07m node tools/render3d.mjs video 89.6 saida/ep07-musculo-3d.mp4
 python3 tools/sfx_mix.py ep07m saida/ep07-musculo-3d.mp4 saida/ep07-musculo-3d-com-efeitos.mp4
 NOCAP=1 EP=src3d/ep07m.js DATA=ep07m node tools/render3d.mjs stills 500.5 /tmp/capa   # quadro limpo da capa
+```
+
+## EP. 08 — Para onde vai a gordura quando você emagrece? (3D)
+
+O Téo quer perder a barriga até o verão com mil abdominais por dia e muito suor. O Professor Pino mergulha na barriga dele.
+
+A ciência do roteiro:
+- a gordura fica guardada nas células de gordura, como bexigas cheias de óleo;
+- quando o gasto de energia passa do que se come, o corpo dá o sinal para abrir o estoque;
+- uma enzima (lipase) corta a gordura em pedaços, que vão pelo sangue até os músculos;
+- as mitocôndrias queimam esses pedaços com oxigênio e sobra gás carbônico e água;
+- de cada 10 kg de gordura perdida, cerca de 8,4 kg saem pela respiração (como CO2) e 1,6 kg saem como água (xixi, suor, vapor);
+- respirar mais rápido não emagrece: quem manda é o gasto de energia;
+- suor é só água, que volta quando a pessoa bebe;
+- abdominal não tira gordura só da barriga: o corpo tira do corpo inteiro;
+- as células de gordura quase não somem, só murcham, por isso a gordura volta fácil se o hábito voltar.
+
+No trecho do plano novo aparece o aviso "Para mudar a dieta, converse com um profissional de saúde."
+
+**Arquivos:**
+- `ep08/roteiro.txt`: roteiro.
+- `ep08/sfx/`: 24 efeitos sonoros, com as marcações em `ep08/cues.py`.
+- `src3d/fat.js`: cenários (tecido de gordura, vaso sanguíneo, mitocôndria, praia) e objetos (moléculas de CO2, H2O e O2, triglicerídeo, enzima, gotas, estrelas de tontura).
+- `src3d/ep08.js`: os 39 planos e a capa.
+- `src3d/world.js`: o `makePerson` ganhou `belly()` (barriga).
+
+```
+python3 tools/ep08_build.py
+EP=src3d/ep08.js DATA=ep08 node tools/render3d.mjs video 87.6 saida/ep08-gordura-3d.mp4
+python3 tools/sfx_mix.py ep08 saida/ep08-gordura-3d.mp4 saida/ep08-gordura-3d-com-efeitos.mp4
+NOCAP=1 EP=src3d/ep08.js DATA=ep08 node tools/render3d.mjs stills 500 /tmp/capa   # quadro limpo da capa
 ```
