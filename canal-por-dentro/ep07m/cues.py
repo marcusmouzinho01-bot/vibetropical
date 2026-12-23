@@ -1,0 +1,26 @@
+def C(f, t, peak, **k):
+    d = {'f': f + '.mp3', 't': t, 'peak': peak}; d.update(k); return d
+cues = [
+  C('academia', 0.0, -26, dur=6.3, fin=0.2, fout=1.0),
+  C('halter', 1.9, -14), C('whoosh', 3.25, -16), C('piscar', 3.5, -18), C('whoosh', 4.45, -16),
+  C('pote', 4.95, -13), C('impacto', 6.38, -12), C('whoosh', 7.9, -15), C('pino-pop', 7.98, -10),
+  C('academia', 7.98, -28, dur=3.2, fin=0.3, fout=0.8), C('whoosh', 10.9, -12, pitch=0.85),
+  C('desfoque', 11.0, -16), C('halter', 12.3, -15), C('esforco', 12.5, -16),
+  C('rasgo', 13.4, -11), C('sinal', 15.4, -16), C('whoosh', 16.7, -17),
+  C('celulas', 19.2, -14), C('celulas', 21.3, -17, pitch=1.15), C('luz', 22.35, -15),
+  C('obra', 23.3, -15), C('whoosh', 26.0, -17), C('ideia', 27.45, -16), C('ideia', 28.1, -16, pitch=1.2),
+  C('flex', 28.9, -13), C('whoosh', 30.1, -17), C('buzzer', 33.6, -12),
+  C('academia', 34.5, -28, dur=2.4, fin=0.2, fout=0.6), C('whoosh', 36.8, -17),
+  C('ronco', 37.0, -16), C('contador', 39.9, -15), C('ronco', 41.1, -17, pitch=0.95), C('luz', 43.5, -14),
+  C('whoosh', 44.85, -16), C('halter', 45.6, -17), C('halter', 46.6, -17), C('buzzer', 47.9, -15, pitch=0.9),
+  C('impacto', 48.99, -11), C('pote', 50.05, -14), C('ideia', 51.9, -16), C('whoosh', 52.85, -17),
+  C('sinal', 53.6, -15), C('contador', 54.5, -16), C('whoosh', 58.25, -17), C('pote', 59.5, -17),
+  C('whoosh', 60.7, -16), C('ideia', 61.6, -13), C('bateria', 62.9, -13),
+  C('academia', 65.2, -28, dur=5.2, fin=0.3, fout=0.8), C('contador', 66.4, -15), C('contador', 67.1, -15, pitch=1.12),
+  C('whoosh', 67.6, -16), C('buzzer', 70.4, -15, pitch=1.1), C('impacto', 71.52, -12),
+  C('whoosh', 72.65, -16), C('halter', 73.5, -16), C('sinal', 74.2, -16), C('flex', 76.2, -15),
+  C('neuronios', 77.7, -13), C('neuronios', 79.2, -15, pitch=1.1), C('whoosh', 81.1, -16),
+  C('ideia', 81.2, -16), C('ideia', 81.8, -16, pitch=1.12), C('ideia', 82.1, -16, pitch=1.25), C('flex', 82.6, -15),
+  C('academia', 83.3, -28, dur=6.0, fin=0.3, fout=1.5), C('impacto', 84.85, -12), C('pino-pop', 86.0, -12),
+  C('sinal', 87.3, -15),
+]

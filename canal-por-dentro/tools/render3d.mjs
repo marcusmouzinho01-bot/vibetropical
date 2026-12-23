@@ -14,7 +14,7 @@ const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftsha
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
 p.on('pageerror', (e) => console.log('[pageerror]', e.message));
-await p.goto(`http://127.0.0.1:${srv.address().port}/src3d/index.html?ep=${EP}&data=${DATA}`);
+await p.goto(`http://127.0.0.1:${srv.address().port}/src3d/index.html?ep=${EP}&data=${DATA}${process.env.NOCAP ? '&nocap=1' : ''}`);
 await p.waitForFunction('window.ready === true', null, { timeout: 120000 });
 const draw = (t) => p.evaluate((t) => window.renderAt(t), t);
 const mode = process.argv[2];

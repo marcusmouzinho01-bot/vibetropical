@@ -32,6 +32,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `capa-ep06.png` | Capa do EP. 06 |
 | `ep07-invisivel-3d-com-efeitos.mp4` | EP. 07, 1:12: e se você ficasse invisível? Animação 3D de verdade (three.js), cortes rápidos, legendas de 2–4 palavras |
 | `capa-ep07.png` | Capa do EP. 07 |
+| `ep07-musculo-3d-com-efeitos.mp4` | EP. 07 (academia), 1:30: como o músculo cresce na academia e com suplementos. 3D com o Professor Pino e o Téo |
+| `capa-ep07-musculo.png` | Capa do EP. 07 (academia) |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -152,4 +154,33 @@ python3 tools/ep07_build.py                   # alinha legendas, narração e ef
 EP=src3d/ep07.js DATA=ep07 node tools/render3d.mjs stills 1.0,20.0 /tmp/quadros   # quadros de teste
 EP=src3d/ep07.js DATA=ep07 node tools/render3d.mjs video 71.5 saida/ep07-invisivel-3d.mp4
 python3 tools/sfx_mix.py ep07 saida/ep07-invisivel-3d.mp4 saida/ep07-invisivel-3d-com-efeitos.mp4
+```
+
+## EP. 07 — Como o músculo cresce na academia e com suplementos (3D)
+
+O Professor Pino apresenta em 3D: careca, tufos brancos, óculos verde-água, bigode, jaleco, gravata-borboleta e lápis na orelha. Ele mergulha no braço do Téo, um novato de regata e faixa na testa que quer crescer só com whey.
+
+A ciência do roteiro:
+- o treino causa microlesões nas fibras;
+- as células-satélite se fundem à fibra e doam núcleos;
+- a fibra produz mais actina e miosina e engrossa (não surgem fibras novas);
+- a síntese de proteína fica alta por até 2 dias, e o hormônio do crescimento é liberado no sono profundo;
+- o ganho com proteína bate num teto perto de 1,6 g por kg por dia;
+- a creatina recarrega a energia rápida (ATP);
+- nas primeiras semanas, a força cresce porque o cérebro aprende a ativar mais fibras.
+
+Durante o trecho de suplementos aparece o aviso "Antes de usar suplemento, fale com um nutricionista."
+
+**Arquivos:**
+- `ep07m/roteiro.txt`: roteiro.
+- `ep07m/sfx/`: 22 efeitos sonoros, com as marcações em `ep07m/cues.py`.
+- `src3d/gym.js`: cenários (academia, laboratório da fibra muscular com sarcômero, quarto à noite, estúdio com gráfico da proteína, bateria de ATP e neurônios).
+- `src3d/ep07m.js`: os 50 planos.
+- `src3d/world.js`: o `makePerson` ganhou jaleco, óculos, bigode, tufos, careca, regata, short, faixa e `muscle()`.
+
+```
+python3 tools/ep07m_build.py
+EP=src3d/ep07m.js DATA=ep07m node tools/render3d.mjs video 89.6 saida/ep07-musculo-3d.mp4
+python3 tools/sfx_mix.py ep07m saida/ep07-musculo-3d.mp4 saida/ep07-musculo-3d-com-efeitos.mp4
+NOCAP=1 EP=src3d/ep07m.js DATA=ep07m node tools/render3d.mjs stills 500.5 /tmp/capa   # quadro limpo da capa
 ```
