@@ -38,6 +38,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `capa-ep08-gordura.png` | Capa do EP. 08 |
 | `ep09-iphone-3d-com-efeitos.mp4` | EP. 09, 0:58: como é por dentro do iPhone 17 Pro Max? 3D com o Professor Pino e o Téo |
 | `capa-ep09-iphone.png` | Capa do EP. 09 |
+| `ep10-papai-noel-3d-com-efeitos.mp4` | EP. 10 (Natal), 1:02: como o Papai Noel vai entrar pela chaminé? 3D com o Professor Pino, o Téo e o Papai Noel |
+| `capa-ep10-natal.png` | Capa do EP. 10 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -246,4 +248,30 @@ python3 tools/ep09_build.py
 EP=src3d/ep09.js DATA=ep09 node tools/render3d.mjs video 58.4 saida/ep09-iphone-3d.mp4
 python3 tools/sfx_mix.py ep09 saida/ep09-iphone-3d.mp4 saida/ep09-iphone-3d-com-efeitos.mp4
 NOCAP=1 EP=src3d/ep09.js DATA=ep09 node tools/render3d.mjs stills 500 /tmp/capa   # quadro limpo da capa
+```
+
+## EP. 10 — Como o Papai Noel vai entrar pela chaminé? (3D, Natal)
+
+O gancho: a chaminé tem 30 cm e a barriga do Papai Noel tem o dobro. O Professor Pino testa as ideias, e o final mantém a magia para as crianças.
+
+O que o roteiro usa:
+- **Teste 1, pular:** a barriga aperta nos tijolos e o atrito segura a roupa;
+- **Teste 2, copiar o gato:** a clavícula do gato é solta (não se liga a outros ossos), a nossa é presa ao esterno e ao ombro;
+- **Lareira acesa:** o ar quente e a fumaça sobem pela chaminé;
+- **O segredo:** no poema "A Visit from St. Nicholas" (1823), ele encosta o dedo no nariz, balança a cabeça e sobe pela chaminé;
+- **No Brasil:** quase nenhuma casa tem chaminé, então ele usa a chave mágica.
+
+Durante os testes aparece o aviso "Nunca entre numa chaminé: é perigoso!".
+
+**Arquivos:**
+- `ep10/roteiro.txt`: roteiro. `ep10/sfx/`: efeitos (sinos, "ho ho ho", vento, lareira, magia, porta…), com as marcações em `ep10/cues.py`.
+- `tools/caixinha_natal.py`: caixinha de música de "Jingle Bells" (1857, domínio público), sintetizada em código.
+- `src3d/natal.js`: cenários (telhado com neve, chaminé em corte, sala com lareira, casa brasileira) e personagens (Papai Noel, rena, gato). `src3d/ep10.js`: os planos e a capa.
+
+```
+python3 tools/caixinha_natal.py ep10/sfx/musica-natal.mp3 62
+python3 tools/ep10_build.py
+EP=src3d/ep10.js DATA=ep10 node tools/render3d.mjs video 62 saida/ep10-papai-noel-3d.mp4
+python3 tools/sfx_mix.py ep10 saida/ep10-papai-noel-3d.mp4 saida/ep10-papai-noel-3d-com-efeitos.mp4
+NOCAP=1 EP=src3d/ep10.js DATA=ep10 node tools/render3d.mjs stills 500 /tmp/capa && node tools/capa_ep10.mjs /tmp/capa/f_500.00.png saida/capa-ep10-natal.png
 ```
