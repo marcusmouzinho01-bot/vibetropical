@@ -272,6 +272,7 @@ Durante os testes aparece o aviso "Nunca entre numa chaminé: é perigoso!".
 python3 tools/caixinha_natal.py ep10/sfx/musica-natal.mp3 62
 python3 tools/ep10_build.py
 EP=src3d/ep10.js DATA=ep10 node tools/render3d.mjs video 62 saida/ep10-papai-noel-3d.mp4
-python3 tools/sfx_mix.py ep10 saida/ep10-papai-noel-3d.mp4 saida/ep10-papai-noel-3d-com-efeitos.mp4
+python3 tools/sfx_mix.py ep10 saida/ep10-papai-noel-3d.mp4 /tmp/mix.mp4
+ffmpeg -i /tmp/mix.mp4 -c:v libx264 -b:v 9M -maxrate 13M -bufsize 20M -pix_fmt yuv420p -af "volume=1.6dB,alimiter=limit=0.9:level=false" -ar 44100 -c:a aac -b:a 192k -movflags +faststart saida/ep10-papai-noel-3d-com-efeitos.mp4
 NOCAP=1 EP=src3d/ep10.js DATA=ep10 node tools/render3d.mjs stills 500 /tmp/capa && node tools/capa_ep10.mjs /tmp/capa/f_500.00.png saida/capa-ep10-natal.png
 ```
