@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Caixinha de música de Natal: "Jingle Bells" (J. Pierpont, 1857, domínio público), sintetizada com numpy.
-Uso: python3 tools/caixinha_natal.py <saida.mp3> <duração_s>"""
+Com o 3º argumento "deck", toca "Deck the Halls" (melodia galesa do séc. XVI, domínio público).
+Uso: python3 tools/caixinha_natal.py <saida.mp3> <duração_s> [deck]"""
 import sys, subprocess, numpy as np
 out, dur = sys.argv[1], float(sys.argv[2]); SR = 44100; Q = 60 / 138  # semínima
 N = dict(C=72, D=74, E=76, F=77, G=79, A=81, g=67, B=83)
@@ -9,6 +10,12 @@ mel = [('E',1),('E',1),('E',2),('E',1),('E',1),('E',2),('E',1),('G',1),('C',1.5)
        ('E',1),('E',1),('E',2),('E',1),('E',1),('E',2),('E',1),('G',1),('C',1.5),('D',.5),('E',4),
        ('F',1),('F',1),('F',1.5),('F',.5),('F',1),('E',1),('E',1),('E',.5),('E',.5),('G',1),('G',1),('F',1),('D',1),('C',4)]
 ch = ['C','C','C','C','F','C','D7','G','C','C','C','C','F','C','G','C']; CH = dict(C=(48,64,67), F=(53,65,69), G=(55,62,67), D7=(50,66,69))
+if sys.argv[3:] == ['deck']:
+    N.update({'b':71, '#':78, 'c':84})
+    A = [('G',1.5),('F',.5),('E',1),('D',1),('C',1),('D',1),('E',1),('C',1),('D',.5),('E',.5),('F',.5),('D',.5),('E',1.5),('D',.5),('C',1),('b',1),('C',2)]
+    B = [('D',1.5),('E',.5),('F',1),('D',1),('E',1.5),('F',.5),('G',1),('D',1),('E',.5),('#',.5),('G',1),('A',.5),('B',.5),('c',1),('B',1),('A',1),('G',2)]
+    F = [('G',1.5),('F',.5),('E',1),('D',1),('C',1),('D',1),('E',1),('C',1),('A',.5),('A',.5),('A',.5),('A',.5),('G',1.5),('F',.5),('E',1),('D',1),('C',2)]
+    mel = A + A + B + F; ch = ['C','C','G','C','C','C','G','C','G','C','C','G','C','C','F','C']
 x = np.zeros(int(SR * (dur + 4)))
 def note(t, m, a, d=1.6):
     i = int(t * SR); n = np.arange(int(d * SR)) / SR; f = 440 * 2 ** ((m - 69) / 12)

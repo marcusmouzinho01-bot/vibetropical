@@ -40,6 +40,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `capa-ep09-iphone.png` | Capa do EP. 09 |
 | `ep10-papai-noel-3d-com-efeitos.mp4` | EP. 10 (Natal), 1:02: como o Papai Noel vai entrar pela chaminé? 3D com o Professor Pino, o Téo e o Papai Noel |
 | `capa-ep10-natal.png` | Capa do EP. 10 |
+| `ep11-papai-noel-uma-noite-3d-com-efeitos.mp4` | EP. 11 (Natal), 0:57: como o Papai Noel entrega tudo em uma noite só? 3D com o Professor Pino, o Téo e o Papai Noel |
+| `capa-ep11-natal.png` | Capa do EP. 11 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -276,3 +278,16 @@ python3 tools/sfx_mix.py ep10 saida/ep10-papai-noel-3d.mp4 /tmp/mix.mp4
 ffmpeg -i /tmp/mix.mp4 -c:v libx264 -b:v 9M -maxrate 13M -bufsize 20M -pix_fmt yuv420p -af "volume=1.6dB,alimiter=limit=0.9:level=false" -ar 44100 -c:a aac -b:a 192k -movflags +faststart saida/ep10-papai-noel-3d-com-efeitos.mp4
 NOCAP=1 EP=src3d/ep10.js DATA=ep10 node tools/render3d.mjs stills 500 /tmp/capa && node tools/capa_ep10.mjs /tmp/capa/f_500.00.png saida/capa-ep10-natal.png
 ```
+
+## EP. 11 — Como o Papai Noel entrega tudo em uma noite só? (3D, Natal)
+
+As contas do roteiro (hipóteses: 200 milhões de casas, uma a cada 500 m, 1 kg por casa):
+- **31 horas de noite:** viajando para o oeste, com os fusos horários (estimativa clássica dessa brincadeira);
+- **1.800 casas por segundo:** 200 milhões ÷ 111.600 s ≈ 1.792. Num piscar de olhos de 0,2 s, são cerca de 358;
+- **Brasil em 5 segundos:** 100 milhões de km ÷ 111.600 s ≈ 900 km/s; o Brasil tem cerca de 4.400 km de ponta a ponta;
+- **500 aviões:** 200 mil toneladas ÷ cerca de 400 t de um Boeing 747 carregado;
+- **O segredo:** Einstein mostrou que o tempo não passa igual para todos. O relógio que para o tempo é a parte de magia.
+
+**Arquivos:** `src3d/voo.js` (Terra com dia e noite, cidade, trenó, bola de fogo, relógios), `src3d/ep11.js` (planos e capa), `ep11/` (roteiro, narração, efeitos em `cues.py`, mapa `terra.png` feito por `tools/mapa_terra.py` com dados do Natural Earth). Música: "Deck the Halls" (domínio público), com `python3 tools/caixinha_natal.py ep11/sfx/musica-natal.mp3 57.5 deck`.
+
+Montagem: igual à do EP. 10, com `tools/ep11_build.py`, `EP=src3d/ep11.js DATA=ep11` e `tools/capa_ep11.mjs`.
