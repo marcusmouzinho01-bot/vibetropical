@@ -46,6 +46,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `capa-ep12-caes-fogos.png` | Capa do EP. 12 |
 | `ep13-como-funciona-o-remedio-3d-com-efeitos.mp4` | EP. 13, 1:00: como o remédio sabe onde dói? 3D com o Professor Pino, o Téo, o comprimido e o Paçoca escondido |
 | `capa-ep13-remedio.png` | Capa do EP. 13 |
+| `ep14-privada-por-dentro-3d-com-efeitos.mp4` | EP. 14, 1:00: o que tem dentro da privada? Versão 3D do EP. 03, com o Professor Pino num patinho de borracha |
+| `capa-ep14-privada.png` | Capa do EP. 14 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -317,3 +319,15 @@ Um comprimido perdido viaja pelo corpo: estômago, intestino, "alfândega" do f�
 **Arquivos:** `src3d/remedio.js` (comprimido, órgãos, fígado, máquina da dor), `src3d/ep13.js` (planos, mapa e capa), `ep13/` (roteiro, narração, efeitos em `cues.py`).
 
 Montagem: igual à do EP. 12, com `tools/ep13_build.py`, `EP=src3d/ep13.js DATA=ep13` e `tools/capa_ep13.mjs`.
+
+## EP. 14 — O que tem dentro da privada? (3D)
+
+Refilmagem em 3D do EP. 03, que teve boa visualização. O Professor Pino, encolhido num patinho de borracha, passeia pela caixa, pelo sifão e pelo cano.
+
+**Retenção:** gancho "não empurra, puxa", promessa da "coisa invisível" cumprida só no fim, mapa com cadeado, desafio do balde (contagem 3-2-1) e final em loop.
+
+**Fatos conferidos:** o sifão puxa a água e desliga quando entra ar, e a água parada bloqueia o cheiro (HowStuffWorks, Family Handyman, This Old House); as gotículas chegam a cerca de 1,5 m em 8 segundos (Universidade do Colorado em Boulder, 2022: vaso comercial com válvula, sem tampa, só com água limpa; o estudo não mede risco de doença); a tampa fechada só segura parte, porque escapa pelas frestas (revisão de 22 estudos citada na imprensa). **De conhecimento geral, sem fonte específica:** o balde que dá descarga.
+
+**Arquivos:** `src3d/privada.js` (vaso cortado ao meio com água, redemoinho, banheiro, patinho, cocozinho, fedor, gotinhas), `src3d/ep14.js` (planos, mapa e capa), `ep14/` (roteiro, narração, efeitos em `cues.py`).
+
+Montagem: igual à do EP. 13, com `tools/ep14_build.py`, `EP=src3d/ep14.js DATA=ep14` e `tools/capa_ep14.mjs`.
