@@ -42,6 +42,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `capa-ep10-natal.png` | Capa do EP. 10 |
 | `ep11-papai-noel-uma-noite-3d-com-efeitos.mp4` | EP. 11 (Natal), 0:57: como o Papai Noel entrega tudo em uma noite só? 3D com o Professor Pino, o Téo e o Papai Noel |
 | `capa-ep11-natal.png` | Capa do EP. 11 |
+| `ep12-caes-e-fogos-3d-com-efeitos.mp4` | EP. 12, 0:51: por que os cães têm medo de fogos? 3D com o Professor Pino, o Téo e o Paçoca (vira-lata caramelo) |
+| `capa-ep12-caes-fogos.png` | Capa do EP. 12 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -291,3 +293,13 @@ As contas do roteiro (hipóteses: 200 milhões de casas, uma a cada 500 m, 1 kg 
 **Arquivos:** `src3d/voo.js` (Terra com dia e noite, cidade, trenó, bola de fogo, relógios), `src3d/ep11.js` (planos e capa), `ep11/` (roteiro, narração, efeitos em `cues.py`, mapa `terra.png` feito por `tools/mapa_terra.py` com dados do Natural Earth). Música: "Deck the Halls" (domínio público), com `python3 tools/caixinha_natal.py ep11/sfx/musica-natal.mp3 57.5 deck`.
 
 Montagem: igual à do EP. 10, com `tools/ep11_build.py`, `EP=src3d/ep11.js DATA=ep11` e `tools/capa_ep11.mjs`.
+
+## EP. 12 — Por que os cães têm medo de fogos? (3D)
+
+Paçoca, um vira-lata caramelo, mostra o Ano Novo do ponto de vista dele; o Professor Pino entra no ouvido do cachorro, explica o susto e dá quatro dicas.
+
+**Fatos conferidos:** cães ouvem até cerca de 45 mil Hz e pessoas até cerca de 20 mil Hz (LSU, tabela de audição); percebem sons até cerca de quatro vezes mais longe (Dogs Trust); fogos passam de 150 dB de perto (Sierra Club). O medo vem também de não saber a origem nem a hora do barulho.
+
+**Arquivos:** `src3d/pet.js` (Paçoca, fogos, laje, sala, ouvido, cérebro), `src3d/ep12.js` (planos e capa), `ep12/` (roteiro, narração, efeitos em `cues.py`), `tools/sons_ep12.py` (assobio, trovão, tensão e caixinhas originais).
+
+Montagem: igual à do EP. 11, com `tools/ep12_build.py`, `EP=src3d/ep12.js DATA=ep12` e `tools/capa_ep12.mjs`.
