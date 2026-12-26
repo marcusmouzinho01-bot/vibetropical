@@ -1,0 +1,412 @@
+[
+{
+"s": 0.0,
+"e": 0.56,
+"text": "O *REMÉDIO*"
+},
+{
+"s": 0.56,
+"e": 1.24,
+"text": "*NÃO SABE*"
+},
+{
+"s": 1.24,
+"e": 1.96,
+"text": "ONDE *DÓI*!"
+},
+{
+"s": 1.96,
+"e": 2.64,
+"text": "ENTÃO *COMO*"
+},
+{
+"s": 2.64,
+"e": 2.9,
+"text": "É QUE ELE"
+},
+{
+"s": 2.9,
+"e": 3.6,
+"text": "*ACERTA*?"
+},
+{
+"s": 3.6,
+"e": 4.34,
+"text": "*PROFESSOR PINO*"
+},
+{
+"s": 4.34,
+"e": 4.94,
+"text": "AQUI!"
+},
+{
+"s": 4.94,
+"e": 5.38,
+"text": "FICA ATÉ"
+},
+{
+"s": 5.38,
+"e": 5.66,
+"text": "O *FINAL*,"
+},
+{
+"s": 5.66,
+"e": 6.18,
+"text": "PORQUE TEM"
+},
+{
+"s": 6.18,
+"e": 6.56,
+"text": "UM *ERRO*"
+},
+{
+"s": 6.56,
+"e": 7.22,
+"text": "COM *REMÉDIO*"
+},
+{
+"s": 7.22,
+"e": 7.96,
+"text": "QUE PODE *ACABAR*"
+},
+{
+"s": 7.96,
+"e": 8.78,
+"text": "COM O SEU *FÍGADO*."
+},
+{
+"s": 8.78,
+"e": 9.44,
+"text": "E TEM UM"
+},
+{
+"s": 9.44,
+"e": 9.84,
+"text": "*CACHORRO*"
+},
+{
+"s": 9.84,
+"e": 10.26,
+"text": "*ESCONDIDO*"
+},
+{
+"s": 10.26,
+"e": 10.86,
+"text": "NO *VÍDEO*."
+},
+{
+"s": 10.86,
+"e": 11.7,
+"text": "CONTA *QUANTAS*"
+},
+{
+"s": 11.7,
+"e": 12.78,
+"text": "*VEZES* ELE APARECE!"
+},
+{
+"s": 12.78,
+"e": 13.76,
+"text": "*ENGOLIU*!"
+},
+{
+"s": 13.76,
+"e": 14.64,
+"text": "*PRIMEIRA* PARADA:"
+},
+{
+"s": 14.64,
+"e": 15.76,
+"text": "O *ESTÔMAGO*."
+},
+{
+"s": 15.76,
+"e": 17.0,
+"text": "O *ÁCIDO* DESMANCHA"
+},
+{
+"s": 17.0,
+"e": 17.54,
+"text": "O *COMPRIMIDO*"
+},
+{
+"s": 17.54,
+"e": 18.82,
+"text": "EM *MIL* PEDACINHOS."
+},
+{
+"s": 18.82,
+"e": 19.78,
+"text": "*SEGUNDA* PARADA:"
+},
+{
+"s": 19.78,
+"e": 20.64,
+"text": "O *INTESTINO*."
+},
+{
+"s": 20.64,
+"e": 21.32,
+"text": "É *AQUI*"
+},
+{
+"s": 21.32,
+"e": 21.78,
+"text": "QUE ELE ENTRA"
+},
+{
+"s": 21.78,
+"e": 22.62,
+"text": "NO *SANGUE*!"
+},
+{
+"s": 22.62,
+"e": 23.34,
+"text": "SÓ QUE *ANTES*,"
+},
+{
+"s": 23.34,
+"e": 24.66,
+"text": "TEM A *ALFÂNDEGA*:"
+},
+{
+"s": 24.66,
+"e": 25.5,
+"text": "O *FÍGADO*."
+},
+{
+"s": 25.5,
+"e": 26.28,
+"text": "ELE *DESTRÓI*"
+},
+{
+"s": 26.28,
+"e": 26.68,
+"text": "UMA PARTE"
+},
+{
+"s": 26.68,
+"e": 27.28,
+"text": "DO *REMÉDIO*,"
+},
+{
+"s": 27.28,
+"e": 27.74,
+"text": "E *LIBERA*"
+},
+{
+"s": 27.74,
+"e": 28.32,
+"text": "O *RESTO*."
+},
+{
+"s": 28.32,
+"e": 28.76,
+"text": "AÍ É"
+},
+{
+"s": 28.76,
+"e": 29.82,
+"text": "*CORRENTEZA*!"
+},
+{
+"s": 29.82,
+"e": 30.36,
+"text": "EM MAIS OU MENOS"
+},
+{
+"s": 30.36,
+"e": 31.1,
+"text": "*UM MINUTO*,"
+},
+{
+"s": 31.1,
+"e": 31.7,
+"text": "ELE DÁ A *VOLTA*"
+},
+{
+"s": 31.7,
+"e": 32.76,
+"text": "NO CORPO *INTEIRO*."
+},
+{
+"s": 32.76,
+"e": 33.56,
+"text": "VAI ATÉ NO"
+},
+{
+"s": 33.56,
+"e": 34.52,
+"text": "*DEDÃO DO PÉ*!"
+},
+{
+"s": 34.52,
+"e": 35.34,
+"text": "ENTÃO *POR QUE*"
+},
+{
+"s": 35.34,
+"e": 36.6,
+"text": "SÓ A *DOR* SOME?"
+},
+{
+"s": 36.6,
+"e": 37.08,
+"text": "PORQUE ONDE"
+},
+{
+"s": 37.08,
+"e": 37.64,
+"text": "*MACHUCOU*,"
+},
+{
+"s": 37.64,
+"e": 38.28,
+"text": "O CORPO TEM"
+},
+{
+"s": 38.28,
+"e": 38.8,
+"text": "UMA *MÁQUINA*"
+},
+{
+"s": 38.8,
+"e": 39.52,
+"text": "QUE *FABRICA*"
+},
+{
+"s": 39.52,
+"e": 40.3,
+"text": "O *ALARME* DA DOR."
+},
+{
+"s": 40.3,
+"e": 41.1,
+"text": "E O *REMÉDIO*"
+},
+{
+"s": 41.1,
+"e": 41.46,
+"text": "*TRAVA*"
+},
+{
+"s": 41.46,
+"e": 42.34,
+"text": "ESSA *MÁQUINA*!"
+},
+{
+"s": 42.34,
+"e": 43.68,
+"text": "*SILÊNCIO*..."
+},
+{
+"s": 43.68,
+"e": 44.72,
+"text": "A DOR *PASSOU*."
+},
+{
+"s": 44.72,
+"e": 45.32,
+"text": "E O *ERRO*?"
+},
+{
+"s": 45.32,
+"e": 46.04,
+"text": "É ACHAR"
+},
+{
+"s": 46.04,
+"e": 46.68,
+"text": "QUE *NÃO FEZ*"
+},
+{
+"s": 46.68,
+"e": 47.18,
+"text": "*EFEITO*,"
+},
+{
+"s": 47.18,
+"e": 47.88,
+"text": "E TOMAR *OUTRO*"
+},
+{
+"s": 47.88,
+"e": 48.88,
+"text": "*ANTES* DA HORA."
+},
+{
+"s": 48.88,
+"e": 49.52,
+"text": "ELE PODE LEVAR"
+},
+{
+"s": 49.52,
+"e": 50.24,
+"text": "ATÉ *UMA HORA*"
+},
+{
+"s": 50.24,
+"e": 51.08,
+"text": "PRA *AGIR*!"
+},
+{
+"s": 51.08,
+"e": 51.54,
+"text": "SE A *DOSE*"
+},
+{
+"s": 51.54,
+"e": 52.38,
+"text": "PASSA DO *LIMITE*,"
+},
+{
+"s": 52.38,
+"e": 53.02,
+"text": "O *FÍGADO*"
+},
+{
+"s": 53.02,
+"e": 53.96,
+"text": "*NÃO DÁ CONTA*."
+},
+{
+"s": 53.96,
+"e": 54.98,
+"text": "ENTÃO *RESPEITA*"
+},
+{
+"s": 54.98,
+"e": 55.76,
+"text": "A *BULA*!"
+},
+{
+"s": 55.76,
+"e": 56.04,
+"text": "E AÍ,"
+},
+{
+"s": 56.04,
+"e": 56.82,
+"text": "QUANTOS *CACHORROS*"
+},
+{
+"s": 56.82,
+"e": 57.72,
+"text": "VOCÊ *ACHOU*?"
+},
+{
+"s": 57.72,
+"e": 58.46,
+"text": "*COMENTA*!"
+},
+{
+"s": 58.46,
+"e": 58.92,
+"text": "PORQUE *AGORA*"
+},
+{
+"s": 58.92,
+"e": 59.9,
+"text": "VOCÊ JÁ *SABE*:"
+}
+]

@@ -44,6 +44,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `capa-ep11-natal.png` | Capa do EP. 11 |
 | `ep12-caes-e-fogos-3d-com-efeitos.mp4` | EP. 12, 0:51: por que os cães têm medo de fogos? 3D com o Professor Pino, o Téo e o Paçoca (vira-lata caramelo) |
 | `capa-ep12-caes-fogos.png` | Capa do EP. 12 |
+| `ep13-como-funciona-o-remedio-3d-com-efeitos.mp4` | EP. 13, 1:00: como o remédio sabe onde dói? 3D com o Professor Pino, o Téo, o comprimido e o Paçoca escondido |
+| `capa-ep13-remedio.png` | Capa do EP. 13 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -303,3 +305,15 @@ Paçoca, um vira-lata caramelo, mostra o Ano Novo do ponto de vista dele; o Prof
 **Arquivos:** `src3d/pet.js` (Paçoca, fogos, laje, sala, ouvido, cérebro), `src3d/ep12.js` (planos e capa), `ep12/` (roteiro, narração, efeitos em `cues.py`), `tools/sons_ep12.py` (assobio, trovão, tensão e caixinhas originais).
 
 Montagem: igual à do EP. 11, com `tools/ep12_build.py`, `EP=src3d/ep12.js DATA=ep12` e `tools/capa_ep12.mjs`.
+
+## EP. 13 — Como o remédio sabe onde dói? (3D)
+
+Um comprimido perdido viaja pelo corpo: estômago, intestino, "alfândega" do fígado, sangue e a máquina que fabrica o alarme da dor.
+
+**Retenção:** gancho com contradição, promessa do "erro" só no final, mapa da viagem com cadeado, jogo do cachorro escondido (5 aparições: 15,7 s no estômago; 19,2 s no intestino; 22,6 s na esteira do fígado; 28,3 s no sangue; 38,2 s atrás da máquina; o cartaz "Procurado" não vale) e final em loop com a primeira frase.
+
+**Fatos conferidos:** o ibuprofeno é absorvido principalmente no intestino e bloqueia a enzima COX, que produz as prostaglandinas ligadas à dor (News-Medical, Universidade de Bristol); o pico no sangue costuma vir em 1 a 2 horas, com variação entre pessoas (PubMed 23969325); excesso de paracetamol pode lesar o fígado (Manual MSD). **De conhecimento geral, sem fonte consultada:** a passagem pelo fígado antes da circulação e a volta do sangue em cerca de 1 minuto. A explicação da "máquina" vale para anti-inflamatórios como o ibuprofeno, não para todo remédio.
+
+**Arquivos:** `src3d/remedio.js` (comprimido, órgãos, fígado, máquina da dor), `src3d/ep13.js` (planos, mapa e capa), `ep13/` (roteiro, narração, efeitos em `cues.py`).
+
+Montagem: igual à do EP. 12, com `tools/ep13_build.py`, `EP=src3d/ep13.js DATA=ep13` e `tools/capa_ep13.mjs`.
