@@ -97,7 +97,7 @@ shot(23.36, (t, k) => { // rolha de água × fedor
   const sc = cut(t, {}); S.st1.forEach((f, i) => { const b = Math.abs(Math.sin(t * 3.4 + i * 1.3)), y = [0.62, 0.15, -0.35][i] + b * [0.3, 0.16, 0.14][i]; put(f, sc, 1.05 + Math.sin(t * 6 + i) * 0.03, y, 0.42, 0, [0.62, 0.55, 0.55][i]); f.userData.set(t, { angry: 1, mouth: 0.3 + b * 0.5, look: [-0.5, 0.6], blink: autoBlink(t, i) }); });
   const P = pinoFora(sc, t, t > 26.2 ? { armR: { fwd: 1.75, out: 0.0, bend: 1.6 }, armL: { fwd: 1.2, out: 0.6, bend: 0.2 } } : { armL: { fwd: 1.2, out: 0.6, bend: 0.2 }, armR: REST }, t > 26.2 ? { browTilt: 0.6, look: [0.7, -0.2] } : { look: [0.7, -0.1] });
   const e = pulse((t * 0.55) % 1, 0.5, 0.5); put(S.x, sc, 0.72, 1.42, 0.62); pop(S.x, t, 26.3, 0.42 + e * 0.06);
-  cam(k, { p: [0.5, 1.05, 6.2], l: [0.27, 0.9, 0], fov: 40, roll: -0.04 }, { p: [0.3, 0.95, 5.8], l: [0.27, 0.85, 0], roll: 0.03 }, { t }); return { scene: sc, tint: 0.05, tintColor: '#60ff20', tag: t < 26.3 ? ['ROLHA DE ÁGUA', '#6fd0ff', 25.7] : ['FEDOR BARRADO!', '#9be84a', 26.4] };
+  cam(k, { p: [0.5, 1.05, 6.2], l: [0.27, 0.9, 0], fov: 40, roll: -0.04 }, { p: [0.3, 0.95, 5.8], l: [0.27, 0.85, 0], roll: 0.03 }, { t }); return { scene: sc, tint: 0.05, tintColor: '#60ff20', tag: t < 26.3 ? ['BARREIRA DE ÁGUA', '#6fd0ff', 25.7] : ['FEDOR BARRADO!', '#9be84a', 26.4] };
 });
 // ===== E — enche, puxa, arrasta
 const enche = (t) => lerp(NIVEL, 1.86, ease(prog(t, 27.7, 29.7)));
