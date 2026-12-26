@@ -5,7 +5,7 @@ cues = [
   C('alegre', 3.95, -21, dur=9.9, fin=0.2, fout=0.8), C('tensao', 17.5, -19, dur=12.5, fin=0.4, fout=0.6), C('alegre', 30.15, -20, dur=12.3, fin=0.2, fout=0.9), C('carinho', 42.6, -15, dur=9.0, fin=0.4, fout=1.0),
   # GANCHO: festa × medo
   C('fogos', 0.0, -8, dur=1.75, fout=0.1), C('estouro', 0.25, -11), C('estouro', 0.7, -12, pitch=1.2), C('estouro', 1.15, -11, pitch=0.9),
-  C('whoosh', 1.7, -15, pitch=0.7), C('estouro', 1.85, -10, pitch=0.6), C('choro', 1.0, -10, fin=0.1), C('estouro', 2.6, -10, pitch=0.6), C('estouro', 3.3, -11, pitch=0.6), C('heartbeat', 1.9, -16, dur=1.9, fout=0.2),
+  C('whoosh', 1.7, -15, pitch=0.7), C('estouro', 1.78, -17, pitch=0.6), C('choro', 2.2, -13, fin=0.1, dur=1.75, fout=0.1), C('estouro', 2.6, -21, pitch=0.6), C('estouro', 3.3, -21, pitch=0.6), C('heartbeat', 1.9, -22, dur=1.9, fout=0.2),
   # PINO E PAÇOCA
   C('pino-pop', 3.84, -9), C('whoosh', 5.65, -17), C('latido', 6.1, -9), C('pop', 6.12, -15), C('pop', 7.4, -14, pitch=1.3), C('riser', 7.5, -17, dur=1.15), C('zoom', 8.0, -12),
   # OUVIDO
@@ -18,7 +18,7 @@ cues = [
   C('whoosh', 19.26, -14), C('neuronios', 19.4, -18, dur=1.2, fout=0.2), C('alarme', 20.55, -13, dur=0.95, fout=0.1), C('impacto', 20.66, -10),
   C('heartbeat', 21.42, -7, dur=2.3, fout=0.2, pitch=1.35), C('vibrar', 22.66, -13, dur=1.1, fin=0.05, fout=0.1, pitch=0.8), C('patas', 23.76, -7, dur=1.5, fout=0.2), C('estouro', 23.9, -12, pitch=0.7), C('estouro', 24.5, -12, pitch=0.7), C('whoosh', 24.0, -14),
   # ANO NOVO × NÃO SABE
-  C('fogos', 25.22, -13, dur=2.4, fout=0.2), C('pop', 26.9, -13), C('sting', 26.88, -17),
+  C('fogos', 25.22, -21, dur=2.4, fout=0.2), C('pop', 26.9, -17), C('sting', 27.3, -20),
   C('estouro', 27.8, -11, pitch=0.6), C('estouro', 28.7, -11, pitch=0.6), C('estouro', 29.4, -11, pitch=0.6), C('choro', 26.9, -11), *[C('pop', 27.95 + i * 0.2, -17, pitch=0.8 + i * 0.07) for i in range(6)],
   # DICAS
   C('ideia', 30.12, -13), C('pop', 30.3, -13), C('click', 30.7, -14),

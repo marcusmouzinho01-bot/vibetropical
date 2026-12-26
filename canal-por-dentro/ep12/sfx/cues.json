@@ -63,32 +63,34 @@
 },
 {
 "f": "estouro.mp3",
-"t": 1.85,
-"peak": -10,
+"t": 1.78,
+"peak": -17,
 "pitch": 0.6
 },
 {
 "f": "choro.mp3",
-"t": 1.0,
-"peak": -10,
-"fin": 0.1
+"t": 2.2,
+"peak": -13,
+"fin": 0.1,
+"dur": 1.75,
+"fout": 0.1
 },
 {
 "f": "estouro.mp3",
 "t": 2.6,
-"peak": -10,
+"peak": -21,
 "pitch": 0.6
 },
 {
 "f": "estouro.mp3",
 "t": 3.3,
-"peak": -11,
+"peak": -21,
 "pitch": 0.6
 },
 {
 "f": "heartbeat.mp3",
 "t": 1.9,
-"peak": -16,
+"peak": -22,
 "dur": 1.9,
 "fout": 0.2
 },
@@ -294,19 +296,19 @@
 {
 "f": "fogos.mp3",
 "t": 25.22,
-"peak": -13,
+"peak": -21,
 "dur": 2.4,
 "fout": 0.2
 },
 {
 "f": "pop.mp3",
 "t": 26.9,
-"peak": -13
+"peak": -17
 },
 {
 "f": "sting.mp3",
-"t": 26.88,
-"peak": -17
+"t": 27.3,
+"peak": -20
 },
 {
 "f": "estouro.mp3",
