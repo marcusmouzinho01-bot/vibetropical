@@ -52,6 +52,9 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `capa-ep15-ressaca.png` | Capa do EP. 15 |
 | `ep16-caminho-do-pum-3d-com-efeitos.mp4` | EP. 16, 1:03: pra onde vai o pum que você segura? 3D com o Professor Pino numa bolha de gás, o Téo e o Paçoca |
 | `capa-ep16-pum.png` | Capa do EP. 16 |
+| `foto-perfil-3d-turma.png` | Foto de perfil em 3D: Professor Pino com a turma do canal (gerada por `src3d/perfil.js`, quadro 1) |
+| `foto-perfil-3d.png` | Foto de perfil em 3D, só o rosto do Pino (quadro 2) |
+| `marca-dagua-youtube-3d.png` | Marca-d'água do YouTube (150x150), combinando com a foto 3D |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
