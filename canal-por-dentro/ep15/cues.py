@@ -2,7 +2,7 @@ def C(f, t, peak, **k):
     d = {'f': f + '.mp3', 't': t, 'peak': peak}; d.update(k); return d
 cues = [
   # CAMAS
-  C('alegre', 0.0, -24, dur=2.55, fout=0.2), C('tensao', 2.6, -21, dur=1.7, fin=0.05, fout=0.2), C('detetive', 4.3, -20, dur=8.5, fin=0.1, fout=0.4), C('detetive', 12.9, -20, dur=8.0, fin=0.2, fout=0.4), C('detetive', 20.9, -20, dur=5.9, fin=0.2, fout=0.4),
+  C('alegre', 0.0, -24, dur=2.55, fout=0.2), C('tensao', 2.6, -21, dur=1.7, fin=0.05, fout=0.2), C('detetive', 6.7, -20, dur=6.1, fin=0.1, fout=0.4), C('detetive', 12.9, -20, dur=8.0, fin=0.2, fout=0.4), C('detetive', 20.9, -20, dur=5.9, fin=0.2, fout=0.4),
   C('detetive', 26.85, -20, dur=4.7, fin=0.2, fout=0.3), C('tensao', 31.6, -20, dur=3.3, fin=0.1, fout=0.3), C('detetive', 39.0, -20, dur=5.1, fin=0.2, fout=0.1), C('alegre', 44.9, -22, dur=7.4, fin=0.2, fout=0.4), C('tensao', 52.4, -21, dur=5.1, fin=0.2, fout=0.4), C('alegre', 57.7, -22, dur=5.0, fin=0.2, fout=0.05),
   # GANCHO: martelinhos na cabeça
   C('martelinhos', 0.0, -15, dur=2.55, fout=0.1), C('impacto', 0.02, -15, dur=0.5, fout=0.2), C('pop', 1.76, -13), C('plunk', 2.05, -15, pitch=0.8), C('boom', 2.62, -13), C('susto', 2.65, -19, dur=1.0, fout=0.4)] + [C('pop', 2.72 + i * 0.12, -16, pitch=0.8 + i * 0.15) for i in range(4)] + [
@@ -27,3 +27,8 @@ cues = [
   C('whoosh', 52.36, -14), C('pop', 53.0, -14), C('plunk', 53.85, -14, pitch=0.8), C('heartbeat', 53.9, -14, dur=1.6, fout=0.2), C('buzzer', 54.75, -20, dur=0.35, fout=0.1), C('whoosh', 55.5, -15), C('pop', 55.7, -14), C('buzzer', 56.7, -12, dur=0.6, fout=0.2), C('impacto', 56.72, -13, dur=0.5, fout=0.2),
   # FECHO E LOOP
   C('whoosh', 57.62, -15), C('ferver', 58.0, -23, dur=1.4, fout=0.4), C('ideia', 60.36, -13), C('pop', 60.36, -12), C('whoosh', 60.76, -16), C('martelinhos', 60.85, -18, dur=1.85, fout=0.02), C('riser', 61.4, -20, dur=1.3, fout=0.04)]
+# cena nova (o Pino entra junto com a cerveja): tudo depois dela anda 4,75 s
+for c in cues:
+    if c['t'] >= 6.6: c['t'] = round(c['t'] + 4.75, 3)
+cues += [C('detetive', 4.3, -21, dur=5.3, fin=0.1, fout=0.2), C('whoosh', 5.76, -15), C('ferver', 5.9, -19, dur=2.4, fout=0.3), C('riser', 6.2, -18, dur=0.9), C('plunk', 7.12, -8), C('water', 7.15, -14, dur=0.8, fout=0.3), C('whoosh', 8.4, -15),
+  C('refill', 8.6, -13, dur=1.0, fout=0.2), C('suck', 9.3, -15, dur=0.45, fout=0.1), C('engolir', 9.68, -7), C('dive', 10.05, -13, dur=1.4, fout=0.15), C('gurgle', 10.2, -17, dur=1.2, fout=0.2), C('plunk', 11.47, -10, pitch=0.85), C('water', 11.5, -15, dur=0.8, fout=0.3)]

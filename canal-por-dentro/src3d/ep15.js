@@ -4,10 +4,12 @@ import { drawTag, drawEtapas } from './hud.js';
 import { studio, glowText, plateFood } from './gym.js';
 import { clock } from './voo.js';
 import { sala } from './pet.js';
-import { pill, stomach, raft, liver, customs } from './remedio.js';
+import { pill, stomach, raft, liver, customs, throat } from './remedio.js';
 import { alc, tox, many, rim, est, lua, placa, parede, usina, cama, cafe, chuveiro, cerveja, pedestal, copo, chave, cacto, chapeu, lupa, faixa, confete } from './ressaca.js';
 
 let S, CAPS = [], WORDS = []; const PI = Math.PI, END = 62.7;
+// Cena nova do Pino entrando com a cerveja: de CUT até CUT + 7,15 s os planos usam o tempo + 1000; depois, tudo anda D segundos.
+const CUT = 4.3, D = 4.75, FIM = 11.45, tempo = (T) => (T < CUT || T > 400 ? T : T < FIM ? T + 1000 : T - D);
 const pulse = (t, a, d = 0.25) => Math.max(0, 1 - Math.abs(t - a) / d);
 const flashAt = (t, a, d = 0.18, m = 0.5) => (t >= a && t < a + d ? (1 - (t - a) / d) * m : 0);
 const autoBlink = (t, seed = 0) => { const p = (((t + seed * 1.7) % 3.1) + 3.1) % 3.1; return p < 0.12 ? 1 - Math.abs(p - 0.06) / 0.06 : 0; };
@@ -16,11 +18,11 @@ const pop = (o, t, a, s = 1, d = 0.25) => { const k = back(prog(t, a, a + d)); o
 const BILL = [];
 
 export async function init() {
-  CAPS = await (await fetch('/ep15/legendas.json')).json(); WORDS = await (await fetch('/ep15/palavras-brutas.json')).json();
+  CAPS = await (await fetch('/ep15/legendas.json')).json(); WORDS = (await (await fetch('/ep15/palavras-brutas.json')).json()).map((w) => { const d = tempo(w.s) - w.s; return { ...w, s: w.s + d, e: w.e + d }; });
   S = { st: studio(), sala: sala(), par: parede(), usi: usina(), est: stomach(), cus: customs(), cama: cama() };
   for (const o of S.st.scene.children) if (Math.abs(o.position.x + 3.6) < 0.01 && Math.abs(o.position.z + 5.9) < 0.01) o.visible = false;
   S.sala.scene.traverse((o) => { if (o.isMesh && o.geometry.type === 'PlaneGeometry' && Math.abs(o.geometry.parameters.width - 1.52) < 0.01) o.material.color.set('#8fd0ff'); }); // manhã
-  const fx = faixa(); fx.position.set(0.05, 2.86, -1.5); S.sala.scene.add(fx, confete());
+  const fx = faixa('DIA DE FESTA!'); fx.position.set(0.05, 2.86, -1.5); S.sala.scene.add(fx, confete());
   S.teo = makePerson({ skin: '#c98a5a', shirt: '#3a7be0', pants: '#e9e4da', hair: '#2b1a12', sole: '#e05a47' });
   S.pino = makePerson({ skin: '#c98a5c', shirt: '#f5b82e', coat: '#e9e4da', pants: '#2f3550', shoe: '#5a3a28', sole: '#3a2418', hoodie: false, bald: true, puffs: '#e3e6ee', glasses: '#0f766e', mustache: true, pencil: true, headR: 0.225, tie: '#ef5a4c' });
   S.pino.head.add(chapeu()); S.lupa = lupa(); S.pino.L.hand.add(S.lupa); S.lupa.position.set(0, -0.03, 0.06); S.lupa.rotation.x = PI * 0.62;
@@ -31,7 +33,8 @@ export async function init() {
   S.qs = [0, 1, 2, 3].map((i) => glowText('?', i % 2 ? '#47f0d0' : '#f6b730', 0.5, 0.5, 900));
   S.xs = [0, 1, 2].map(() => { const g = new THREE.Group(); for (const a of [-1, 1]) { const b = box(0.13, 0.85, 0.07, glow('#ff3a3a', 1.1), 0.03); b.rotation.z = a * PI / 4; g.add(b); } return g; });
   S.smoke = many(() => ball(0.12, toon('#fff2d8', { transparent: true, opacity: 0.9 }), 12), 16); S.stars = many(() => ball(0.05, glow('#ffe24a', 1.4), 8), 8); S.ice = many(() => box(0.1, 0.1, 0.1, toon('#c8f0ff', { transparent: true, opacity: 0.85 }), 0.01), 12);
-  S.deg = box(2.3, 1.0, 0.6, toon('#3a4468'), 0.03); S.props = [S.deg, S.a, S.x, S.rim, S.estc, S.lua, S.fig2, ...S.pl, S.raft, S.clock, S.pill, S.cafe, S.chu, S.cer, ...S.ped, S.food, S.chave, S.cac, ...S.qs, ...S.xs, S.smoke, S.stars, S.ice, S.copo, S.gosma];
+  S.thr = throat(); S.jorro = many(() => ball(0.055, toon('#ffb92e', { emissive: new THREE.Color('#c87a08'), emissiveIntensity: 0.5 }), 12), 60);
+  S.deg = box(2.3, 1.0, 0.6, toon('#3a4468'), 0.03); S.props = [S.deg, S.a, S.x, S.rim, S.estc, S.lua, S.fig2, ...S.pl, S.raft, S.clock, S.pill, S.cafe, S.chu, S.cer, ...S.ped, S.food, S.chave, S.cac, ...S.qs, ...S.xs, S.smoke, S.stars, S.ice, S.copo, S.gosma, S.jorro];
 }
 
 // ---------- auxiliares ----------
@@ -64,10 +67,9 @@ const fila = (t, o = {}) => { const P = S.par; P.set(t, o.k ?? 1); put(S.deg, P.
 shot(2.6, (t, k) => { const P = fila(t, { k: 0.0 }); S.qs.forEach((q, i) => { put(q, P.scene, -0.75 + i * 0.5, 2.2 + Math.sin(t * 5 + i) * 0.05, 0.2); pop(q, t, 2.7 + i * 0.12, 0.9); BILL.push(q); });
   cam(k, { p: [0.3, 1.5, 6.3], l: [0, 1.25, 0], fov: 38, roll: 0.05 }, { p: [0, 1.45, 5.6], l: [0, 1.25, 0], roll: -0.03 }, { t }); return { scene: P.scene, bloom: 0.5, tag: ['QUEM TÁ BATENDO?', '#f6b730', 2.75] }; });
 // ===== B — detetive, promessa
-shot(4.3, (t, k) => { const L = manha(), P = pinoIn(L.scene, 0, lerp(-1.1, 0, clamp(back(prog(t, 4.3, 4.62)), 0, 1.1)), 0.7, 0); P.pose({ armL: LUPA, armR: REST, tilt: Math.sin(t * 3) * 0.05 }); pinoTalk(t, { brow: 0.6 });
-  cam(k, { p: [0.15, 1.6, 4.6], l: [0, 1.52, 0.4], fov: 38, roll: -0.05 }, { p: [0.05, 1.6, 4.1], l: [0, 1.52, 0.4], roll: 0.02 }, { t }); return { scene: L.scene, flash: flashAt(t, 4.3, 0.12, 0.35), tag: ['DETETIVE PINO', '#47f0d0', 4.8] }; });
-shot(6.74, (t, k) => { const L = manha(), P = pinoIn(L.scene, 0, 0, 0.7, 0); P.pose({ armL: { fwd: 1.5, out: 0.1, bend: 1.0 }, armR: REST, lean: 0.12 }); pinoTalk(t, { brow: 0.7, browArch: 1 });
-  cam(k, { p: [-0.1, 1.55, 3.1], l: [0, 1.52, 0.7], fov: 38, roll: 0.05 }, { p: [0, 1.55, 2.75], l: [0, 1.54, 0.7], roll: -0.02 }, { t }); return { scene: L.scene, tag: ['SÓ NO FINAL!', '#ff6b6b', 7.4] }; });
+shot(6.74, (t, k) => { // chegou ao estômago, de boia no mar de cerveja
+  const E = S.est; E.set(t * 1.5); const b = Math.sin(t * 4) * 0.05 + 0.3 * Math.max(0, 1 - (t - 6.7) / 0.4); put(S.raft, E.scene, 0, b, 0.7, 0, 0.95); const P = pinoIn(E.scene, 0, 0.06 + b, 0.7, 0, 0.95); P.root.rotation.z = Math.sin(t * 3) * 0.05; P.pose({ armL: { fwd: 1.5, out: 0.1, bend: 1.0 }, armR: REST, lean: 0.08 }); pinoTalk(t, { brow: 0.7, browArch: 1 }); puff(E.scene, t, 6.7, 0, 0.5, 1.0, 1.1);
+  cam(k, { p: [-0.1, 1.55, 4.0], l: [0, 1.45, 0.7], fov: 38, roll: 0.05 }, { p: [0, 1.6, 3.4], l: [0, 1.5, 0.7], roll: -0.02 }, { t }); return { scene: E.scene, tag: ['SÓ NO FINAL!', '#ff6b6b', 7.4] }; });
 const palco = (t, t0, ex) => { const s = S.st.scene; trio(s, t, 0.9, t0, ex); const P = pinoIn(s, 0, 0.3, -0.35, 0, 1.0); return P; };
 shot(8.22, (t, k) => { const P = palco(t, [8.28, 8.94, 10.1]); P.pose({ armL: LUPA, armR: { fwd: 1.2, out: 0.5, bend: 0.4 } }); pinoTalk(t, { look: [t < 8.9 ? -0.6 : t < 10 ? 0 : 0.6, -0.4] });
   cam(k, { p: [0.3, 1.5, 6.4], l: [0, 0.92, 0.3], fov: 40, roll: 0.04 }, { p: [0, 1.45, 5.7], l: [0, 0.92, 0.3], roll: -0.02 }, { t }); return { scene: S.st.scene, tag: t > 10.8 ? ['QUAL CURA?', '#f6b730', 10.85] : null }; });
@@ -141,11 +143,34 @@ shot(60.8, (t) => hook(t - END));
 shot(500, () => { // capa
   const L = manha(), T = teoIn(L.scene, 0.28, 0, 0.6, -0.1, 1.05); S.party.visible = true; teoRuim(20.1, { blink: 0.25, mouth: 'frown' }); surra(L.scene, 20.62, 0.28, 1.93, 0.62, 5, 1.35); const P = pinoIn(L.scene, -0.55, 0, 0.7, 0.4, 0.92); P.pose({ armL: LUPA, armR: REST }); P.expr({ mouth: 'o', brow: 0.9, look: [0.6, 0.4] });
   cam(0, { p: [0, 1.6, 4.9], l: [0, 1.62, 0.5], fov: 42 }, { p: [0, 1, 4], l: [0, 1, 0] }, { t: 3 }); return { scene: L.scene, bloom: 0.4 }; });
-for (let i = 0; i < SHOTS.length; i++) { SHOTS[i].s = SHOTS[i].start; SHOTS[i].e = SHOTS[i + 1]?.start ?? 999; }
+// ===== CENA NOVA — o Pino entra junto com a cerveja (tempo do vídeo + 1000)
+const N = 1000, copao = (sc, t, x, y, z, k, e) => { put(S.cer, sc, x, y, z, 0, k); S.cer.userData.set(t, e); };
+shot(1004.3, (t, k) => { const w = t - N, L = manha(), P = pinoIn(L.scene, 0, lerp(-1.1, 0, clamp(back(prog(w, 4.3, 4.62)), 0, 1.1)), 0.7, 0); P.pose({ armL: LUPA, armR: REST, tilt: Math.sin(w * 3) * 0.05 }); pinoTalk(t, { brow: 0.6 });
+  cam(k, { p: [0.15, 1.6, 4.6], l: [0, 1.52, 0.4], fov: 38, roll: -0.05 }, { p: [0.05, 1.6, 4.1], l: [0, 1.52, 0.4], roll: 0.02 }, { t: w }); return { scene: L.scene, flash: flashAt(w, 4.3, 0.12, 0.35), tag: ['DETETIVE PINO', '#47f0d0', N + 4.8] }; });
+shot(1005.8, (t, k) => { // pulo de boia dentro do copo gigante
+  const w = t - N, L = manha(), s = L.scene, u = prog(w, 6.15, 7.12), b = w > 7.12 ? Math.sin((w - 7.12) * 9) * 0.05 * Math.exp(-(w - 7.12) * 1.5) + Math.sin(w * 4) * 0.012 : 0;
+  copao(s, t, 0.02, 0, 0.6, 1.5 * (1 + 0.04 * pulse(w, 7.2, 0.15)), { mouth: w > 7.05 ? 0.9 : 0.2, brow: 1, look: [lerp(-0.7, 0, u), 0.9], blink: autoBlink(t) });
+  const x = lerp(-0.62, 0, u), y = lerp(1.0, 1.1, u) + Math.sin(u * PI) * 0.5 + b; put(S.raft, s, x, y, lerp(1.0, 0.68, u), 0, 0.5); S.raft.rotation.z = (1 - u) * 0.25; const P = pinoIn(s, x, y + 0.03, lerp(1.0, 0.68, u), 0.1, 0.47); P.root.rotation.z = (1 - u) * 0.25;
+  P.pose(w < 7.12 ? { armL: { fwd: 0.3, out: 2.4, bend: 0.2 }, armR: { fwd: 0.3, out: 2.4, bend: 0.2 } } : { armL: LUPA, armR: { fwd: 0.4, out: 2.0 + Math.sin(w * 12) * 0.35, bend: 0.3 } }); pinoTalk(t, { brow: 0.9 }); puff(s, w, 7.1, 0, 1.2, 0.95, 0.8);
+  cam(k, { p: [-0.25, 1.65, 5.0], l: [-0.08, 1.38, 0.5], fov: 38, roll: -0.05 }, { p: [0.05, 1.7, 4.0], l: [0, 1.5, 0.5], roll: 0.03 }, { t: w, shake: 0.004 + 0.02 * pulse(w, 7.15, 0.15) }); return { scene: s, tag: w > 7.2 ? ['BOIA A POSTOS!', '#f6b730', N + 7.2] : null }; });
+shot(1008.45, (t, k) => { // o Téo dá o gole e o Pino escorrega boca adentro
+  const w = t - N, L = manha(), s = L.scene, T = teoIn(s, -0.12, 0, 0.5, 0.25, 1.05), gl = prog(w, 9.62, 9.75), a = ease(prog(w, 8.45, 8.85)); S.party.visible = true;
+  T.pose({ armL: { fwd: 0.5, out: 2.15, bend: 0.35 }, armR: REST, nod: -0.12 * a * (1 - gl) }); T.expr(gl > 0.5 ? { mouth: 'smile', brow: 0.8, eyeOpen: 1, look: [0, 0.2], mouthW: 0.7 } : { mouth: 'scream', brow: 0.9, look: [0.7, 0.2], eyeScale: 1.1 }); T.root.updateMatrixWorld(true);
+  const B = T.head.localToWorld(v3(0.0, -0.1, 0.2)), h = T.L.hand.getWorldPosition(v3(0, 0, 0)); const rz = lerp(0.6, 1.85, a) * (1 - gl * 0.45), cx = B.x + 0.62, cy = B.y + 0.36; copao(s, t, cx, cy, B.z + 0.05, 0.52, { mouth: 0.5, brow: 0.8, look: [-0.8, 0] }); S.cer.rotation.z = rz;
+  const R = v3(cx - Math.sin(rz) * 0.36, cy + Math.cos(rz) * 0.36, B.z + 0.05), q = (u) => v3(lerp(R.x, B.x, u), lerp(R.y, B.y, u) + Math.sin(u * PI) * 0.06, lerp(R.z, B.z, u)); const on = a > 0.95 && gl < 0.5;
+  each(S.jorro, s, on ? 14 : 0, (m, i) => { const u = (i / 14 + w * 2.2) % 1; m.position.copy(q(u)); m.scale.setScalar(0.85 - 0.3 * u); });
+  const u = prog(w, 8.95, 9.62), p = u <= 0 ? R.clone().add(v3(0, 0.03, 0.06)) : q(ease(u)), z = lerp(0.21, 0.05, ease(u)); if (gl < 0.4) { put(S.raft, s, p.x, p.y + 0.02, p.z + 0.1 * (1 - u), 0, z); const P = pinoIn(s, p.x, p.y + 0.03, p.z + 0.1 * (1 - u), 0, z); P.root.rotation.z = 0.35 * Math.sin(u * PI); P.pose({ armL: { fwd: 0.3, out: 2.5, bend: 0.2 }, armR: { fwd: 0.3, out: 2.5, bend: 0.2 } }); pinoTalk(t, { brow: 1 }); }
+  cam(k, { p: [0.25, 1.85, 3.4], l: [0.12, 1.78, 0.6], fov: 38, roll: 0.05 }, { p: [0.2, 1.82, 2.95], l: [0.1, 1.76, 0.6], roll: -0.03 }, { t: w, shake: 0.004 + 0.02 * pulse(w, 9.72, 0.12) }); return { scene: s, tag: w > 9.68 ? ['GLUP!', '#ffd23a', N + 9.68] : ['OLHA O GOLE!', '#f6b730', N + 8.65] }; });
+shot(1010.05, (t) => { // descendo a garganta na cachoeira de cerveja
+  const w = t - N - 10.05, s = S.thr.scene, y = -2 - w * 5 - w * w * 1.4, r = Math.sin(t * 5) * 0.18; put(S.raft, s, 0, y - 0.42, -0.3, 0, 0.62); S.raft.rotation.set(0.35, 0, r); const P = pinoIn(s, 0, y - 0.4, -0.3, 0, 0.6); P.root.rotation.z = r; P.pose({ armL: { fwd: 0.3, out: 2.5, bend: 0.2 }, armR: { fwd: 0.3, out: 2.5, bend: 0.2 } }); pinoTalk(t, { brow: 1, mouth: 'open', mouthOpen: 0.5 + talk(t) * 0.5, eyeScale: 1.2 });
+  each(S.a, s, 5, (m, i) => { m.position.set([-0.62, 0.62, -0.58, 0.6, 0][i], y + [0.6, 0.45, -0.6, -0.5, -1.0][i] + Math.sin(t * 5 + i) * 0.1, -0.5); m.scale.setScalar(1.15); m.rotation.z = Math.sin(t * 4 + i) * 0.5; m.userData.set({ mouth: 0.8, brow: 1, look: [0, 0.3] }); });
+  each(S.jorro, s, 60, (m, i) => { const A = i * 2.4, rr = 0.75 + rnd(i) * 0.3; m.position.set(Math.cos(A) * rr, y - 4 + ((rnd(i + 9) * 7 + w * 3) % 7), -0.6 + Math.sin(A) * rr * 0.6); m.scale.set(0.7, 2.6, 0.7); if (m.position.z > 0.0 || (Math.abs(m.position.x) < 0.5 && m.position.z > -0.7)) m.visible = false; });
+  cam(0, { p: [0.05, y + 0.65, 1.14], l: [0, y - 0.02, -0.4], fov: 74, roll: Math.sin(t * 3) * 0.12 }, { p: [0, 1, 4], l: [0, 1, 0] }, { t: w, shake: 0.02 }); return { scene: s, warm: 0.08, tag: ['LÁ VOU EU!', '#ffd23a', N + 10.25] }; });
+for (let i = 0; i < SHOTS.length; i++) { SHOTS[i].s = SHOTS[i].start; SHOTS[i].e = SHOTS[i + 1]?.start ?? 9999; }
 
 // ---------- etiqueta e mapa da investigação ----------
 const STOPS = [['RIM', 14.4], ['ESTÔMAGO', 22.5], ['FÍGADO', 28.5], ['SONO', 35.2], ['A CURA', 49.6]];
-export function renderAt(t) {
+export function renderAt(T) { const t = tempo(T);
   const sh = SHOTS.find((s) => t >= s.s && t < s.e) ?? SHOTS[SHOTS.length - 1], k = prog(t, sh.s, Math.min(sh.e, sh.s + 60));
   for (const P of [S.teo, S.pino]) { P.root.parent?.remove(P.root); P.root.visible = true; P.muscle(1); P.belly(0); }
   for (const o of S.props) { o.parent?.remove(o); o.visible = false; } S.lupa.visible = true; S.party.visible = false;
@@ -153,5 +178,5 @@ export function renderAt(t) {
   S.cus.sign.visible = true; BILL.length = 0; const fx = sh.f(t, k) ?? {}; for (const o of BILL) o.quaternion.copy(camera.quaternion);
   frame(fx.scene, t, { bloom: 0.35, ...fx });
   if (location.search.includes('nocap')) return;
-  drawCaption(CAPS.find((c) => t >= c.s && t < c.e), t, 'top'); drawEtapas(STOPS, t, 7.4, 60.8); if (fx.tag) drawTag(fx.tag, t);
+  drawCaption(CAPS.find((c) => T >= c.s && T < c.e), T, 'top'); drawEtapas(STOPS, t, 7.4, 60.8); if (fx.tag) drawTag(fx.tag, t);
 }

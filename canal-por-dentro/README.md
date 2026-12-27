@@ -351,6 +351,8 @@ O Professor Pino vira detetive na manhã do dia 1º e interroga os suspeitos: ri
 
 Montagem: igual à do EP. 13, com `tools/ep15_build.py`, `EP=src3d/ep15.js DATA=ep15` e `tools/capa_ep15.mjs`. Narração a 1,08x, com silêncios encurtados.
 
+**Cena nova (27/12):** o Pino pula de boia no copo de cerveja, entra na boca do Téo no gole e desce a garganta até o estômago (4,3 s a 13 s). A faixa virou "DIA DE FESTA!" e saiu a fala "na manhã do dia primeiro", para o vídeo valer em qualquer dia. Em `src3d/ep15.js`, `CUT` e `D` empurram os planos antigos 4,75 s; os planos novos usam o tempo + 1000. Duração: 1:07.
+
 ## EP. 16 — Pra onde vai o pum que você segura? (3D)
 
 O Professor Pino viaja numa bolha de gás: boca, intestino, sangue, pulmão e... respiração. Feito para domingo, 27/12.
