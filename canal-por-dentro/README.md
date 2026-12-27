@@ -48,6 +48,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `capa-ep13-remedio.png` | Capa do EP. 13 |
 | `ep14-privada-por-dentro-3d-com-efeitos.mp4` | EP. 14, 1:00: o que tem dentro da privada? Versão 3D do EP. 03, com o Professor Pino num patinho de borracha |
 | `capa-ep14-privada.png` | Capa do EP. 14 |
+| `ep15-ressaca-3d-com-efeitos.mp4` | EP. 15, 1:03: o que a ressaca faz no seu corpo? 3D com o detetive Pino e o Téo na manhã do dia 1º |
+| `capa-ep15-ressaca.png` | Capa do EP. 15 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -331,3 +333,15 @@ Refilmagem em 3D do EP. 03, que teve boa visualização. O Professor Pino, encol
 **Arquivos:** `src3d/privada.js` (vaso cortado ao meio com água, redemoinho, banheiro, patinho, cocozinho, fedor, gotinhas), `src3d/ep14.js` (planos, mapa e capa), `ep14/` (roteiro, narração, efeitos em `cues.py`).
 
 Montagem: igual à do EP. 13, com `tools/ep14_build.py`, `EP=src3d/ep14.js DATA=ep14` e `tools/capa_ep14.mjs`.
+
+## EP. 15 — O que a ressaca faz no seu corpo? (3D)
+
+O Professor Pino vira detetive na manhã do dia 1º e interroga os suspeitos: rim, estômago, fígado e sono. Pensado para 31/12 e 1º/1.
+
+**Retenção:** gancho "a pior hora é quando o álcool acaba", promessa "qual deles cura?" cumprida só no fim, mapa com cadeado, contagem 3-2-1, pergunta para comentar e final em loop.
+
+**Fatos conferidos:** os sintomas têm pico quando o álcool no sangue chega perto de zero (revisões do Alcohol Hangover Research Group, PMC); o álcool inibe a vasopressina e aumenta a urina (NIAAA); irrita o estômago e aumenta o ácido (Mayo Clinic); o acetaldeído é um subproduto tóxico (NIAAA); piora o sono (PMC); café, banho e mais bebida não curam, só o tempo (NIAAA, Cleveland Clinic); paracetamol com álcool pode agredir o fígado. **Ressalva:** a ciência ainda não sabe quanto cada fator pesa; "todos juntos" é uma simplificação.
+
+**Arquivos:** `src3d/ressaca.js` (rim com torneira, estômago, lua, álcool, monstrinho do acetaldeído, parede de suspeitos, usina do rim, cama), `src3d/ep15.js` (planos, mapa e capa), `ep15/` (roteiro, narração, efeitos em `cues.py`).
+
+Montagem: igual à do EP. 13, com `tools/ep15_build.py`, `EP=src3d/ep15.js DATA=ep15` e `tools/capa_ep15.mjs`. Narração a 1,08x, com silêncios encurtados.
