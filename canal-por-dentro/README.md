@@ -385,3 +385,7 @@ Conferir antes de entregar: `python3 tools/checar_regras.py 15 saida/ep15-ressac
 | 24/12 | Papai Noel (chaminé; uma noite só) |
 | 26/12 | cães e fogos, remédio, privada |
 | 27/12 | ressaca, pum |
+
+## Estilo alternativo: curta narrado
+
+História em primeira pessoa com traço de desenho animado noturno. Receita em `ESTILO-CURTA.md`, teste em `src3d/estilo.js`.
