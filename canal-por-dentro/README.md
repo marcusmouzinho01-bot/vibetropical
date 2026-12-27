@@ -50,6 +50,8 @@ Canal de vídeos curtos (TikTok, Reels e Shorts) que mostra como as coisas funci
 | `capa-ep14-privada.png` | Capa do EP. 14 |
 | `ep15-ressaca-3d-com-efeitos.mp4` | EP. 15, 1:03: o que a ressaca faz no seu corpo? 3D com o detetive Pino e o Téo na manhã do dia 1º |
 | `capa-ep15-ressaca.png` | Capa do EP. 15 |
+| `ep16-caminho-do-pum-3d-com-efeitos.mp4` | EP. 16, 1:03: pra onde vai o pum que você segura? 3D com o Professor Pino numa bolha de gás, o Téo e o Paçoca |
+| `capa-ep16-pum.png` | Capa do EP. 16 |
 | `foto-perfil.png` | Foto de perfil (1080x1080, funciona recortada em círculo) |
 | `apresentacao-professor-pino.png` | Story/post fixado de apresentação do canal |
 
@@ -345,3 +347,15 @@ O Professor Pino vira detetive na manhã do dia 1º e interroga os suspeitos: ri
 **Arquivos:** `src3d/ressaca.js` (rim com torneira, estômago, lua, álcool, monstrinho do acetaldeído, parede de suspeitos, usina do rim, cama), `src3d/ep15.js` (planos, mapa e capa), `ep15/` (roteiro, narração, efeitos em `cues.py`).
 
 Montagem: igual à do EP. 13, com `tools/ep15_build.py`, `EP=src3d/ep15.js DATA=ep15` e `tools/capa_ep15.mjs`. Narração a 1,08x, com silêncios encurtados.
+
+## EP. 16 — Pra onde vai o pum que você segura? (3D)
+
+O Professor Pino viaja numa bolha de gás: boca, intestino, sangue, pulmão e... respiração. Feito para domingo, 27/12.
+
+**Retenção:** gancho "ele achou outra saída", promessa "você vai querer escovar os dentes" cumprida só no fim, mapa com cadeado, contagem 3-2-1, "marca aquele amigo que culpa o cachorro" e final em loop.
+
+**Fatos conferidos:** a maior parte do ar engolido volta em arroto e a média é de 10 a 20 puns por dia (Manual MSD); cerca de 99% do gás não tem cheiro, e o odor vem de compostos com enxofre (Guts UK, The Conversation); o som é a vibração da saída (Mental Floss, WHYY); parte do gás segurado passa para o sangue e sai na respiração, sem os gases de enxofre; segurar causa pressão, inchaço e dor, mas em geral não é perigoso (The Conversation, Live Science). **Ressalva:** só uma parte sai na respiração; o resto acaba saindo pelo caminho normal.
+
+**Arquivos:** `src3d/pum.js` (bolha, bactérias, feijão, festa no intestino, saída que vibra, bexiga, vaso sanguíneo, pulmões, raio X), `src3d/ep16.js` (planos, mapa e capa), `ep16/` (roteiro, narração, efeitos em `cues.py`).
+
+Montagem: igual à do EP. 13, com `tools/ep16_build.py`, `EP=src3d/ep16.js DATA=ep16` e `tools/capa_ep16.mjs`. Narração a 1,14x, com silêncios encurtados.
