@@ -1,5 +1,6 @@
 // EP. 15 (3D) — "O que a ressaca faz no seu corpo?" — detetive Pino investiga quem bateu no Téo: rim, estômago, fígado e sono.
 import { THREE, makePerson, frame, cam, drawCaption, capCanvas, camera, clamp, lerp, prog, ease, easeOut, back, rnd, v3, toon, glow, ball, box, cyl, W, H } from './world.js';
+import { drawTag, drawEtapas } from './hud.js';
 import { studio, glowText, plateFood } from './gym.js';
 import { clock } from './voo.js';
 import { sala } from './pet.js';
@@ -69,9 +70,9 @@ shot(6.74, (t, k) => { const L = manha(), P = pinoIn(L.scene, 0, 0, 0.7, 0); P.p
   cam(k, { p: [-0.1, 1.55, 3.1], l: [0, 1.52, 0.7], fov: 38, roll: 0.05 }, { p: [0, 1.55, 2.75], l: [0, 1.54, 0.7], roll: -0.02 }, { t }); return { scene: L.scene, tag: ['SÓ NO FINAL!', '#ff6b6b', 7.4] }; });
 const palco = (t, t0, ex) => { const s = S.st.scene; trio(s, t, 0.9, t0, ex); const P = pinoIn(s, 0, 0.3, -0.35, 0, 1.0); return P; };
 shot(8.22, (t, k) => { const P = palco(t, [8.28, 8.94, 10.1]); P.pose({ armL: LUPA, armR: { fwd: 1.2, out: 0.5, bend: 0.4 } }); pinoTalk(t, { look: [t < 8.9 ? -0.6 : t < 10 ? 0 : 0.6, -0.4] });
-  cam(k, { p: [0.3, 1.5, 6.4], l: [0, 1.07, 0.3], fov: 40, roll: 0.04 }, { p: [0, 1.45, 5.7], l: [0, 1.07, 0.3], roll: -0.02 }, { t }); return { scene: S.st.scene, tag: t > 10.8 ? ['QUAL CURA?', '#f6b730', 10.85] : null }; });
+  cam(k, { p: [0.3, 1.5, 6.4], l: [0, 0.92, 0.3], fov: 40, roll: 0.04 }, { p: [0, 1.45, 5.7], l: [0, 0.92, 0.3], roll: -0.02 }, { t }); return { scene: S.st.scene, tag: t > 10.8 ? ['QUAL CURA?', '#f6b730', 10.85] : null }; });
 // ===== C — suspeitos
-const ficha = (start, o, i, y, tag, col) => shot(start, (t, k) => { const P = S.par; P.set(t); const q = o(); put(q, P.scene, 0.36, y, 0.0, -0.1, i === 2 ? 0.55 : 0.72); const e = { armL: 0.35, armR: 0.35, look: [Math.sin((t - start) * 5) * 0.7, 0], brow: 0.6, sad: 0.4, blink: autoBlink(t, i) }; i === 2 ? S.fig.userData.set({ ...e, stamp: 0 }) : q.userData.set(t, e); put(S.pl[i], P.scene, 0.12, 0.5, 1.15, 0, 1.0); pop(S.pl[i], t, start + 0.15, 1.25);
+const ficha = (start, o, i, y, tag, col) => shot(start, (t, k) => { const P = S.par; P.set(t); const q = o(); put(q, P.scene, 0.36, y, 0.0, -0.1, i === 2 ? 0.55 : 0.72); const e = { armL: 0.35, armR: 0.35, look: [Math.sin((t - start) * 5) * 0.7, 0], brow: 0.6, sad: 0.4, blink: autoBlink(t, i) }; i === 2 ? S.fig.userData.set({ ...e, stamp: 0 }) : q.userData.set(t, e); put(S.pl[i], P.scene, 0.12, 0.78, 1.15, 0, 1.0); pop(S.pl[i], t, start + 0.15, 1.25);
   const N = pinoIn(P.scene, -0.58, 0, 0.3, 0.45, 0.95); N.pose({ armL: LUPA, armR: REST, lean: 0.1 }); pinoTalk(t, { look: [0.6, 0], browTilt: 0.4 }); const u = pulse(t, start + 0.45, 0.08); cam(k, { p: [0.2, 1.35, 5.7], l: [0, 1.2, 0], fov: 38, roll: i % 2 ? 0.05 : -0.05 }, { p: [0, 1.3, 5.0], l: [0, 1.2, 0], roll: i % 2 ? -0.02 : 0.02 }, { t }); return { scene: P.scene, flash: u * 0.6 + flashAt(t, start, 0.1, 0.3), tag: null }; });
 ficha(12.92, () => S.rim, 0, 0.35, 'Nº 1: O RIM', '#ff8a9a');
 const TAP = () => { S.rim.updateMatrixWorld(true); return S.rim.localToWorld(S.rim.userData.tap.clone()); };
@@ -112,9 +113,9 @@ shot(36.84, (t, k) => { const o = Math.floor(t * 4) % 2, B = naCama(t, o ? { mou
 // ===== E — culpados e teste
 shot(39.02, (t, k) => { const P = fila(t, { sad: 1, e: { brow: 1, mouth: 0.4, armL: 2.4, armR: 2.4 } }); cam(k, { p: [0.3, 1.4, 6.6], l: [0, 1.1, 0], fov: 38, roll: -0.05 }, { p: [0, 1.4, 6.0], l: [0, 1.1, 0], roll: 0.03 }, { t }); const N = pinoIn(P.scene, 0.0, 0, 1.0, 0, 0.55); N.pose({ armL: { fwd: 0.4, out: 2.0, bend: 0.3 }, armR: { fwd: 0.4, out: 2.0, bend: 0.3 } }); pinoTalk(t, { brow: 0.8 }); return { scene: P.scene, flash: Math.max(flashAt(t, 39.94, 0.12, 0.5), flashAt(t, 40.2, 0.12, 0.4)), tag: ['TODOS JUNTOS!', '#ff6b6b', 39.94] }; });
 shot(40.54, (t, k) => { const P = palco(t, [-9, -9, -9], (i) => ({ mouth: 0.5, look: [Math.sin(t * 5 + i) * 0.5, 0.2] })); P.pose({ armL: LUPA, armR: { fwd: 1.4, out: 0.4, bend: 0.3 }, bob: Math.abs(Math.sin(t * 7)) * 0.02 }); pinoTalk(t, { brow: 0.7 }); const n = 3 - Math.floor(clamp((t - 41.9) / 0.77, 0, 2.99));
-  cam(k, { p: [-0.3, 1.5, 6.2], l: [0, 1.07, 0.3], fov: 40, roll: -0.05 }, { p: [0, 1.45, 5.6], l: [0, 1.07, 0.3], roll: 0.03 }, { t }); return { scene: S.st.scene, tag: t > 41.9 ? ['QUAL CURA?   ' + n, '#f6b730', 41.9] : ['RESPONDE RÁPIDO!', '#47f0d0', 40.9] }; });
+  cam(k, { p: [-0.3, 1.5, 6.2], l: [0, 0.92, 0.3], fov: 40, roll: -0.05 }, { p: [0, 1.45, 5.6], l: [0, 0.92, 0.3], roll: 0.03 }, { t }); return { scene: S.st.scene, tag: t > 41.9 ? ['QUAL CURA?   ' + n, '#f6b730', 41.9] : ['RESPONDE RÁPIDO!', '#47f0d0', 40.9] }; });
 shot(44.16, (t, k) => { const P = palco(t, [-9, -9, -9], () => ({ sad: 1, mouth: 0.6, brow: 1 })); P.pose({ armL: { fwd: 0.4, out: 2.1, bend: 0.3 }, armR: { fwd: 0.4, out: 2.1, bend: 0.3 } }); pinoTalk(t, { brow: 0.9 }); S.xs.forEach((x, i) => { put(x, S.st.scene, TRIO[i] * 0.54, 0.62, 1.4); pop(x, t, 44.18 + i * 0.09, 0.68, 0.16); });
-  cam(k, { p: [0.1, 1.45, 5.7], l: [0, 1.07, 0.3], fov: 40 }, { p: [0, 1.45, 5.3], l: [0, 1.07, 0.3] }, { t, shake: 0.02 }); return { scene: S.st.scene, flash: flashAt(t, 44.18, 0.12, 0.4), tag: ['NENHUM!', '#ff6b6b', 44.2] }; });
+  cam(k, { p: [0.1, 1.45, 5.7], l: [0, 0.92, 0.3], fov: 40 }, { p: [0, 1.45, 5.3], l: [0, 0.92, 0.3] }, { t, shake: 0.02 }); return { scene: S.st.scene, flash: flashAt(t, 44.18, 0.12, 0.4), tag: ['NENHUM!', '#ff6b6b', 44.2] }; });
 shot(44.84, (t, k) => { const L = manha(), T = teoIn(L.scene, -0.1, 0, 0.5, 0.1); surra(L.scene, t, -0.1, 1.84, 0.5, 4); T.pose({ armL: { fwd: 1.2, out: 0.1, bend: 1.2 }, armR: { fwd: 1.2, out: 0.1, bend: 1.2 }, bob: Math.sin(t * 40) * 0.006 }); T.expr({ mouth: 'grin', eyeScale: 1.3, pupil: 0.45, brow: 1 }); put(S.cafe, L.scene, 0.34, 0.8, 1.25, -0.2, 0.5); S.cafe.userData.set(t, { sad: 0.6, look: [-0.6, 0.6] });
   cam(k, { p: [0.15, 1.5, 4.2], l: [0, 1.4, 0.5], fov: 40, roll: 0.06 }, { p: [0, 1.5, 3.8], l: [0, 1.42, 0.5], roll: -0.03 }, { t }); return { scene: L.scene, tag: ['SÓ ACORDA', '#ffb07a', 45.2] }; });
 shot(46.12, (t, k) => { const s = S.st.scene, T = teoIn(s, 0, 0, 0.4, 0); surra(s, t, 0, 1.84, 0.4, 3, 1.0); const sh = Math.sin(t * 60) * 0.012; T.root.position.x = sh; T.pose({ armL: { fwd: 0.9, out: -0.2, bend: 1.9 }, armR: { fwd: 0.9, out: -0.2, bend: 1.9 }, crouch: 0.1 }); T.expr({ mouth: 'grin', browTilt: -1, brow: 0.7, eyeScale: 1.15 }); put(S.chu, s, 0, 1.45, 0.45, 0, 1.0); S.chu.userData.set(t, { queda: 1.9, mouth: 0.6, brow: 0.6, look: [0, -0.8] });
@@ -143,20 +144,7 @@ shot(500, () => { // capa
 for (let i = 0; i < SHOTS.length; i++) { SHOTS[i].s = SHOTS[i].start; SHOTS[i].e = SHOTS[i + 1]?.start ?? 999; }
 
 // ---------- etiqueta e mapa da investigação ----------
-const ng = capCanvas.getContext('2d');
-function drawTag([text, color, t0], t) {
-  if (t < t0) return; const a = back(prog(t, t0, t0 + 0.22)); ng.save(); ng.font = '900 76px "Roboto Condensed"'; const w = ng.measureText(text).width + 96;
-  ng.translate(W / 2, 1440); ng.scale(a, a); ng.fillStyle = 'rgba(10,14,40,0.88)'; ng.beginPath(); ng.roundRect(-w / 2, -56, w, 112, 56); ng.fill();
-  ng.strokeStyle = color; ng.lineWidth = 8; ng.stroke(); ng.fillStyle = color; ng.textAlign = 'center'; ng.textBaseline = 'middle'; ng.fillText(text, 0, 4); ng.restore();
-}
 const STOPS = [['RIM', 14.4], ['ESTÔMAGO', 22.5], ['FÍGADO', 28.5], ['SONO', 35.2], ['A CURA', 49.6]];
-function drawMap(t) {
-  if (t < 7.4 || t > 60.8) return; const a = easeOut(prog(t, 7.4, 7.8)) * (1 - prog(t, 60.55, 60.8)), y = 196, x0 = 170, x1 = 910, n = STOPS.length, X = (i) => lerp(x0, x1, i / (n - 1)); ng.save(); ng.globalAlpha = a; ng.fillStyle = 'rgba(10,14,40,0.72)'; ng.beginPath(); ng.roundRect(90, y - 52, 900, 134, 46); ng.fill();
-  let q = 0; for (let i = 1; i < n; i++) q += prog(t, STOPS[i - 1][1], STOPS[i][1]); const px = lerp(x0, x1, q / (n - 1)); ng.lineCap = 'round'; ng.lineWidth = 12; ng.strokeStyle = 'rgba(255,255,255,0.28)'; ng.beginPath(); ng.moveTo(x0, y); ng.lineTo(x1, y); ng.stroke(); ng.strokeStyle = '#8aff5a'; ng.beginPath(); ng.moveTo(x0, y); ng.lineTo(px, y); ng.stroke();
-  STOPS.forEach(([name, ts], i) => { const on = t >= ts, last = i === n - 1, x = X(i), s = 1 + 0.5 * pulse(t, ts + 0.1, 0.25) + (last && !on ? 0.1 * Math.sin(t * 6) : 0); ng.fillStyle = on ? (last ? '#38e07b' : '#8aff5a') : last ? '#f6b730' : '#5a6490'; ng.beginPath(); ng.arc(x, y, (last ? 27 : 19) * s, 0, 7); ng.fill(); ng.strokeStyle = '#ffffff'; ng.lineWidth = 5; ng.stroke();
-    if (last) { ng.strokeStyle = ng.fillStyle = '#1a1430'; ng.lineWidth = 5; ng.beginPath(); if (!on) { ng.arc(x, y - 5, 8, PI, 0); ng.stroke(); ng.fillRect(x - 11, y - 5, 22, 17); } else { ng.moveTo(x - 11, y); ng.lineTo(x - 3, y + 9); ng.lineTo(x + 12, y - 9); ng.stroke(); } }
-    ng.font = '900 29px "Roboto Condensed"'; ng.textAlign = 'center'; ng.textBaseline = 'middle'; ng.fillStyle = on ? '#ffffff' : last ? '#f6b730' : '#aab4dc'; ng.fillText(name, x, y + 52); }); ng.restore();
-}
 export function renderAt(t) {
   const sh = SHOTS.find((s) => t >= s.s && t < s.e) ?? SHOTS[SHOTS.length - 1], k = prog(t, sh.s, Math.min(sh.e, sh.s + 60));
   for (const P of [S.teo, S.pino]) { P.root.parent?.remove(P.root); P.root.visible = true; P.muscle(1); P.belly(0); }
@@ -165,5 +153,5 @@ export function renderAt(t) {
   S.cus.sign.visible = true; BILL.length = 0; const fx = sh.f(t, k) ?? {}; for (const o of BILL) o.quaternion.copy(camera.quaternion);
   frame(fx.scene, t, { bloom: 0.35, ...fx });
   if (location.search.includes('nocap')) return;
-  drawCaption(CAPS.find((c) => t >= c.s && t < c.e), t, 'top'); drawMap(t); if (fx.tag) drawTag(fx.tag, t);
+  drawCaption(CAPS.find((c) => t >= c.s && t < c.e), t, 'top'); drawEtapas(STOPS, t, 7.4, 60.8); if (fx.tag) drawTag(fx.tag, t);
 }

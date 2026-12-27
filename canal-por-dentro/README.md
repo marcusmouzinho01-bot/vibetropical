@@ -359,3 +359,24 @@ O Professor Pino viaja numa bolha de gás: boca, intestino, sangue, pulmão e...
 **Arquivos:** `src3d/pum.js` (bolha, bactérias, feijão, festa no intestino, saída que vibra, bexiga, vaso sanguíneo, pulmões, raio X), `src3d/ep16.js` (planos, mapa e capa), `ep16/` (roteiro, narração, efeitos em `cues.py`).
 
 Montagem: igual à do EP. 13, com `tools/ep16_build.py`, `EP=src3d/ep16.js DATA=ep16` e `tools/capa_ep16.mjs`. Narração a 1,14x, com silêncios encurtados.
+
+## Regras de todo vídeo (desde 27/12/2026)
+
+1. A cena ou o lugar muda a cada 5 a 7 segundos.
+2. Nada importante no rodapé (abaixo de y = 1450 em 1080x1920), onde o YouTube põe o título. Vale para a capa também.
+3. Barra de etapas com letra legível no celular; se não couber, sai. Usar `drawEtapas` de `src3d/hud.js` (mostra só a etapa atual, letra de 68 px) e `drawTag` para as etiquetas.
+4. O final emenda no começo.
+5. O tema não repete nenhum das últimas duas semanas (tabela abaixo).
+
+Conferir antes de entregar: `python3 tools/checar_regras.py 15 saida/ep15-ressaca-3d-com-efeitos.mp4 pasta-de-saida`. Ele mede os itens 1 e 4 e gera a imagem para olhar o item 2.
+
+### Temas já feitos (data de produção)
+
+| Data | Temas |
+|---|---|
+| 20/12 | celular, micro-ondas, vaso sanitário, chuveiro elétrico, guerra invisível (defesa do corpo) |
+| 22/12 | susto |
+| 23/12 | ficar invisível, músculo, gordura, iPhone |
+| 24/12 | Papai Noel (chaminé; uma noite só) |
+| 26/12 | cães e fogos, remédio, privada |
+| 27/12 | ressaca, pum |
