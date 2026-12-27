@@ -67,7 +67,7 @@ const fila = (t, o = {}) => { const P = S.par; P.set(t, o.k ?? 1); put(S.deg, P.
 shot(2.6, (t, k) => { const P = fila(t, { k: 0.0 }); S.qs.forEach((q, i) => { put(q, P.scene, -0.75 + i * 0.5, 2.2 + Math.sin(t * 5 + i) * 0.05, 0.2); pop(q, t, 2.7 + i * 0.12, 0.9); BILL.push(q); });
   cam(k, { p: [0.3, 1.5, 6.3], l: [0, 1.25, 0], fov: 38, roll: 0.05 }, { p: [0, 1.45, 5.6], l: [0, 1.25, 0], roll: -0.03 }, { t }); return { scene: P.scene, bloom: 0.5, tag: ['QUEM TÁ BATENDO?', '#f6b730', 2.75] }; });
 // ===== B — detetive, promessa
-shot(6.74, (t, k) => { // chegou ao estômago, de boia no mar de cerveja
+shot(6.69, (t, k) => { // chegou ao estômago, de boia no mar de cerveja
   const E = S.est; E.set(t * 1.5); const b = Math.sin(t * 4) * 0.05 + 0.3 * Math.max(0, 1 - (t - 6.7) / 0.4); put(S.raft, E.scene, 0, b, 0.7, 0, 0.95); const P = pinoIn(E.scene, 0, 0.06 + b, 0.7, 0, 0.95); P.root.rotation.z = Math.sin(t * 3) * 0.05; P.pose({ armL: { fwd: 1.5, out: 0.1, bend: 1.0 }, armR: REST, lean: 0.08 }); pinoTalk(t, { brow: 0.7, browArch: 1 }); puff(E.scene, t, 6.7, 0, 0.5, 1.0, 1.1);
   cam(k, { p: [-0.1, 1.55, 4.0], l: [0, 1.45, 0.7], fov: 38, roll: 0.05 }, { p: [0, 1.6, 3.4], l: [0, 1.5, 0.7], roll: -0.02 }, { t }); return { scene: E.scene, tag: ['SÓ NO FINAL!', '#ff6b6b', 7.4] }; });
 const palco = (t, t0, ex) => { const s = S.st.scene; trio(s, t, 0.9, t0, ex); const P = pinoIn(s, 0, 0.3, -0.35, 0, 1.0); return P; };

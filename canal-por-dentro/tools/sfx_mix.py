@@ -69,6 +69,6 @@ if audio_only:
     args += ['-filter_complex', ';'.join(fc), '-map', '[mix]', '-c:a', 'libmp3lame', '-b:a', '192k', vout]
 else:
     args += ['-filter_complex', ';'.join(fc), '-map', '0:v', '-map', '[mix]',
-             '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', vout]
+             '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', vout]
 subprocess.run(args, check=True)
 print('ok', vout)
