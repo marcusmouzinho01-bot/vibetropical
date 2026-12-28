@@ -373,6 +373,14 @@ Primeiro episódio no estilo de `ESTILO-CURTA.md`. O Professor Pino é o chefe d
 
 **Arquivos:** `src3d/ep17.js`, `src3d/pecas.js` (peças do estilo), `ep17/` (roteiro, narração, `cues.py`), `tools/ep17_build.py` (pausas dramáticas, legendas e efeitos), `tools/capa_ep17.mjs` (quadro 500 com `NOCAP=1`).
 
+## EP. 18 — O que o calor de 40 °C faz dentro do seu corpo? (curta narrado)
+
+Feito na onda de calor de dezembro de 2026. O Professor Pino é o bombeiro da cidade-corpo; o calor são os foguinhos, o suor é a mangueira e um termômetro no alto substitui a barra de etapas. Duração: 1:09, final que emenda no começo ("Porque... / Seu corpo está pegando fogo agora").
+
+**Fatos conferidos:** insolação é temperatura interna acima de cerca de 40 °C com alteração do cérebro, como confusão (Manual MSD; StatPearls NBK537135); o SAMU é 192. **Licenças da história:** as temperaturas do termômetro (37,5 / 38 / 39 °C) e os horários são da narrativa; "pegando fogo" é metáfora; na insolação a pessoa pode ou não continuar suando, por isso o vídeo não diz que o suor para. Quem está confuso ou desmaiado precisa de socorro, não de água pela boca.
+
+**Arquivos:** `src3d/ep18.js` (cenas), `ep18/` (roteiro, narração, `cues.py`), `tools/ep18_build.py`, `tools/ep18_sfx.py` (sirene, jato, vapor e chuva feitos por código), `tools/capa_ep18.mjs` (quadro 500 com `NOCAP=1`).
+
 ## Regras de todo vídeo (desde 27/12/2026)
 
 1. A cena ou o lugar muda a cada 5 a 7 segundos.
@@ -393,7 +401,7 @@ Conferir antes de entregar: `python3 tools/checar_regras.py 15 saida/ep15-ressac
 | 24/12 | Papai Noel (chaminé; uma noite só) |
 | 26/12 | cães e fogos, remédio, privada |
 | 27/12 | ressaca, pum |
-| 28/12 | não dormir |
+| 28/12 | não dormir, calor de 40 °C |
 
 ## Estilo alternativo: curta narrado
 
