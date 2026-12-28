@@ -23,7 +23,7 @@ cues = [
   # LUTA
   C('gurgle', 36.35, -9, dur=1.5, fout=.2), C('riser', 36.4, -11, dur=1.3), C('impacto', 37.7, -5), C('monstrinho', 37.75, -6, dur=.9, fout=.2, pitch=.6), C('whoosh', 38.25, -8), C('riser', 38.2, -9, dur=.85), C('whoosh', 38.85, -4), C('impacto', 39.05, -3), C('estouro', 39.35, -4), C('zap', 39.37, -12, dur=.7, fout=.3), C('suspiro', 39.8, -12, dur=.6, fout=.2), C('boom', 40.55, -4), C('monstrinho', 40.6, -5, dur=1.0, fout=.2, pitch=.5), C('drone', 40.4, -12, dur=1.4, fin=.05, fout=.2),
   # 24 HORAS E APAGÃO
-  C('sting', 41.62, -14, dur=1.1, fout=.4), C('tontura', 42.8, -13, dur=1.9, fout=.3), C('passos', 43.0, -17, dur=1.9, fout=.2), C('latido', 44.7, -22), C('boom', 46.0, -11)] + [C('apagar', t, -9, dur=.9, fout=.3, pitch=1 - i * .07) for i, t in enumerate((47.58, 48.08, 48.48, 48.93, 49.33))] + [C('passos', 48.9, -13, dur=1.3, fout=.1), C('apagao', 49.62, -7, dur=1.0, fout=.3),
+  C('sting', 41.62, -14, dur=1.1, fout=.4), C('tontura', 42.8, -13, dur=1.9, fout=.3), C('passos', 43.0, -17, dur=1.9, fout=.2), C('latido', 44.7, -22), C('boom', 46.0, -11)] + [C('apagar', t, -9 if t < 48.8 else -18, dur=.9, fout=.3, pitch=1 - i * .07) for i, t in enumerate((47.58, 48.08, 48.48, 48.93, 49.33))] + [C('passos', 48.9, -23, dur=1.3, fout=.1), C('apagao', 49.95, -8, dur=1.0, fout=.3),
   C('heartbeat', 50.35, -8, dur=3.0, fout=.1), C('click', 52.42, -9, pitch=.7),
   # VOLANTE
   C('rasante', 54.3, -9, dur=2.4, fin=1.0, fout=.02), C('riser', 55.2, -10, dur=1.5), C('impacto', 56.72, -6),
@@ -32,4 +32,4 @@ cues = [
   # FAXINA
   C('abrir', 61.1, -9, dur=1.0, fout=.2), C('passos', 61.4, -11, dur=1.2, fout=.1), C('water', 62.6, -8, dur=1.45, fin=.05, fout=.25), C('whoosh', 62.62, -7), C('sparkle', 63.1, -12, dur=.9, fout=.3),
   # FINAL
-  C('ronco', 64.1, -20, dur=1.0, fout=.3), C('powerup', 65.3, -13, dur=1.5, fout=.3), C('festa', 66.0, -18, dur=1.1, fout=.2), C('whoosh', 67.1, -16), C('pop', 67.5, -13), C('tela', 68.7, -17, dur=.9, fout=.1)]
+  C('ronco', 64.1, -20, dur=1.0, fout=.3), C('powerup', 65.3, -20, dur=1.5, fout=.3), C('festa', 66.65, -20, dur=1.1, fout=.2), C('whoosh', 67.1, -16), C('pop', 67.5, -13), C('tela', 68.7, -17, dur=.9, fout=.1)]
