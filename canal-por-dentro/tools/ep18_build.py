@@ -20,6 +20,7 @@ out, p = [], 0
 for c, d in cortes:
     i = int(c * SR); s = a[p:i].copy(); n = int(.03 * SR); s[-n:] *= np.linspace(1, 0, n); out += [s, np.zeros(int(d * SR), np.float32)]; p = i
 out = np.concatenate(out + [a[p:]]); out = np.concatenate([out, np.zeros(max(0, int(TOTAL * SR) - len(out)), np.float32)])[:int(TOTAL * SR)]
+g = np.interp(np.arange(len(out)) / SR, [1.95, 2.1, 4.0, 4.15], [1, 1.7, 1.7, 1]).astype(np.float32); out = out * g  # o sussurro do começo sobe 4,6 dB
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '192k', str(EP / 'narracao.mp3')], input=(np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes(), check=True)
 CHUNKS = """Seu *corpo*|está pegando|*fogo* agora.|E só tem|*um bombeiro*|de plantão.
 *Eu.*|E essa|*cidade* aqui...|é *você.*
