@@ -1,36 +1,9 @@
 // Teste de estilo: "O caçador de vírus" (curta narrado, cartum noturno). Ver ESTILO-CURTA.md.
 import { THREE, makePerson, walkPose, frame, cam, capCanvas, clamp, lerp, prog, ease, easeOut, back, rnd, toon, box, cyl, ball, at, H } from './world.js';
 import { cartum, luz, painel, ceu, lua, forma, caixa, pedras, brilho, legenda, INK, CAM0 } from './cartum.js';
-import { chapeu, chave } from './ressaca.js';
+import { basic, noPainel, bicho, seringa, casa, poste, pinoCartum, pon, C, FX } from './pecas.js';
 const PI = Math.PI, G = () => new THREE.Group(); let S, CAPS = [];
-const basic = (c, o = {}) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, ...o });
-const noPainel = (px, py, z = -5.9) => { const d = 6 - z, k = 2 * d * Math.tan(19 * PI / 180) / H; return [(px - 540) * k, 1.4 - (py - 960) * k, z, k]; };
-const cap = (r, l, m) => new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 6, 14), m);
-const vulto = (w = 0.5) => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 32), basic('#120b26', { transparent: true, opacity: 0.5, depthWrite: false })); m.rotation.x = -PI / 2; m.scale.set(w, w * 0.6, 1); m.position.y = 0.01; return m; };
-
-// bichinho do corpo: célula (redonda) ou vírus (com espinhos). set({look,lid,boca,...})
-function bicho({ cor, r = 0.4, espinho = null, mau = false, membro = cor, esc = [1, 1, 1] }) {
-  const g = G(), b = G(), m = toon(cor), mm = toon(membro); g.add(vulto(r * 1.3), b); b.position.y = r + 0.5;
-  const body = ball(r, m, 36); body.scale.set(...esc); b.add(body);
-  if (espinho) for (let i = 0; i < 22; i++) { const y = 1 - 2 * (i + 0.5) / 22, q = Math.sqrt(1 - y * y), a = i * 2.4, d = new THREE.Vector3(Math.cos(a) * q, y, Math.sin(a) * q); if (d.z > 0.72) continue; const s = G(), h = cyl(0.028, 0.045, 0.17, toon(espinho), 8); h.position.y = 0.08; const t = ball(0.062, toon(espinho), 12); t.position.y = 0.19; s.add(h, t); s.position.copy(d).multiplyScalar(r * 0.95); s.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); b.add(s); }
-  const arms = [], legs = [];
-  for (const s of [-1, 1]) { const A = G(); A.position.set(s * r * 0.9 * esc[0], -0.04, 0.05); const up = cap(0.042, 0.2, mm); up.position.y = -0.13; const el = G(); el.position.y = -0.27; const lo = cap(0.04, 0.18, mm); lo.position.y = -0.12; const hd = ball(0.08, toon(mau ? '#efe6ff' : '#ffffff'), 16); hd.position.y = -0.28; el.add(lo, hd); A.add(up, el); b.add(A); arms.push({ A, el, hd });
-    const L = G(); L.position.set(s * r * 0.4, -r * 0.8, 0); const l = cap(0.045, 0.42, mm); l.position.y = -0.27; const f = ball(0.09, toon('#1d1436'), 14); f.scale.set(1, 0.6, 1.6); f.position.set(0, -0.53, 0.06); L.add(l, f); b.add(L); legs.push(L); }
-  const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; let key = '';
-  const face = new THREE.Mesh(new THREE.SphereGeometry(r * 1.012, 32, 24, PI / 2 - 0.85, 1.7, PI / 2 - 0.85, 1.7), basic('#ffffff', { map: tex, transparent: true, depthWrite: false })); face.scale.set(...esc); face.renderOrder = 3; b.add(face);
-  const set = (e = {}) => { const k = JSON.stringify(e); if (k === key) return; key = k; const { look = [0, 0], lid = mau ? 0.35 : 0, boca = mau ? 'riso' : 'o', pup = 1 } = e; x.clearRect(0, 0, 512, 512); x.lineCap = x.lineJoin = 'round'; x.strokeStyle = INK;
-    for (const s of [-1, 1]) { const X = 256 + s * 88, Y = 205; x.save(); x.beginPath(); x.ellipse(X, Y, 72, 84, 0, 0, 7); x.fillStyle = mau ? '#fff3b8' : '#ffffff'; x.fill(); x.clip(); x.fillStyle = mau ? '#e0301e' : '#3a2418'; x.beginPath(); x.arc(X + look[0] * 30, Y + look[1] * 34, 34 * pup, 0, 7); x.fill(); x.fillStyle = INK; x.beginPath(); x.arc(X + look[0] * 30, Y + look[1] * 34, 17 * pup, 0, 7); x.fill();
-      if (lid > 0) { x.fillStyle = new THREE.Color(cor).multiplyScalar(0.7).getStyle(); x.beginPath(); const y0 = Y - 90 + 175 * lid, t = mau ? s * -26 : 0; x.moveTo(X - 90, Y - 120); x.lineTo(X + 90, Y - 120); x.lineTo(X + 90, y0 + t); x.lineTo(X - 90, y0 - t); x.closePath(); x.fill(); x.lineWidth = 10; x.stroke(); } x.restore(); x.lineWidth = 11; x.beginPath(); x.ellipse(X, Y, 72, 84, 0, 0, 7); x.stroke(); }
-    x.lineWidth = 11; if (boca === 'riso') { x.beginPath(); x.moveTo(140, 335); x.quadraticCurveTo(256, 380, 372, 335); x.quadraticCurveTo(330, 450, 256, 452); x.quadraticCurveTo(182, 450, 140, 335); x.fillStyle = '#4a0f2a'; x.fill(); x.stroke(); x.fillStyle = '#fff'; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(256 + s * 88, 348); x.lineTo(256 + s * 62, 400); x.lineTo(256 + s * 36, 359); x.closePath(); x.fill(); x.lineWidth = 6; x.stroke(); } } else if (boca === 'o') { x.beginPath(); x.ellipse(256, 372, 24, 30, 0, 0, 7); x.fillStyle = '#4a0f2a'; x.fill(); x.stroke(); } else { x.beginPath(); x.moveTo(200, 380); x.quadraticCurveTo(256, 356, 312, 380); x.stroke(); } tex.needsUpdate = true; }; set();
-  Object.assign(g.userData, { b, arms, legs, set, face, y0: r + 0.5, passo: (ph, k = 1) => { legs.forEach((l, i) => (l.rotation.x = Math.sin(ph * 2 * PI + i * PI) * 0.6 * k)); b.position.y = r + 0.5 + Math.abs(Math.cos(ph * 2 * PI)) * 0.05 * k; } }); return cartum(g);
-}
-// seringa de luz: a "espada" do Pino
-function seringa() { const g = G(), l = basic('#ffe27a'), e = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.62, 20), l); e.position.y = 0.45; g.add(e); const n = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.5, 10), basic('#fff6cf')); n.position.y = 1.06; g.add(n); g.add(at(cyl(0.11, 0.11, 0.04, toon('#8a5a33'), 20), 0, 0.12, 0), at(cyl(0.022, 0.022, 0.24, toon('#c9ced8'), 10), 0, 0, 0), at(cyl(0.08, 0.08, 0.03, toon('#8a5a33'), 20), 0, -0.12, 0)); for (let i = 0; i < 4; i++) g.add(at(cyl(0.079, 0.079, 0.012, toon('#b8791c'), 20), 0, 0.28 + i * 0.11, 0));
-  const c = document.createElement('canvas'); c.width = c.height = 256; brilho(c.getContext('2d'), 128, 128, 128, '255,205,90', 0.7); const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); h.scale.set(1.3, 1.9, 1); h.position.y = 0.6; g.add(h); g.userData.halo = h; g.userData.luz = [l, n.material]; return g; }
-
 // ---------- cenários ----------
-function casa(g, x, y, w, h, cor, tel, luzOn, s = 1) { caixa(g, x, y, w, h, cor, 7 * s); g.save(); g.globalAlpha = 0.25; g.fillStyle = INK; g.fillRect(x + w * 0.62, y, w * 0.38, h); g.restore(); g.beginPath(); g.moveTo(x - 22 * s, y + 6); g.bezierCurveTo(x, y - 120 * s, x + w, y - 120 * s, x + w + 22 * s, y + 6); g.closePath(); g.fillStyle = tel; g.fill(); g.strokeStyle = INK; g.lineWidth = 7 * s; g.stroke(); const jw = w * 0.24; for (const q of [0.16, 0.6]) { caixa(g, x + w * q, y + h * 0.16, jw, jw * 1.3, luzOn ? '#ffd36e' : '#2b1b4e', 6 * s); if (luzOn) brilho(g, x + w * q + jw / 2, y + h * 0.16 + jw * 0.6, jw * 1.6); } caixa(g, x + w * 0.36, y + h - h * 0.42, w * 0.28, h * 0.42, '#2a5a8a', 6 * s); }
-const poste = (g, x, y, h) => { g.strokeStyle = INK; g.lineWidth = 15; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - h); g.stroke(); brilho(g, x, y - h, 170); g.fillStyle = '#ffe49a'; g.beginPath(); g.arc(x, y - h, 25, 0, 7); g.fill(); g.lineWidth = 7; g.stroke(); };
 const cidade = () => painel((g) => {
   ceu(g, ['#2b1650', '#8a2a6a', '#f0554e', '#ffa45e'], { nuvem: '#5a1f5e', y0: 160, y1: 760, n: 10, estrelas: 40 }); brilho(g, 540, 900, 620, '255,170,90', 0.55);
   g.strokeStyle = '#3a1248'; for (const [a, b, c, w] of [[-120, 120, 480, 16], [-120, 230, 330, 11], [-120, 60, 640, 9]]) { g.lineWidth = w; g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(540, c, 1200, b - 60); g.stroke(); }
@@ -57,11 +30,7 @@ const liso = (a, b) => painel((g) => { const r = g.createRadialGradient(540, 960
 
 export async function init() {
   CAPS = await (await fetch('/estilo/legendas.json')).json(); const cena = (...o) => { const s = new THREE.Scene(); s.add(...o); return s; };
-  const pino = (S = {}).pino = makePerson({ skin: '#c98a5c', shirt: '#f5b82e', coat: '#e9e4da', pants: '#2f3550', shoe: '#5a3a28', sole: '#3a2418', hoodie: false, bald: true, puffs: '#e3e6ee', glasses: '#0f766e', mustache: true, headR: 0.225, tie: '#ef5a4c' });
-  pino.head.add(chapeu(0.235)); S.sob = [];
-  { const h = new THREE.Shape(); h.moveTo(0, 0.022); for (const s of [1, -1]) { if (s < 0) h.lineTo(0, -0.026); s > 0 ? (h.bezierCurveTo(0.04, 0.05, 0.12, 0.035, 0.15, -0.045), h.bezierCurveTo(0.1, -0.03, 0.05, -0.06, 0, -0.026)) : (h.bezierCurveTo(-0.05, -0.06, -0.1, -0.03, -0.15, -0.045), h.bezierCurveTo(-0.12, 0.035, -0.04, 0.05, 0, 0.022)); }
-    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(h, { depth: 0.02, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.012, bevelSegments: 4, curveSegments: 16 }), toon('#eceef3')); { const q = m.geometry.attributes.position; for (let i = 0; i < q.count; i++) q.setZ(i, q.getZ(i) - q.getX(i) ** 2 * 2.6); m.geometry.computeVertexNormals(); } m.position.set(0, -0.052, 0.208); pino.head.add(m);
-    for (const s of [-1, 1]) { const b = cap(0.014, 0.06, toon('#eceef3')); b.position.set(s * 0.07, 0.115, 0.2); b.userData.s = s; b.rotation.z = PI / 2; pino.head.add(b); S.sob.push(b); } } const ex = pino.expr; pino.expr = (e) => { S.sob.forEach((b) => { b.rotation.z = PI / 2 + b.userData.s * (e.browTilt ?? 0) * 0.28; b.position.y = 0.112 + (e.brow ?? 0) * 0.02; }); ex({ ...e, brow: 30 }); }; S.agulha = seringa(); pino.R.hand.add(S.agulha); S.sombra = vulto(0.42); pino.root.add(S.sombra); cartum(pino.root);
+  const pino = (S = {}).pino = pinoCartum(); S.agulha = seringa(); pino.R.hand.add(S.agulha); cartum(pino.root);
   const V = () => bicho({ cor: '#8a4fd0', espinho: '#e0457e', membro: '#5a2f9a', mau: true, r: 0.42 }), C = () => bicho({ cor: '#e23b4a', membro: '#b02438', r: 0.36, esc: [1.1, 0.92, 0.8] });
   S.c = [C(), C(), C()]; S.v = [V(), V(), V()]; S.key = cartum(chave0()); S.porta = folha(); S.porta2 = folha();
   S.olhos = G(); for (let i = 0; i < 15; i++) { const g = G(); for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.CircleGeometry(0.06, 20), basic('#ff3a22')); e.scale.y = 0.62; e.rotation.z = s * 0.35; e.position.x = s * 0.085; const p = new THREE.Mesh(new THREE.CircleGeometry(0.02, 12), basic('#ffe08a')); p.position.set(s * 0.085, 0, 0.01); g.add(e, p); } const k = i % 3, w = 1 + k * 0.55; const [x, y] = noPainel(90 + (i % 5) * 220 + rnd(i) * 70, 1020 + k * 200 + rnd(i + 4) * 60); g.position.set(x, y, -5.8 + k * 0.05); g.userData.w = w * 1.7; S.olhos.add(g); }
@@ -69,9 +38,6 @@ export async function init() {
   S.a = cena(cidade()); S.luzB = feixe(); S.b = cena(fachada(true), S.porta, S.luzB); S.t = cena(telhados(), S.olhos); S.d = cena(liso('#5a3390', '#1c1140')); S.f = cena(fachada(true), feixe()); S.g = cena(luar(), S.fio, S.po); S.sil = cena(liso('#ffe9a0', '#ffcf5a')); S.h = cena(liso('#3a2a78', '#150d34')); S.i = cena(fachada(false), S.porta2);
 }
 function chave0() { const g = G(), m = toon('#f2b632'); const r = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.04, 12, 32), m); r.position.y = 0.34; g.add(r, at(cyl(0.035, 0.035, 0.5, m, 12), 0, 0, 0), at(box(0.14, 0.05, 0.05, m, 0), 0.08, -0.2, 0), at(box(0.1, 0.05, 0.05, m, 0), 0.06, -0.1, 0)); return g; }
-const pon = (o, s, x, y, z, e = 1, ry = 0) => { s.add(o); o.position.set(x, y, z); o.scale.setScalar(e); o.rotation.set(0, ry, 0); o.visible = true; };
-const C = (z = 6, y = 1.4, x = 0, ly = y, lx = x, roll = 0) => ({ p: [x, y, z], l: [lx, ly, 0], fov: 38, roll });
-const FX = { bloom: 0.22, leak: 0, warm: 0, vig: 0.34, ca: 0.0012, sat: 1.1 };
 
 // cortes: cada plano tem lugar, luz e enquadramento próprios
 export const CORTES = [0, 2.2, 5.0, 7.7, 9.87, 11.62, 13.05, 14.25, 14.6, 16.1, 17.45];

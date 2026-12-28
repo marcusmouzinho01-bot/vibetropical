@@ -365,6 +365,14 @@ O Professor Pino viaja numa bolha de gás: boca, intestino, sangue, pulmão e...
 
 Montagem: igual à do EP. 13, com `tools/ep16_build.py`, `EP=src3d/ep16.js DATA=ep16` e `tools/capa_ep16.mjs`. Narração a 1,14x, com silêncios encurtados.
 
+## EP. 17 — O que acontece se você não dormir hoje? (curta narrado)
+
+Primeiro episódio no estilo de `ESTILO-CURTA.md`. O Professor Pino é o chefe da limpeza da cidade-cérebro e passa a madrugada esperando o portão abrir. Duração: 1:10, com luta e faxina sem fala, relógio no lugar da barra de etapas e final que emenda no começo ("Porque... / Se você não dormir hoje").
+
+**Fatos conferidos:** a adenosina se acumula com o tempo acordado e dá sono, e a cafeína só bloqueia os receptores dela (revisão PubMed 35575450); a perda de sono prejudica a limpeza do cérebro pelo sistema glinfático (PMC7755475); 24 h acordado equivale a cerca de 0,10% de álcool no sangue (NIOSH/CDC); a falta de sono aumenta a vontade de comida calórica (Nature Communications, ncomms3259) e a reação emocional negativa (PubMed 23418586); microssono dura poucos segundos e pode ocorrer de olho aberto (Sleep Foundation). **Licenças da história:** o "lixo" junta adenosina e resíduos numa imagem só; as horas (2 h, 4 h, 6 h) são da narrativa, não da ciência; a limpeza não para de todo no cérebro acordado; ainda se estuda quanto o microssono é "um pedaço do cérebro dormindo".
+
+**Arquivos:** `src3d/ep17.js`, `src3d/pecas.js` (peças do estilo), `ep17/` (roteiro, narração, `cues.py`), `tools/ep17_build.py` (pausas dramáticas, legendas e efeitos), `tools/capa_ep17.mjs` (quadro 500 com `NOCAP=1`).
+
 ## Regras de todo vídeo (desde 27/12/2026)
 
 1. A cena ou o lugar muda a cada 5 a 7 segundos.
@@ -385,6 +393,7 @@ Conferir antes de entregar: `python3 tools/checar_regras.py 15 saida/ep15-ressac
 | 24/12 | Papai Noel (chaminé; uma noite só) |
 | 26/12 | cães e fogos, remédio, privada |
 | 27/12 | ressaca, pum |
+| 28/12 | não dormir |
 
 ## Estilo alternativo: curta narrado
 

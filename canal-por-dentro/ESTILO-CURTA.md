@@ -39,7 +39,9 @@ Aprendido com um vídeo de referência de 2 min 47 s (caçador de vampiros). Cop
 - `painel(g => ...)`: cenário pintado, com `ceu`, `lua`, `pedras`, `caixa`, `forma`, `brilho`; câmera base `CAM0`.
 - `legenda(cap, t, y)`: legenda de 1 ou 2 palavras, `*palavra forte*`.
 
-Exemplo completo: `src3d/estilo.js` + `estilo/` (teste de 19 s, "O caçador de vírus").
+Peças prontas (bichinhos do corpo, seringa, casas, Pino de bigode grosso) em `src3d/pecas.js`. Episódio completo: `src3d/ep17.js`.
+
+Exemplo curto: `src3d/estilo.js` + `estilo/` (teste de 19 s, "O caçador de vírus").
 
 ## Adaptação para o canal
 
