@@ -45,6 +45,7 @@ Exemplo curto: `src3d/estilo.js` + `estilo/` (teste de 19 s, "O caçador de vír
 
 ## Adaptação para o canal
 
+- **Não começar sussurrando** (pedido do canal em 28/12): abrir com voz animada e cheia, como nos EP. 12 a 16: gancho, pergunta e "Professor Pino aqui!". Voz baixa também não entra no meio nem no fim.
 - O Professor Pino é o herói e narrador. A "regra do mundo" é um fato real do corpo, e cada peça da luta é ciência de verdade.
 - Começar com 60 a 90 s: uma luta curta (10 a 15 s), não duas de 37 s.
 - Seguem valendo as 5 regras do README, título e descrição na entrega e ganchos virais. O final aberto precisa também emendar no começo.

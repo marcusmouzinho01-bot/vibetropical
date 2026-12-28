@@ -1,11 +1,11 @@
 cues = [
   # CAMAS
-  C('fogo', 0, -20, dur=1.95, fin=.05, fout=.2), C('tensao', 0, -22, dur=4.1, fin=.1, fout=.3), C('funky', 4.86, -23, dur=5.2, fin=.1, fout=.3), C('tensao', 10.1, -20, dur=5.4, fin=.1, fout=.3),
+  C('fogo', 0, -20, dur=1.95, fin=.05, fout=.2), C('tensao', 0, -23, dur=3.9, fin=.1, fout=.3), C('funky', 4.16, -20, dur=7.4, fin=.1, fout=.3), C('tensao', 10.1, -20, dur=5.4, fin=.1, fout=.3),
   C('detetive', 15.5, -21, dur=5.2, fin=.1, fout=.2), C('alegre', 20.8, -23, dur=3.9, fin=.1, fout=.3), C('detetive', 24.8, -22, dur=6.3, fin=.1, fout=.2), C('bateria', 31.2, -21, dur=2.8, fin=.05, fout=.2), C('calma', 34.05, -24, dur=1.5, fin=.1, fout=.2),
   C('bateria', 37.4, -10, dur=4.0, fin=.02, fout=.1), C('fogo', 37.4, -13, dur=5.1, fin=.05, fout=.2), C('tensao', 37.4, -14, dur=5.1, fin=.05, fout=.2),
   C('tensao', 42.6, -20, dur=9.0, fin=.1, fout=.3), C('drone', 50.1, -20, dur=6.0, fin=.2, fout=.4), C('tensao', 57.9, -22, dur=3.8, fin=.1, fout=.2), C('alegre', 61.9, -14, dur=3.1, fin=.05, fout=.2), C('calma', 65.0, -21, dur=3.1, fin=.1, fout=.3), C('fogo', 68.2, -21, dur=.8, fin=.1, fout=.02),
   # GANCHO
-  C('sizzle', .02, -15, dur=.8, fout=.2), C('whoosh', .84, -14), C('estouro', 1.05, -15, dur=.9, fout=.3), C('fogo', 2.0, -30, dur=2.1, fin=.1, fout=.2), C('sirene', 2.05, -27, dur=2.0, fin=.1, fout=.2), C('passos', 2.2, -27, dur=1.7, fout=.1),
+  C('sizzle', .02, -15, dur=.8, fout=.2), C('whoosh', .84, -14), C('estouro', 1.05, -15, dur=.9, fout=.3), C('fogo', 2.0, -25, dur=1.6, fin=.1, fout=.2), C('sirene', 2.05, -20, dur=1.6, fin=.1, fout=.2), C('passos', 2.2, -22, dur=1.4, fout=.1),
   C('impacto', 4.16, -8), C('sting', 4.2, -20, dur=.6, fout=.3), C('whoosh', 4.84, -15), C('sparkle', 5.0, -20, dur=1.0, fout=.4),
   # 37 GRAUS
   C('whoosh', 6.84, -17), C('pop', 7.9, -14), C('ding', 8.15, -13), C('whoosh', 9.18, -18), C('riser', 10.3, -15, dur=1.4), C('estouro', 11.45, -16, dur=.5, fout=.2),

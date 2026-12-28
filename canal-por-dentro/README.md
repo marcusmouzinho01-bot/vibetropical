@@ -375,7 +375,7 @@ Primeiro episódio no estilo de `ESTILO-CURTA.md`. O Professor Pino é o chefe d
 
 ## EP. 18 — O que o calor de 40 °C faz dentro do seu corpo? (curta narrado)
 
-Feito na onda de calor de dezembro de 2026. O Professor Pino é o bombeiro da cidade-corpo; o calor são os foguinhos, o suor é a mangueira e um termômetro no alto substitui a barra de etapas. Duração: 1:09, final que emenda no começo ("Porque... / Seu corpo está pegando fogo agora").
+Feito na onda de calor de dezembro de 2026. O Professor Pino é o bombeiro da cidade-corpo; o calor são os foguinhos, o suor é a mangueira e um termômetro no alto substitui a barra de etapas. Duração: 1:11, final que emenda no começo ("Porque... / Seu corpo está pegando fogo agora!"). A voz v2 (`tools/ep18_voz.py`) trocou a abertura sussurrada pela animada; `ep18/tempo.json` ajusta as cenas ao novo tempo.
 
 **Fatos conferidos:** insolação é temperatura interna acima de cerca de 40 °C com alteração do cérebro, como confusão (Manual MSD; StatPearls NBK537135); o SAMU é 192. **Licenças da história:** as temperaturas do termômetro (37,5 / 38 / 39 °C) e os horários são da narrativa; "pegando fogo" é metáfora; na insolação a pessoa pode ou não continuar suando, por isso o vídeo não diz que o suor para. Quem está confuso ou desmaiado precisa de socorro, não de água pela boca.
 

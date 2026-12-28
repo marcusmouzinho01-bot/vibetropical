@@ -5,9 +5,9 @@ Saídas  (ep18/): narracao.mp3, legendas.json, legendas.srt, sfx/cues.json"""
 import json, re, difflib, subprocess, unicodedata
 from pathlib import Path
 import numpy as np
-EP = Path(__file__).resolve().parent.parent / 'ep18'; TOTAL = 69.0
+EP = Path(__file__).resolve().parent.parent / 'ep18'; TOTAL = 71.3
 # pausas: (instante na narração bruta, segundos a mais). A de 37 s é a luta; a de 55,7 s é a água chegando.
-PAUSAS = [(30.85, .3), (37.1, 5.2), (44.15, .4), (51.62, .4), (55.7, 3.0)]
+PAUSAS = [(32.76, .3), (38.98, 5.2), (46.05, .4), (54.22, .4), (58.15, 3.0)]  # somam os deslocamentos de ep18_voz.py (1,8 s e mais 0,6 s)
 SR = 44100
 a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', str(EP / 'narracao-bruta.mp3'), '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(np.float32) / 32768
 def silencio(t):  # ponto mais quieto perto de t
@@ -20,10 +20,9 @@ out, p = [], 0
 for c, d in cortes:
     i = int(c * SR); s = a[p:i].copy(); n = int(.03 * SR); s[-n:] *= np.linspace(1, 0, n); out += [s, np.zeros(int(d * SR), np.float32)]; p = i
 out = np.concatenate(out + [a[p:]]); out = np.concatenate([out, np.zeros(max(0, int(TOTAL * SR) - len(out)), np.float32)])[:int(TOTAL * SR)]
-g = np.interp(np.arange(len(out)) / SR, [1.95, 2.1, 4.0, 4.15], [1, 1.7, 1.7, 1]).astype(np.float32); out = out * g  # o sussurro do começo sobe 4,6 dB
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '192k', str(EP / 'narracao.mp3')], input=(np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes(), check=True)
-CHUNKS = """Seu *corpo*|está pegando|*fogo* agora.|E só tem|*um bombeiro*|de plantão.
-*Eu.*|E essa|*cidade* aqui...|é *você.*
+CHUNKS = """Seu *corpo*|está pegando|*fogo* agora!|Sabe quem|é que *apaga?*
+Professor *Pino*|aqui,|o *bombeiro*|de plantão!|E essa|*cidade* aqui...|é *você.*
 Ela só|funciona a|*37 graus.*|Essa é|a *regra.*|Passou disso,|começa a|*queimar.*
 Meio-dia.|*40 graus*|lá fora.|O *calor*|chegou no|*portão.*
 Primeiro,|eu abro as|*estradas.*|O *sangue*|quente corre|pra *pele.*|É por isso|que você|fica *vermelho.*
@@ -61,6 +60,11 @@ json.dump(caps, open(EP / 'legendas.json', 'w'), ensure_ascii=False, indent=0)
 ts = lambda t: f'{int(t) // 3600:02d}:{int(t) // 60 % 60:02d}:{int(t) % 60:02d},{int(t * 1000) % 1000:03d}'
 (EP / 'legendas.srt').write_text('\n'.join(f"{i + 1}\n{ts(c['s'])} --> {ts(c['e'])}\n{c['text'].replace('*', '')}\n" for i, c in enumerate(caps)), encoding='utf-8')
 C = lambda f, t, peak=-12, **k: dict(f=f + '.mp3', t=round(t, 3), peak=peak, **k); cues = []
+# as cenas foram escritas para a voz v1; tempo.json liga o tempo do vídeo ao tempo da cena. Os efeitos usam o tempo da cena.
+W0 = lambda q: next(c['s'] for c in caps if c['text'].replace('*', '').startswith(q))
+fim_ab, m = W0('Ela só') - .1, W0('40 graus por') if any(c['text'].startswith('40 graus por') for c in caps) else [c['s'] for c in caps if '40 graus' in c['text']][1]
+TEMPO = [(0, 0), (1.0, .88), (W0('Sabe') - .05, 2.05), (W0('Professor') - .06, 4.16), (W0('E essa') - .04, 4.86), (8.66, 6.86), (51.9, 50.1), ([c['s'] for c in caps if c['text'] == 'O *fogo*' or c['text'] == '*O fogo*'][0] - .05, 51.56), (W0('A pessoa') - .05, 52.94), (W0('fala') - .02, 54.3), (57.48, 55.08), (69.02, 66.62), (W0('Porque') - .04, 68.2), (TOTAL, 69.0)]
+json.dump(TEMPO, open(EP / 'tempo.json', 'w')); cena = lambda t: float(np.interp(t, [b for _, b in TEMPO], [a for a, _ in TEMPO])); C = lambda f, t, peak=-12, **k: dict(f=f + '.mp3', t=round(cena(t), 3), peak=peak, **k)
 if (EP / 'cues.py').exists(): exec((EP / 'cues.py').read_text())
 json.dump(cues, open(EP / 'sfx' / 'cues.json', 'w'), indent=0)
 print('cortes', [(round(c, 2), d) for c, d in cortes]); print(' '.join(f"{c['s']:.2f}:{c['text'].strip('*')}" for c in caps))
