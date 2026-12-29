@@ -402,6 +402,7 @@ Conferir antes de entregar: `python3 tools/checar_regras.py 15 saida/ep15-ressac
 | 26/12 | cães e fogos, remédio, privada |
 | 27/12 | ressaca, pum |
 | 28/12 | não dormir, calor de 40 °C, pipoca |
+| 29/12 | energia eólica (hélice gigante) |
 
 ## EP. 19 — O Professor Pino dentro do milho de pipoca (3D)
 
@@ -415,6 +416,22 @@ Fatos:
 
 Arquivos: `src3d/pipoca.js` (cenários e personagens), `src3d/ep19.js` (planos, botão SEGUIR e capa), `tools/ep19_build.py`, `ep19/cues.py`.
 Música: `tools/ep19_musica.py`, arranjo próprio de "Pop Goes the Weasel" (melodia tradicional do séc. XIX, domínio público), sincronizado com as cenas.
+
+## EP. 20 — O Professor Pino preso na hélice gigante: como o vento vira luz (3D)
+
+Estilo dos vídeos do Papai Noel: três testes, o segredo no final e o fim que emenda no começo (o vento volta e o Pino para de novo na ponta da pá).
+
+Fatos:
+
+- **"Quase 300 por hora":** turbina Vestas V150-4.2, ponta da pá a 82 m/s, cerca de 295 km/h (https://en.wind-turbine-models.com/turbines/1841-vestas-v150-4-2);
+- **"Duas voltas = uma casa por um dia":** conta própria. A 4,2 MW e 10,4 rotações por minuto, cada volta faz cerca de 6,7 kWh; a casa brasileira média gasta perto de 6,5 kWh por dia (EPE, via https://canalsolar.com.br/consumo-de-energia-casa-cresce-brasil/). Vale só com vento forte;
+- **A turbina para com vento forte demais:** acima de 22,5 m/s, cerca de 81 km/h (https://www.vestas.com/en/products/4-mw-platform/V150-4_2_MW);
+- **A pá funciona como asa de avião:** Departamento de Energia dos EUA (https://www.energy.gov/eere/wind/how-do-wind-turbines-work).
+
+O ímã perto do fio de cobre, as pás que viram de lado e o peso de toneladas são conhecimento geral, sem fonte específica conferida. Os valores do medidor "CONTA DE LUZ" são só piada visual.
+
+Arquivos: `src3d/eolica.js` (cenários), `src3d/ep20.js` (planos e capa), `tools/ep20_build.py`, `ep20/cues.py`, `tools/capa_ep20.mjs`. Vídeo em `saida/ep20-helice-3d-com-efeitos.mp4`, capa em `saida/capa-ep20-helice-3d.png`.
+Música: `tools/ep20_musica.py`, arranjo próprio de "The Irish Washerwoman" (jiga tradicional do séc. XVIII, domínio público).
 
 ## Estilo alternativo: curta narrado
 
