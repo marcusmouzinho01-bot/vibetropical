@@ -402,6 +402,7 @@ Conferir antes de entregar: `python3 tools/checar_regras.py 15 saida/ep15-ressac
 | 26/12 | cães e fogos, remédio, privada |
 | 27/12 | ressaca, pum |
 | 28/12 | não dormir, calor de 40 °C, pipoca |
+| 29/12 | refrigerante com bala de menta |
 
 ## EP. 19 — O Professor Pino dentro do milho de pipoca (3D)
 
@@ -415,6 +416,18 @@ Fatos:
 
 Arquivos: `src3d/pipoca.js` (cenários e personagens), `src3d/ep19.js` (planos, botão SEGUIR e capa), `tools/ep19_build.py`, `ep19/cues.py`.
 Música: `tools/ep19_musica.py`, arranjo próprio de "Pop Goes the Weasel" (melodia tradicional do séc. XIX, domínio público), sincronizado com as cenas.
+
+## EP. 20 — O Professor Pino dentro do refrigerante com bala de menta (3D)
+
+Estilo dos vídeos do Papai Noel, com 2 pedidos para seguir e curtir (pedido do usuário) e final que emenda no começo. Sem marcas: os refris são só COLA, GUARANÁ, LARANJA e UVA.
+
+Fatos:
+
+- **50 mil a 300 mil pontinhos soltando bolha em cada bala:** Kuntzleman e Kuntzleman, 2021 (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8002754/);
+- **Não explode a barriga:** o gás sai antes, no arroto (https://culinarylore.com/food-myths:is-eating-mentos-with-coca-cola-really-dangerous/).
+
+Arquivos: `src3d/refri.js` (cenários e personagens), `src3d/ep20.js` (planos, botões SEGUIR + CURTIR e capa), `tools/ep20_build.py`, `ep20/cues.py`.
+Música: `tools/ep20_musica.py`, arranjo próprio de "Na Gruta do Rei da Montanha" (Grieg) e "Can-Can" (Offenbach), melodias em domínio público.
 
 ## Estilo alternativo: curta narrado
 
