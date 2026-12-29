@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """EP. 19 — trilha completa: arranjo de "Pop Goes the Weasel" (melodia tradicional do séc. XIX, domínio público), sintetizada com numpy.
-Cada trecho do vídeo tem o seu arranjo, e o "POP!" da melodia cai no estouro (41,9 s). Uso: python3 tools/ep19_musica.py ep19/sfx/trilha.mp3"""
+Cada trecho do vídeo tem o seu arranjo, e o "POP!" da melodia cai no estouro (42,1 s). Uso: python3 tools/ep19_musica.py ep19/sfx/trilha.mp3"""
 import sys, subprocess, numpy as np
 SR = 44100; DUR = 65.1; X = np.zeros((int(SR * (DUR + 3)), 2)); R = np.random.default_rng(7)
 f = lambda m: 440 * 2 ** ((m - 69) / 12); ns = lambda d: np.arange(int(d * SR)) / SR
@@ -68,9 +68,9 @@ toca(22.92, 26.08, 'pressa', [(B, CB)], 0, 8); toca(26.08, 32.98, 'tenso', [(A, 
 add(32.98, prato(1), .2); toca(33.0, 36.8, 'espiao', [(A, CA)], 0, 8, -3); toca(36.84, 38.98, 'groove', [(A, CA)], 4, 9)
 # a caixinha surpresa gira cada vez mais devagar e para antes do POU!
 giro = [(72,2),(72,1),(74,2),(74,1),(76,1),(79,1),(76,1),(72,2)]; c = 0; tt = lambda c: 38.98 + 2.62 * (c / 11) ** 1.18
-for m, n in giro: add(tt(c), caixinha(m + 12), .55, .1); add(tt(c), caixinha(m), .25, -.2); c += n
-subida(39.0, 41.72, 52, 76, .10); rufo(40.4, 41.75, .22)
-t = 41.9; add(t, bumbo(), 1.1); add(t, prato(2.6), .9)
+for m, n in giro: add(tt(c), caixinha(m + 12), .4, .1); add(tt(c), caixinha(m), .18, -.2); c += n
+subida(39.0, 41.7, 52, 76, .05); rufo(40.4, 41.7, .1)
+t = 42.12; add(t, bumbo(), 1.1); add(t, prato(2.6), .9)
 for m in (57, 60, 65, 69, 77, 81): add(t, metal(m, .42), .22, (m - 67) / 30)
 toca(42.35, 51.0, 'festa', [(A, CA), (B, CB)], 13, 32); rufo(50.55, 51.15, .3); add(51.2, bumbo(), 1); add(51.2, prato(1.4), .5)
 toca(51.88, 53.66, 'espiao', [(A, CA)], 0, 4, -5); toca(53.66, 56.06, 'groove', [(A, CA)], 0, 6); toca(56.06, 58.6, 'espiao', [(A, CA)], 8, 14)

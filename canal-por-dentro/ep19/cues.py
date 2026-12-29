@@ -1,7 +1,7 @@
 def C(f, t, peak, **k):
     d = {'f': f + '.mp3', 't': t, 'peak': peak}; d.update(k); return d
 cues = [
-  C('trilha', 0, -11.5),  # música do começo ao fim (tools/ep19_musica.py); o POP! da melodia cai em 41,9 s
+  C('trilha', 0, -11.5),  # música do começo ao fim (tools/ep19_musica.py); o POP! da melodia cai em 42,1 s
   # GANCHO
   C('sizzle', 0, -24, dur=2.2, fout=0.3), C('susto', 0.02, -20, dur=0.6, fout=0.3), C('plunk', 0.35, -20), C('plunk', 0.75, -21, pitch=1.2), C('pop', 0.98, -12), C('pop', 1.12, -16, pitch=1.3), C('whoosh', 2.06, -16), C('coracao', 2.2, -20, dur=2.4, fout=0.3), C('riser', 3.5, -21, dur=1.2),
   # APRESENTAÇÃO E TORCIDA
@@ -14,10 +14,10 @@ cues = [
   # PIORA
   C('fogo', 26.08, -16, dur=1.9, fout=0.3), C('alarme', 26.2, -23, dur=1.0, fout=0.2), C('boom', 27.32, -11), C('sizzle', 27.4, -18, dur=1.3, fout=0.3), C('whoosh', 28.66, -16), C('geleia', 28.75, -12, dur=1.7, fout=0.3), C('gurgle', 29.5, -18, dur=1.0, fout=0.3), C('whoosh', 30.44, -16), C('riser', 30.7, -15, dur=1.4), C('alarme', 31.45, -18, dur=1.4, fout=0.2), C('vapor', 31.6, -19, dur=1.3, fout=0.3),
   # SEGREDO E CONTAGEM
-  C('whoosh', 32.96, -15), C('ding', 33.12, -15, pitch=0.8), C('magia', 34.1, -21, dur=1.2, fout=0.4), C('rasgo', 35.8, -12, dur=1.0, fout=0.2), C('zap', 36.4, -20, dur=0.4, fout=0.2), C('pop', 36.92, -14), C('click', 37.63, -9), C('seguir', 37.65, -9), C('coracao', 37.8, -18, dur=1.2, fout=0.2),
-  C('boom', 38.98, -14), C('boom', 40.02, -13, pitch=1.12), C('boom', 41.06, -12, pitch=1.25), C('riser', 40.5, -16, dur=1.35),
+  C('whoosh', 32.96, -15), C('ding', 33.12, -15, pitch=0.8), C('magia', 34.1, -21, dur=1.2, fout=0.4), C('rasgo', 35.8, -12, dur=1.0, fout=0.2), C('zap', 36.4, -20, dur=0.4, fout=0.2), C('pop', 36.92, -14), C('click', 37.63, -9), C('seguir', 37.65, -9), C('coracao', 37.8, -22, dur=1.0, fout=0.2),
+  C('boom', 38.9, -19), C('boom', 39.9, -18, pitch=1.12), C('boom', 40.9, -17, pitch=1.25), C('riser', 40.5, -23, dur=1.2),
   # POU!
-  C('pop', 41.72, -13, pitch=0.7), C('explodir', 42.12, -5, dur=1.8, fout=0.5), C('estouro', 42.12, -9), C('estourando', 42.25, -10, dur=2.0, fout=0.3), C('gritos', 42.4, -17, dur=1.5, fin=0.05, fout=0.4), C('whoosh', 43.0, -14), C('estourando', 43.2, -17, dur=1.4, fout=0.4),
+  C('explodir', 42.12, -5, dur=1.8, fout=0.5), C('estouro', 42.12, -9), C('estourando', 42.25, -10, dur=2.0, fout=0.3), C('gritos', 42.4, -17, dur=1.5, fin=0.05, fout=0.4), C('whoosh', 43.0, -14), C('estourando', 43.2, -17, dur=1.4, fout=0.4),
   # PIPOCA
   C('vapor', 44.2, -15, dur=1.0, fout=0.3), C('encher', 45.45, -13, dur=1.4, fout=0.2), C('ding', 46.45, -14, pitch=1.2), C('festa', 47.12, -15, dur=1.2, fout=0.3), C('estourando', 47.15, -19, dur=1.0, fout=0.3)] + [C('plunk', 48.3 + i * 0.27, -16, pitch=1 + (i % 3) * 0.2) for i in range(6)] + [
   C('suck', 50.15, -14, dur=0.5, fout=0.1, pitch=1.2), C('pop', 50.45, -12), C('halter', 51.18, -8, dur=0.8, fout=0.3), C('dive', 51.25, -17, dur=0.6, fout=0.2, pitch=1.3),

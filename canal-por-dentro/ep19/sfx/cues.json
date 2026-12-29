@@ -449,38 +449,32 @@
 {
 "f": "coracao.mp3",
 "t": 37.8,
-"peak": -18,
-"dur": 1.2,
+"peak": -22,
+"dur": 1.0,
 "fout": 0.2
 },
 {
 "f": "boom.mp3",
-"t": 38.98,
-"peak": -14
+"t": 38.9,
+"peak": -19
 },
 {
 "f": "boom.mp3",
-"t": 40.02,
-"peak": -13,
+"t": 39.9,
+"peak": -18,
 "pitch": 1.12
 },
 {
 "f": "boom.mp3",
-"t": 41.06,
-"peak": -12,
+"t": 40.9,
+"peak": -17,
 "pitch": 1.25
 },
 {
 "f": "riser.mp3",
 "t": 40.5,
-"peak": -16,
-"dur": 1.35
-},
-{
-"f": "pop.mp3",
-"t": 41.72,
-"peak": -13,
-"pitch": 0.7
+"peak": -23,
+"dur": 1.2
 },
 {
 "f": "explodir.mp3",
