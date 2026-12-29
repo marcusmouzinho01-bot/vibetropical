@@ -401,7 +401,20 @@ Conferir antes de entregar: `python3 tools/checar_regras.py 15 saida/ep15-ressac
 | 24/12 | Papai Noel (chaminé; uma noite só) |
 | 26/12 | cães e fogos, remédio, privada |
 | 27/12 | ressaca, pum |
-| 28/12 | não dormir, calor de 40 °C |
+| 28/12 | não dormir, calor de 40 °C, pipoca |
+
+## EP. 19 — O Professor Pino dentro do milho de pipoca (3D)
+
+Volta ao estilo dos vídeos do Papai Noel (testes que dão errado e segredo no final), com 5 pedidos para seguir dentro da piada e final que emenda no começo.
+
+Fatos:
+
+- **180 °C e cerca de 10 vezes a pressão do ar:** Virot e Ponomarenko, 2015 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489);
+- **A "perninha" de amido que faz a pipoca pular:** mesmo estudo;
+- **O milho que não estoura tem casca que deixa escapar a umidade:** Purdue (https://ag.purdue.edu/news/2020/02/whats-under-the-shell-of-this-popular-snack.html).
+
+Arquivos: `src3d/pipoca.js` (cenários e personagens), `src3d/ep19.js` (planos, botão SEGUIR e capa), `tools/ep19_build.py`, `ep19/cues.py`.
+Música: `tools/ep19_musica.py`, arranjo próprio de "Pop Goes the Weasel" (melodia tradicional do séc. XIX, domínio público), sincronizado com as cenas.
 
 ## Estilo alternativo: curta narrado
 
