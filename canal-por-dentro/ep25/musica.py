@@ -1,0 +1,8 @@
+"""EP. 25 — "The Entertainer" (Joplin, 1902), "Can-Can" (Offenbach, 1858), "Guilherme Tell" (Rossini, 1829) e "Na Gruta do Rei da Montanha" (Grieg, 1875). Domínio público, arranjo próprio.
+Uso (na pasta canal-por-dentro): PYTHONPATH=tools python3 ep25/musica.py ep25/sfx/trilha.mp3"""
+import sys; from banda import *
+toca(0, 1.08, 'pressa', REI, 0, 2); toca(1.12, 2.75, 'festa', ENT, 14, 16, 2); toca(2.84, 4.25, 'pressa', REI, 2, 5, 2); toca(4.32, 8.8, 'groove', CAN, 0, 7); toca(8.86, 10.4, 'festa', CAN, 7, 9, 2); toca(10.52, 13.4, 'espiao', REI, 0, 4); errou(13.45); toca(14.18, 15.0, 'festa', CAN, 0, 1, 2)
+toca(15.08, 18.8, 'groove', ENT, 0, 6); toca(18.88, 21.0, 'festa', ENT, 6, 9); toca(21.08, 22.5, 'pressa', TELL, 0, 2, 0, 1.2); subida(21.1, 22.5, 74, 48, .09); batida(22.95, .5); toca(22.96, 26.2, 'espiao', REI, 0, 5, -3); toca(26.28, 28.05, 'espiao', REI, 5, 8, -3); toca(28.1, 30.3, 'festa', CAN, 0, 4, 2)
+toca(30.32, 32.75, 'espiao', REI, 0, 3, -5); toca(32.84, 36.5, 'groove', CAN, 0, 6); toca(36.58, 40.5, 'festa', ENT, 0, 6, 2); toca(40.56, 44.4, 'espiao', REI, 0, 6, -2); errou(43.65); toca(44.44, 46.4, 'espiao', ENT, 8, 11, -3); toca(46.44, 49.0, 'espiao', REI, 0, 4, -4); toca(49.06, 50.7, 'festa', TELL, 0, 3, 2); toca(50.72, 53.4, 'groove', TELL, 4, 8, 2)
+toca(53.48, 55.4, 'pressa', REI, 0, 4, 0, 1.4); subida(53.4, 55.5, 50, 80, .08); rufo(54.2, 55.5, .16); batida(55.56); toca(55.6, 57.5, 'pressa', TELL, 0, 4, 3, 1.2); batida(57.56, .6); toca(57.6, 60.05, 'festa', CAN, 0, 5, 2); toca(60.12, 63.95, 'groove', ENT, 0, 6); toca(64.0, 67.1, 'festa', ENT, 6, 11); toca(67.14, 69.2, 'espiao', REI, 0, 3, -3); toca(69.24, 70.5, 'pressa', REI, 3, 6, 2); toca(70.6, 71.6, 'pressa', REI, 0, 2, 0)
+grava(sys.argv[1], 71.65)

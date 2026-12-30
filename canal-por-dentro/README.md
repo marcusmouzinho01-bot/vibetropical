@@ -402,7 +402,7 @@ Conferir antes de entregar: `python3 tools/checar_regras.py 15 saida/ep15-ressac
 | 26/12 | cães e fogos, remédio, privada |
 | 27/12 | ressaca, pum |
 | 28/12 | não dormir, calor de 40 °C, pipoca |
-| 29/12 | refrigerante com bala de menta |
+| 29/12 | refrigerante com bala de menta, máquina de pelúcia, formigueiro, meia perdida na máquina de lavar, mala no aeroporto, chiclete engolido, áudio de celular |
 
 ## EP. 19 — O Professor Pino dentro do milho de pipoca (3D)
 
@@ -428,6 +428,24 @@ Fatos:
 
 Arquivos: `src3d/refri.js` (cenários e personagens), `src3d/ep20.js` (planos, botões SEGUIR + CURTIR e capa), `tools/ep20_build.py`, `ep20/cues.py`.
 Música: `tools/ep20_musica.py`, arranjo próprio de "Na Gruta do Rei da Montanha" (Grieg) e "Can-Can" (Offenbach), melodias em domínio público.
+
+## EP. 21 a 26 — Série "Pino virou..." (3D)
+
+Seis vídeos em que o Professor Pino vira o objeto (ou entra no lugar) e tenta escapar. Estilo dos vídeos do Papai Noel, 2 pedidos de curtir e se inscrever, final que emenda no começo.
+
+| EP. | Tema | Segredo | Fontes |
+|---|---|---|---|
+| 21 | pelúcia na máquina de garra | esperar a vez da garra forte | https://www.vice.com/en/article/arcade-experts-explain-how-claw-machine-works · https://hackaday.com/2025/01/04/how-crane-games-are-playing-claw-games-with-the-player |
+| 22 | formigueiro | o cheiro é a carteirinha | https://agencia.fapesp.br/odor-especifico-funciona-como-rg-para-abelhas-vespas-e-formigas/20900 · https://askabiologist.asu.edu/leafcutter-ant-colony |
+| 23 | meia na máquina de lavar | saquinho de lavar roupa | https://www.lg.com/us/support/help-library/lg-washer-how-to-clean-the-drain-pump-filter-CT10000010-20150206838321 · https://www.samsung.com/uk/support/home-appliances/washing-machine-maintenance-tips-to-keep-your-machine-running-smoothly |
+| 24 | mala no aeroporto | nome e telefone por fora e por dentro | https://www.sita.aero/resources/surveys-reports/sita-baggage-it-insights-2025/ |
+| 25 | chiclete engolido | carona com a comida | https://www.scientificamerican.com/article/fact-or-fiction-chewing-gum-takes-seven-years-to-digest/ |
+| 26 | áudio de celular | ser curtinho | https://blog.whatsapp.com/making-voice-messages-better · https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf |
+
+Kit da série: `src3d/serie.js` (Pino, poses, efeitos, números, botões, planos). Cada episódio tem um arquivo de cenário (`garra`, `formigueiro`, `lavadora`, `aeroporto`, `chiclete`, `audio`) e um `epNN.js` com os planos e a capa.
+
+Passo a passo, com `ep23` de exemplo: `tools/serie_voz.sh 23` (tira silêncios e transcreve), `ep23/config.py` (legendas), `ep23/cues.py` e `ep23/musica.py` (efeitos e música), `tools/serie_som.sh 23`, `tools/serie_render.sh 23 71.4 saida/arquivo.mp4 /pasta/temporaria`, `tools/capa_serie.mjs` (capa). Para refazer só um trecho: `tools/serie_remendo.sh`.
+Músicas em domínio público (Offenbach, Grieg, Joplin, Rossini), arranjo próprio em `tools/banda.py`.
 
 ## Estilo alternativo: curta narrado
 

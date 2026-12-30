@@ -1,0 +1,736 @@
+[
+{
+"f": "whoosh.mp3",
+"t": 2.19,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 4.55,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 5.9,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 7.25,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 8.57,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 12.09,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 15.37,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 16.97,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 21.69,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 23.93,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 26.37,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 33.29,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 35.81,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 38.91,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 41.75,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 43.85,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 49.37,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 50.87,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 54.51,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 57.73,
+"peak": -17
+},
+{
+"f": "whoosh.mp3",
+"t": 61.15,
+"peak": -17
+},
+{
+"f": "trilha.mp3",
+"t": 0,
+"peak": -11.5
+},
+{
+"f": "rasante.mp3",
+"t": 0.0,
+"peak": -15,
+"dur": 1.0,
+"fout": 0.2
+},
+{
+"f": "passos.mp3",
+"t": 0.05,
+"peak": -15,
+"dur": 1.6,
+"fout": 0.2,
+"pitch": 1.6
+},
+{
+"f": "pop.mp3",
+"t": 1.35,
+"peak": -13
+},
+{
+"f": "click.mp3",
+"t": 3.52,
+"peak": -8
+},
+{
+"f": "zoom.mp3",
+"t": 3.55,
+"peak": -14,
+"dur": 0.7,
+"fout": 0.2
+},
+{
+"f": "passos.mp3",
+"t": 3.6,
+"peak": -13,
+"dur": 0.95,
+"fout": 0.1,
+"pitch": 1.8
+},
+{
+"f": "pino-pop.mp3",
+"t": 4.7,
+"peak": -11
+},
+{
+"f": "sparkle.mp3",
+"t": 4.9,
+"peak": -19,
+"dur": 0.8,
+"fout": 0.3
+},
+{
+"f": "click.mp3",
+"t": 6.38,
+"peak": -9
+},
+{
+"f": "seguir.mp3",
+"t": 6.4,
+"peak": -9
+},
+{
+"f": "click.mp3",
+"t": 6.83,
+"peak": -9
+},
+{
+"f": "seguir.mp3",
+"t": 6.85,
+"peak": -9,
+"pitch": 1.2
+},
+{
+"f": "susto.mp3",
+"t": 7.5,
+"peak": -18,
+"dur": 0.5,
+"fout": 0.2
+},
+{
+"f": "plunk.mp3",
+"t": 8.2,
+"peak": -13
+},
+{
+"f": "apagar.mp3",
+"t": 8.25,
+"peak": -17,
+"dur": 0.4,
+"fout": 0.1
+},
+{
+"f": "ding.mp3",
+"t": 8.75,
+"peak": -15
+},
+{
+"f": "pop.mp3",
+"t": 9.9,
+"peak": -12
+},
+{
+"f": "vibrar.mp3",
+"t": 10.8,
+"peak": -11,
+"dur": 1.3,
+"fin": 0.03,
+"fout": 0.1
+},
+{
+"f": "dados.mp3",
+"t": 12.9,
+"peak": -15,
+"dur": 1.6,
+"fout": 0.3
+},
+{
+"f": "magia.mp3",
+"t": 13.85,
+"peak": -19,
+"dur": 0.9,
+"fout": 0.3
+},
+{
+"f": "tick.mp3",
+"t": 14.4,
+"peak": -15,
+"pitch": 1.0
+},
+{
+"f": "tick.mp3",
+"t": 14.52,
+"peak": -15,
+"pitch": 1.3
+},
+{
+"f": "tick.mp3",
+"t": 14.64,
+"peak": -15,
+"pitch": 1.0
+},
+{
+"f": "tick.mp3",
+"t": 14.76,
+"peak": -15,
+"pitch": 1.3
+},
+{
+"f": "tick.mp3",
+"t": 14.88,
+"peak": -15,
+"pitch": 1.0
+},
+{
+"f": "tick.mp3",
+"t": 15.0,
+"peak": -15,
+"pitch": 1.3
+},
+{
+"f": "tick.mp3",
+"t": 15.12,
+"peak": -15,
+"pitch": 1.0
+},
+{
+"f": "tick.mp3",
+"t": 15.24,
+"peak": -15,
+"pitch": 1.3
+},
+{
+"f": "tick.mp3",
+"t": 15.36,
+"peak": -15,
+"pitch": 1.0
+},
+{
+"f": "tick.mp3",
+"t": 15.48,
+"peak": -15,
+"pitch": 1.3
+},
+{
+"f": "tick.mp3",
+"t": 15.6,
+"peak": -15,
+"pitch": 1.0
+},
+{
+"f": "tick.mp3",
+"t": 15.72,
+"peak": -15,
+"pitch": 1.3
+},
+{
+"f": "tick.mp3",
+"t": 15.84,
+"peak": -15,
+"pitch": 1.0
+},
+{
+"f": "tick.mp3",
+"t": 15.96,
+"peak": -15,
+"pitch": 1.3
+},
+{
+"f": "tick.mp3",
+"t": 16.08,
+"peak": -15,
+"pitch": 1.0
+},
+{
+"f": "tick.mp3",
+"t": 16.2,
+"peak": -15,
+"pitch": 1.3
+},
+{
+"f": "sparkle.mp3",
+"t": 15.9,
+"peak": -17,
+"dur": 0.8,
+"fout": 0.3
+},
+{
+"f": "ding.mp3",
+"t": 17.15,
+"peak": -15,
+"pitch": 1.1
+},
+{
+"f": "detetive.mp3",
+"t": 18.3,
+"peak": -20,
+"dur": 0.8,
+"fout": 0.2
+},
+{
+"f": "porta.mp3",
+"t": 19.75,
+"peak": -13,
+"dur": 0.7,
+"fout": 0.2
+},
+{
+"f": "impacto.mp3",
+"t": 20.28,
+"peak": -12,
+"dur": 0.6,
+"fout": 0.3
+},
+{
+"f": "catraca.mp3",
+"t": 20.4,
+"peak": -13,
+"dur": 0.8,
+"fout": 0.1
+},
+{
+"f": "sparkle.mp3",
+"t": 20.95,
+"peak": -15,
+"dur": 0.7,
+"fout": 0.2
+},
+{
+"f": "passos.mp3",
+"t": 21.8,
+"peak": -20,
+"dur": 0.4,
+"fout": 0.1
+},
+{
+"f": "catraca.mp3",
+"t": 22.6,
+"peak": -14,
+"dur": 0.5,
+"fout": 0.1
+},
+{
+"f": "porta.mp3",
+"t": 23.05,
+"peak": -13,
+"dur": 0.7,
+"fout": 0.2
+},
+{
+"f": "festa.mp3",
+"t": 23.3,
+"peak": -17,
+"dur": 0.6,
+"fout": 0.3
+},
+{
+"f": "jato.mp3",
+"t": 24.0,
+"peak": -16,
+"dur": 2.2,
+"fin": 0.05,
+"fout": 0.3
+},
+{
+"f": "sinal.mp3",
+"t": 25.6,
+"peak": -17,
+"dur": 0.8,
+"fout": 0.2
+},
+{
+"f": "water.mp3",
+"t": 26.45,
+"peak": -17,
+"dur": 2.9,
+"fin": 0.1,
+"fout": 0.3
+},
+{
+"f": "passos.mp3",
+"t": 26.6,
+"peak": -15,
+"dur": 1.4,
+"fout": 0.2,
+"pitch": 1.4
+},
+{
+"f": "zap.mp3",
+"t": 26.9,
+"peak": -19,
+"dur": 0.5,
+"fout": 0.1
+},
+{
+"f": "gurgle.mp3",
+"t": 28.3,
+"peak": -20,
+"dur": 0.9,
+"fout": 0.2
+},
+{
+"f": "dive.mp3",
+"t": 29.4,
+"peak": -14,
+"dur": 0.4,
+"fout": 0.1
+},
+{
+"f": "plunk.mp3",
+"t": 29.8,
+"peak": -9
+},
+{
+"f": "ding.mp3",
+"t": 30.35,
+"peak": -10
+},
+{
+"f": "ding.mp3",
+"t": 31.65,
+"peak": -10
+},
+{
+"f": "ding.mp3",
+"t": 31.85,
+"peak": -10,
+"pitch": 1.25
+},
+{
+"f": "buzzer.mp3",
+"t": 34.4,
+"peak": -17,
+"dur": 0.4,
+"fout": 0.1
+},
+{
+"f": "ding.mp3",
+"t": 35.15,
+"peak": -16,
+"pitch": 0.8
+},
+{
+"f": "sting.mp3",
+"t": 36.95,
+"peak": -13,
+"dur": 1.0,
+"fout": 0.3
+},
+{
+"f": "suspiro.mp3",
+"t": 38.2,
+"peak": -16,
+"dur": 0.7,
+"fout": 0.2
+},
+{
+"f": "ding.mp3",
+"t": 39.1,
+"peak": -15,
+"pitch": 0.8
+},
+{
+"f": "magia.mp3",
+"t": 39.95,
+"peak": -19,
+"dur": 1.0,
+"fout": 0.3
+},
+{
+"f": "zoom.mp3",
+"t": 41.85,
+"peak": -14,
+"dur": 0.5,
+"fout": 0.1
+},
+{
+"f": "ideia.mp3",
+"t": 41.95,
+"peak": -15,
+"dur": 0.8,
+"fout": 0.2
+},
+{
+"f": "pop.mp3",
+"t": 43.0,
+"peak": -13
+},
+{
+"f": "click.mp3",
+"t": 44.38,
+"peak": -9
+},
+{
+"f": "seguir.mp3",
+"t": 44.4,
+"peak": -9
+},
+{
+"f": "click.mp3",
+"t": 44.93,
+"peak": -9
+},
+{
+"f": "seguir.mp3",
+"t": 44.95,
+"peak": -9,
+"pitch": 1.2
+},
+{
+"f": "boom.mp3",
+"t": 46.34,
+"peak": -18
+},
+{
+"f": "boom.mp3",
+"t": 47.28,
+"peak": -17,
+"pitch": 1.12
+},
+{
+"f": "boom.mp3",
+"t": 48.06,
+"peak": -16,
+"pitch": 1.25
+},
+{
+"f": "riser.mp3",
+"t": 47.1,
+"peak": -22,
+"dur": 1.45
+},
+{
+"f": "click.mp3",
+"t": 48.52,
+"peak": -7
+},
+{
+"f": "impacto.mp3",
+"t": 48.56,
+"peak": -9,
+"dur": 0.6,
+"fout": 0.3
+},
+{
+"f": "bateria.mp3",
+"t": 48.7,
+"peak": -17,
+"dur": 0.7,
+"fout": 0.2
+},
+{
+"f": "dados.mp3",
+"t": 49.5,
+"peak": -15,
+"dur": 1.3,
+"fout": 0.3
+},
+{
+"f": "powerup.mp3",
+"t": 50.9,
+"peak": -16,
+"dur": 1.0,
+"fout": 0.2
+},
+{
+"f": "vibrar.mp3",
+"t": 51.2,
+"peak": -17,
+"dur": 1.2,
+"fin": 0.05,
+"fout": 0.3
+},
+{
+"f": "festa.mp3",
+"t": 52.85,
+"peak": -12,
+"dur": 1.3,
+"fout": 0.4
+},
+{
+"f": "sparkle.mp3",
+"t": 53.7,
+"peak": -16,
+"dur": 0.7,
+"fout": 0.2
+},
+{
+"f": "pop.mp3",
+"t": 54.75,
+"peak": -13
+},
+{
+"f": "click.mp3",
+"t": 56.3,
+"peak": -12
+},
+{
+"f": "ding.mp3",
+"t": 57.95,
+"peak": -15
+},
+{
+"f": "pop.mp3",
+"t": 58.95,
+"peak": -14
+},
+{
+"f": "buzzer.mp3",
+"t": 60.2,
+"peak": -16,
+"dur": 0.4,
+"fout": 0.1
+},
+{
+"f": "susto.mp3",
+"t": 61.25,
+"peak": -18,
+"dur": 0.5,
+"fout": 0.3
+},
+{
+"f": "ding.mp3",
+"t": 62.45,
+"peak": -14,
+"pitch": 0.9
+},
+{
+"f": "ding.mp3",
+"t": 62.58,
+"peak": -14,
+"pitch": 0.99
+},
+{
+"f": "ding.mp3",
+"t": 62.71,
+"peak": -14,
+"pitch": 1.08
+},
+{
+"f": "ding.mp3",
+"t": 62.84,
+"peak": -14,
+"pitch": 1.17
+},
+{
+"f": "ding.mp3",
+"t": 62.97,
+"peak": -14,
+"pitch": 1.26
+},
+{
+"f": "ding.mp3",
+"t": 63.1,
+"peak": -14,
+"pitch": 1.35
+},
+{
+"f": "gritos.mp3",
+"t": 62.9,
+"peak": -20,
+"dur": 0.8,
+"fout": 0.2
+},
+{
+"f": "click.mp3",
+"t": 63.84,
+"peak": -8
+},
+{
+"f": "zoom.mp3",
+"t": 63.86,
+"peak": -14,
+"dur": 0.6,
+"fout": 0.2
+},
+{
+"f": "passos.mp3",
+"t": 64.0,
+"peak": -13,
+"dur": 1.75,
+"fout": 0.02,
+"pitch": 1.6
+}
+]
