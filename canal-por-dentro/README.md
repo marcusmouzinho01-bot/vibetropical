@@ -403,6 +403,7 @@ Conferir antes de entregar: `python3 tools/checar_regras.py 15 saida/ep15-ressac
 | 27/12 | ressaca, pum |
 | 28/12 | não dormir, calor de 40 °C, pipoca |
 | 29/12 | refrigerante com bala de menta, máquina de pelúcia, formigueiro, meia perdida na máquina de lavar, mala no aeroporto, chiclete engolido, áudio de celular |
+| 31/12 | fogos de artifício, fogos no ouvido do cachorro, 365 dias |
 
 ## EP. 19 — O Professor Pino dentro do milho de pipoca (3D)
 
@@ -446,6 +447,18 @@ Kit da série: `src3d/serie.js` (Pino, poses, efeitos, números, botões, planos
 
 Passo a passo, com `ep23` de exemplo: `tools/serie_voz.sh 23` (tira silêncios e transcreve), `ep23/config.py` (legendas), `ep23/cues.py` e `ep23/musica.py` (efeitos e música), `tools/serie_som.sh 23`, `tools/serie_render.sh 23 71.4 saida/arquivo.mp4 /pasta/temporaria`, `tools/capa_serie.mjs` (capa). Para refazer só um trecho: `tools/serie_remendo.sh`.
 Músicas em domínio público (Offenbach, Grieg, Joplin, Rossini), arranjo próprio em `tools/banda.py`.
+
+## EP. 27 a 29 — Virada do ano (3D)
+
+Mesmo kit e estilo da série anterior.
+
+| EP. | Tema | Segredo | Fontes |
+|---|---|---|---|
+| 27 | Pino vira fogo de artifício | pavio lento que só acende as bolinhas lá no alto | https://www.usgs.gov/faqs/what-minerals-produce-colors-fireworks · https://www.pbs.org/wgbh/nova/fireworks/anat_nf.html |
+| 28 | o que os fogos fazem no ouvido do cachorro | cantinho fechado, som ligado e companhia | https://www.lsu.edu/deafness/HearingRange.html · https://news.illinois.edu/veterinarians-dogs-too-can-experience-hearing-loss/ · https://noisyplanet.nidcd.nih.gov/have-you-heard/grow-hair-cells · https://www.rspca.org.uk/adviceandwelfare/pets/general/fireworks |
+| 29 | por que o ano tem 365 dias | juntar as sobras: 29 de fevereiro | https://spaceplace.nasa.gov/leap-year/sp · https://www.jpl.nasa.gov/edu/news/doing-the-math-on-why-we-have-leap-day/ |
+
+Cuidado no EP. 28: o dano no ouvido vem de som muito alto ou muito perto; não dizer que todo cachorro fica surdo. No EP. 29, o Natal só chegaria ao inverno depois de séculos.
 
 ## Estilo alternativo: curta narrado
 
